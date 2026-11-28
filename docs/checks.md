@@ -234,6 +234,19 @@ not run.
   in the flavor's composed check: that rule bans the
   clipping shape in source, this ruler catches the clipping
   that arrives by layout instead of by declaration.
+- **Block-separation ruler** — for every pair of sibling
+  content blocks stacked on a census route (sections, cards,
+  folds, resident blocks), the rendered bounding-box gap
+  between consecutive blocks against the surface's
+  section-gap token, at the contract widths and in every
+  appearance mode. A seam below the token is a failure,
+  reported per route and width, never pooled. The geometry
+  leg does not cover this space: a flush seam overflows,
+  obscures, and truncates nothing, so a page whose sections
+  sit directly against each other passes every other leg —
+  the ruler exists because a settings page shipped in
+  exactly that state and only an owner's screenshot caught
+  it.
 - **Dead-click sweep** (`qa-dead-click.spec.ts`) — every
   visible, enabled control in each route's declared
   landmarks is clicked for real, and a click counts only on
