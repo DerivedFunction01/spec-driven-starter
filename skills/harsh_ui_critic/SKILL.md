@@ -64,6 +64,8 @@
 
 - Treat a clean automated run as covering only the machine-checkable subset: it clears its own findings and nothing else, and is never reported as "accessible" or "finished".
 
+- A run's verdict binds the build it examined: the report names the build (commit or publish id) every verdict stands for, and a surface that has landed or published since the last run covering it stands unexamined — the earlier verdict is never cited as the current build's standing, and a release record that claims a critic pass names the run and the build it covered.
+
 - Propose a scanner or detector rule for every confirmed defect class that is mechanically detectable, so a class caught once by eye becomes a class caught forever by the gate.
 
 ## Measure content truncation mechanically
@@ -222,7 +224,7 @@
 
 - Compute the verdict from the run's matrix record, never narrate it: the record lists every contract cell — route × viewport × state × appearance, plus each census leg, journey, and hostile leg — marked exercised with inspected evidence, exercised without inspection, or unrun, and it is attached to the report as a run artefact.
 
-- Derive the cap mechanically, in this order: any unrun cell that leaves an in-scope route without an inspected screenshot makes that route `blocked`, and one blocked route makes the run `blocked`; any other unrun cell or unexercised contract state caps the run at `partial`; `passed` requires a matrix with zero unrun cells. The issued verdict is the more severe of the findings verdict and the matrix cap.
+- Derive the cap mechanically, in this order: any unrun cell that leaves an in-scope route without an inspected screenshot makes that route `blocked`, and one blocked route makes the run `blocked`; a verdict claimed for a build no covering run examined leaves that surface `blocked` (unexamined); any other unrun cell or unexercised contract state caps the run at `partial`; `passed` requires a matrix with zero unrun cells. The issued verdict is the more severe of the findings verdict and the matrix cap.
 
 - Prose disclosure does not soften the cap: naming an unrun cell in the report is required honesty, but the cap is computed from the record whether or not the prose mentions it, and a confident narrative over an incomplete matrix is a reporting defect.
 
