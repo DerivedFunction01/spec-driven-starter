@@ -247,6 +247,25 @@ not run.
   the ruler exists because a settings page shipped in
   exactly that state and only an owner's screenshot caught
   it.
+- **Page-growth ruler** — for every covered control on a
+  census route (editors and pickers), the document height
+  before and after the control opens, at the contract
+  widths and on both device classes: opening fails when
+  the height grows by more than 2px with no overlay
+  present, and an editor or picker whose open produces
+  no overlay fails on the positive form as well. An
+  overlay is an element rendered outside the page flow,
+  over the content beneath — the sheet, the drawer, the
+  dialog, an anchored panel — actually rendered, never a
+  hidden or empty seat; an anchored panel seated low on
+  a page may extend the scrollable area and still pass,
+  because its growth rides the overlay, not the flow.
+  Reported per route, width, and control, never pooled.
+  The geometry and block-separation legs do not cover
+  this space: an inline fold overflows nothing, obscures
+  nothing, and keeps a lawful gap from its neighbours —
+  it only lengthens the page, which is the defect this
+  ruler exists to catch.
 - **Dead-click sweep** (`qa-dead-click.spec.ts`) — every
   visible, enabled control in each route's declared
   landmarks is clicked for real, and a click counts only on
