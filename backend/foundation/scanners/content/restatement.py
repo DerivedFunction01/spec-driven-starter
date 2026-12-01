@@ -16,6 +16,12 @@ from backend.foundation.scanners.files import rel, walk_tracked
 MIN_WORDS = 10
 EXCLUDED_TREES = ("flavors",)
 
+_RESEARCH_SPINE = (
+    "the shared spine of the research skills: deep_research states the "
+    "spine once for both its poles, and scoped_open_research carries the "
+    "same sentences because it is usable standalone"
+)
+
 EXCEPTIONS = {
     "a behavior change amends the spec in the same change that implements it": (
         "the constitution states the rule; the method derives it"
@@ -25,6 +31,32 @@ EXCEPTIONS = {
     "custom connector": "shared routing preamble of the coding skills",
     "use museconnectorsearch to find other connectors and museskillsearch "
     "to find related skills": "shared routing preamble of the coding skills",
+    "external services external services such as github are reached "
+    "through your harnesss connectors and integrations in whatever form "
+    "that harness exposes them": ("shared external-services tail of the coding skills"),
+    "allow deeper branching only with a named justification sent to the "
+    "commissioning coordinator and record the decision in the deliverable": (
+        _RESEARCH_SPINE
+    ),
+    "carry the scope depth budget and stop condition into the deliverable "
+    "unchanged so the reader can judge what the pass never looked at": (
+        _RESEARCH_SPINE
+    ),
+    "report a hypothesis that prices at zero in its own buckets as a "
+    "finding not as a near miss and keep it in the register with its "
+    "zero price": _RESEARCH_SPINE,
+    "run computebound census or clustering work under the callers stated "
+    "venue discipline and author and grade locally where the venue adds "
+    "nothing": _RESEARCH_SPINE,
+    "set a budget before starting covering specimen or population caps "
+    "the venue and the time the pass may spend and name which cap ends "
+    "the pass first": _RESEARCH_SPINE,
+    "split a cluster only when its specimens differ on a feature the "
+    "material itself carries and merge clusters whose specimens share "
+    "every feature the census measured": _RESEARCH_SPINE,
+    "stop the whole pass when the stop condition is met or any budget "
+    "cap is hit and deliver the register in whatever state it stands "
+    "with the unexamined remainder named as residual": _RESEARCH_SPINE,
 }
 
 _FENCE_RE = re.compile(r"^```", re.MULTILINE)

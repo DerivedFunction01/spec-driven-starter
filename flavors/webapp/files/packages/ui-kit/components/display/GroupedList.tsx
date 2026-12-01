@@ -23,6 +23,20 @@
 // details line when a sub is present, right-aligned and
 // flex-none, so the details text truncates and the chip
 // never clips; with no sub it rides the label line.
+//
+// Row contract upgrades (empkit register, Step 8): the
+// value-or-"Not set" trailing form and per-intent chip
+// placement. `value` is the served value rendered in the
+// `end` position discipline; with no value, the not-set
+// form renders the not-set text in the secondary dress —
+// and with neither requested, nothing renders (honest
+// absence, no placeholder). A `chip` is placed per
+// intent, never in a uniform slot: `trailing` rides
+// line 1 under the badge-slot discipline, `own-row`
+// takes its own right-aligned line between the label
+// line and the details line so it never squeezes the
+// title. A chip never sits left and never breaks the
+// row's leading edge.
 import { type CSSProperties, type ReactNode } from "react";
 import { Toggle } from "../controls/Toggle";
 
@@ -138,6 +152,33 @@ export type RowProps = {
   /** Trailing content — rides the details line when `sub`
    *  is present, else the label line. Flex-none. */
   end?: ReactNode;
+  /** The served value, rendered as the trailing content
+   *  under the `end` position discipline. Mutually
+   *  exclusive with `end`: when both are passed, `end`
+   *  wins and `value` is ignored. */
+  value?: ReactNode;
+  /** The not-set text rendered (in the secondary dress,
+   *  in the trailing position) when `value` is undefined.
+   *  Passing it — or `showNotSet` — is what asks for the
+   *  not-set form; with neither, an absent value renders
+   *  nothing (honest absence). */
+  notSetText?: string;
+  /** Ask for the not-set form with the default text
+   *  ("Not set") when `value` is undefined; `notSetText`
+   *  overrides the text. */
+  showNotSet?: boolean;
+  /** A status chip placed per intent (see
+   *  `chipPlacement`), never left, never breaking the
+   *  leading edge. Distinct from `badge`: when both are
+   *  passed, `badge` keeps line 1 and the chip follows
+   *  its own placement. */
+  chip?: ReactNode;
+  /** `trailing` (the default): the chip rides line 1,
+   *  flex-none, under the badge-slot discipline.
+   *  `own-row`: the chip takes its own right-aligned line
+   *  between the label line and the details line, so it
+   *  never squeezes the title. */
+  chipPlacement?: "trailing" | "own-row";
   chevron?: boolean;
   /** Present ⇒ the row is the open action (a button). */
   onClick?: () => void;
@@ -149,14 +190,33 @@ export function Row({
   sub,
   badge,
   end,
+  value,
+  notSetText,
+  showNotSet = false,
+  chip,
+  chipPlacement = "trailing",
   chevron = false,
   onClick,
   className,
 }: RowProps) {
   const hasSub = !!sub;
-  const trailing = end ? (
-    <div className="ml-auto flex flex-none items-center gap-2">{end}</div>
+  const notSetActive = value === undefined && (showNotSet || notSetText !== undefined);
+  const trailingContent = end ? (
+    end
+  ) : value !== undefined ? (
+    value
+  ) : notSetActive ? (
+    <span
+      className={hasSub ? "text-[12.5px]" : "text-sm"}
+      style={{ color: "var(--ui-content-secondary)" }}
+    >
+      {notSetText ?? "Not set"}
+    </span>
   ) : null;
+  const trailing =
+    end || value !== undefined || notSetActive ? (
+      <div className="ml-auto flex flex-none items-center gap-2">{trailingContent}</div>
+    ) : null;
   const content = (
     <div className="min-w-0 flex-1">
       <div className="flex flex-nowrap items-center gap-3">
@@ -169,9 +229,15 @@ export function Row({
         {badge ? (
           <span className="flex flex-none items-center">{badge}</span>
         ) : null}
+        {chip && chipPlacement === "trailing" ? (
+          <span className="flex flex-none items-center">{chip}</span>
+        ) : null}
         {hasSub ? null : trailing}
         {chevron ? <Chevron /> : null}
       </div>
+      {chip && chipPlacement === "own-row" ? (
+        <div className="flex flex-nowrap items-center justify-end">{chip}</div>
+      ) : null}
       {hasSub ? (
         <div className="flex flex-nowrap items-center gap-2">
           <div

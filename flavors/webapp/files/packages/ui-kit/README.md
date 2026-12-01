@@ -26,13 +26,19 @@ Consumers depend on this home as the package `@starter/ui-kit`
   references (Inter variable; IBM Plex Mono 400/500/600), via
   local `@font-face` only — no external fetch, ever; plus
   `assets/fonts/katex/` — KaTeX's 20 woff2 (see `Math`, below).
-- `components/` — the 24 viewer primitives (Badge, Button, Card,
+- `components/` — the viewer primitives (Badge, Button, Card,
   Chip, DataTable, Lane, Sheet, TriageRow, SegmentedControl,
-  Toggle, Tooltip, …): 24 named components in 23 files —
-  `Fields.tsx` carries three (Select, Input, Field). Also
-  carried: `Specimen.tsx`, the specimen harness that renders
-  every primitive in its contracted variants (a review surface,
-  not itself a primitive).
+  Toggle, Tooltip, …), plus the empkit-register additions
+  named below (SearchField, DatePicker, Disclosure,
+  FileField, Counter, Dialog, Guard, PaginatedList,
+  PickerSelect, InputChip, EditorShell, and the row/field
+  contract upgrades). `Fields.tsx` carries three (Select,
+  Input, Field). Also carried: `Specimen.tsx` and
+  `SpecimenAdditions.tsx`, the specimen harnesses that
+  render every primitive in its contracted variants (the
+  original kit's in the first, the empkit-register
+  additions in the second; review surfaces, not themselves
+  primitives).
 - `components/shell/AppShell.tsx` — the one app shell (contract 09):
   `AppShell` switches between its two
   presentations on the `lib/responsive.ts` seam — `SidebarNav`
@@ -104,6 +110,119 @@ Consumers depend on this home as the package `@starter/ui-kit`
 - `lib/responsive.ts` — the primitives' one external dependency
   (the `useIsPhone` viewport hook), carried so the component set
   is self-contained; it imports only React.
+- `lib/format-count.ts` — the one count formatter
+  (`formatCount`): exact to 999, then compact in the count's
+  own unit (one decimal, trailing zero dropped, promotion
+  when rounding reaches the next unit); the result's
+  `compact` flag reports that the figure is a rounding.
+  Every number-bearing component renders through it.
+
+### Additions from the empkit register
+
+The kit additions adopted from the Steam v2 employee kit's
+behaviour contracts (research register:
+`empkit-to-spec-kit-register`), each built
+spec-kit-native — self-contained, token-styled, native
+semantics underneath, served data as props:
+
+- `components/controls/SearchField.tsx` — the search input:
+  owns its leading-icon inset, clear act, and the browser
+  cancel glyph's suppression structurally; Enter is guarded
+  unconditionally, before any callback, so a search box
+  never submits its host form. The ruled occupant of
+  `AppShell`'s `search` slot. An optional results line
+  renders through `formatCount`.
+- `components/controls/DatePicker.tsx` with
+  `components/display/CalendarTile.tsx` and
+  `lib/picker-weeks.ts` — the date picker: grouped-row face
+  showing the full served date label or "Not set"; the
+  phone form is the kit `Sheet` with a staged pick
+  committed by the foot's one primary act, the desktop
+  form an anchored panel committing at once; Escape and
+  outside-press discard. `picker-weeks` is the pure layout
+  function (full weeks containing the month, Monday-first
+  default, the caller owns the clock). The tile's root
+  follows the act (button when selectable, div when it
+  contains links); day state is data attributes only;
+  out-of-month days are dimmed but pickable; closed days
+  carry their served reason in the accessible name;
+  min/max disable. Date labels arrive served.
+- `components/display/Disclosure.tsx` — the fold: the
+  closed header carries label + summary alone; the body
+  renders only when open; a dirty marker and the heading
+  level are consumer-supplied; the expand chevron is
+  internal and rotating (a row's push chevron never
+  rotates). One-open-at-a-time coordination is not the
+  component's business.
+- `components/controls/FileField.tsx` — the one file
+  input: single and multi are modes of the one component.
+  The field form's attach act is a designed row over a
+  hidden native input; a drag-drop zone joins on desktop
+  only as a pointer-only enhancement. Held files are rows
+  with per-item named view/download icon acts and no other
+  action icons. The wiring form renders exactly one hidden
+  input for surfaces whose triggers are their own
+  presentations, the pick read synchronously inside the
+  change handler. A verb callback resolving to a string is
+  a refusal: the string renders as an alert in the
+  follow-up surface's footer and the surface stays open;
+  success closes.
+- `components/display/Counter.tsx` — the count pill over
+  `formatCount`: zero is absence (a non-positive count
+  renders nothing on every path); a `label` prop switches
+  to the spoken form; tones pass through; rail and compact
+  sizes.
+- `components/shell/Dialog.tsx` and
+  `components/shell/Guard.tsx`, with the `Sheet`'s
+  `fullHeight` form — the overlay contracts: `Sheet`
+  `fullHeight` is a phone sheet at 100dvh with the foot
+  pinned (desktop drawer measure unchanged). `Dialog` is
+  the centred dialog whose header carries a close reserve
+  so a long title never runs under the close act, and no
+  second close renders. `Guard` is the severity routing
+  over the existing primitives: undoable renders the plain
+  act, `arm` renders `ArmConfirm`, `dialog` renders the
+  confirm dialog; type-to-confirm is not a rung and the
+  type refuses it; a guarded form's action fires only from
+  the dialog's confirm control, with snapshotted form
+  data — no path from trigger to action skips the dialog.
+- `components/display/GroupedList.tsx` (`Row`) and
+  `components/controls/Fields.tsx` — the row and field
+  contract upgrades: `Row` gains the value-or-"Not set"
+  trailing form (honest absence when no value slot exists)
+  and per-intent chip placement (`trailing` vs `own-row`;
+  never left, never breaking the leading edge). `Fields`
+  gains help/error composition — errors render through the
+  one alert form (`role="alert"`), never a hand-rolled
+  error paragraph — and the bare postures: `CellField`
+  (the control alone, the column header carried as
+  `aria-label`; select, file, textarea, and password have
+  no cell form) and `ToolbarSelect` (commits on change,
+  reserved chevron slot, full row height).
+- `components/display/PaginatedList.tsx` — the
+  served-pagination wrapper in two postures: `more`
+  (position line + Show more) and `pages` (range line,
+  per-page select, prev/next). It renders the served
+  position and derives nothing.
+- `components/controls/PickerSelect.tsx` — the picker
+  select, an additional form beside the native `Select`
+  (which remains the default): the picker form applies
+  only where a native select cannot carry the surface —
+  more than ten options, served per-option state, or a
+  staged commit the surface requires. Grouped-row face
+  (label + served value or "Not set", chevron in its fixed
+  slot, the label slot floored at `min-content`); phone
+  form on `Sheet` with a staged pick committed by the foot
+  act; desktop an anchored dropdown whose filter input
+  carries the `SearchField` Enter discipline. In form-post
+  mode the committed value alone rides a hidden field — a
+  staged pick never reaches the carriage.
+- `components/controls/InputChip.tsx` — a user-entered
+  value token with a required per-item remove act.
+- `components/shell/EditorShell.tsx` — the record-editor
+  shell: identity block over grouped section rows with
+  served summaries beside the open section; only the open
+  section mounts.
 
 ## The one generator
 

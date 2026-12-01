@@ -315,6 +315,16 @@ const OUTLINE_NONE6 = [
     by: "the panel is a programmatic focus target (tabIndex -1), not an operable control — the panel's own appearance (surface-3 + shadow over the backdrop) is the indication, and every operable control inside carries its own ring",
   },
   {
+    file: "Sheet.tsx",
+    needle: "relative m-0 flex w-full flex-col focus-visible:outline-none",
+    by: "the fullHeight panel form — the same programmatic focus target as the standard panel entry above, in its full-viewport dress",
+  },
+  {
+    file: "Dialog.tsx",
+    needle: "max-w-[440px] flex-col focus-visible:outline-none",
+    by: "the dialog panel is a programmatic focus target (tabIndex -1), not an operable control — the panel's own appearance (surface-3 + shadow over the backdrop) is the indication, and every operable control inside carries its own ring",
+  },
+  {
     file: "Toggle.tsx",
     needle: "ui-toggle group relative inline-flex",
     by: "group ring on the track span (group-focus-visible outline utilities) + the kit theme rule .ui-toggle:focus-visible .ui-toggle-track, whose inset on-accent separator band is priced in F3",
@@ -394,6 +404,39 @@ const BORDER_SPENDS6 = {
     "dashed placeholder frame — the empty state is identified by its content",
   ],
   "Fields.tsx|field-border": ["priced", "field boundary (the shared FIELD_STYLE) — B1"],
+  "Fields.tsx|status-hard-gate": [
+    "decorative",
+    "Field error tone border — same-hue reinforcement on its own blend; the error is identified by its priced status text (Part 3 C) and role=alert",
+  ],
+  "DatePicker.tsx|border-default": [
+    "decorative",
+    "anchored picker panel frame — the panel is identified by its surface and content",
+  ],
+  "PickerSelect.tsx|border-default": [
+    "decorative",
+    "anchored dropdown panel frame — the panel is identified by its surface and content",
+  ],
+  "Disclosure.tsx|border-default": [
+    "decorative",
+    "fold frame — the fold is identified by its header label and summary",
+  ],
+  "Dialog.tsx|border-default": [
+    "decorative",
+    "dialog panel frame — the panel is identified by its surface-3 ground and shadow",
+  ],
+  "CalendarTile.tsx|accent": ["priced", "today ring — the current-day emphasis marker — B2"],
+  "FileField.tsx|border-default": [
+    "decorative",
+    "drop-zone frame — a dashed layout edge, identified by its label text",
+  ],
+  "FileField.tsx|accent": [
+    "decorative",
+    "drop-zone drag-state edge — the drag state is carried by the surface change (surface-1 fill); the accent edge is reinforcement",
+  ],
+  "FileField.tsx|status-hard-gate": [
+    "decorative",
+    "refusal tone border — same-hue reinforcement on its own blend; the refusal is identified by its priced status text (Part 3 C) and role=alert",
+  ],
   "Frame.tsx|border-default": [
     "decorative",
     "frame and well edges — layout frames identified by surface and content",
@@ -523,6 +566,15 @@ const COLOR_MIX_SPENDS6 = [
   },
   { file: "StateControls.tsx", needle: "var(--ui-status-stale) 14%", as: "priced — Part 3 family A2 (FieldError ground)" },
   { file: "StatusChip.tsx", needle: "${TONE_HUE[tone]} 14%", as: "priced — Part 3 family A (chip tint)" },
+  { file: "Counter.tsx", needle: "var(--ui-status-stale) 14%", as: "priced — Part 3 family A (count chip on the stale tint, as the Lane entry)" },
+  { file: "Counter.tsx", needle: "var(--ui-accent) 14%", as: "priced — Part 3 family A (count chip tint in the accent hue)" },
+  { file: "Fields.tsx", needle: "var(--ui-status-hard-gate) 12%", as: "priced — Part 3 family C (field error blend, the NoticeRow blend form)" },
+  { file: "FileField.tsx", needle: "var(--ui-status-hard-gate) 12%", as: "priced — Part 3 family C (refusal blend, the NoticeRow blend form)" },
+  {
+    file: "Dialog.tsx",
+    needle: "var(--ui-content-primary) 45%",
+    as: "classified — the backdrop composite, as the Sheet entry: no text pair over it is well-formed, and the panel it serves is opaque surface-3",
+  },
 ];
 export let mixCensusFailures6 = 0;
 function mixCensusFail6(label) {

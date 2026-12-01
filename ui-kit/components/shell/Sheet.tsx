@@ -12,8 +12,16 @@
 // children hold their natural width, so a crowded action
 // row wraps to a second line instead of ellipsizing its
 // labels to stubs.
+// The fullHeight form (overlay contracts): at phone width
+// the panel takes the whole viewport height (100dvh, no
+// margin, full width) so a long editor's foot stays
+// pinned by the same flex column — the body region grows
+// (min-h-0 flex-1) and scrolls, the footer rides the
+// flow after it. On desktop, or without fullHeight, the
+// panel renders exactly as the standard form.
 // Contract: context/component-contracts.md#sheet.
 import { type ReactNode, useEffect, useRef } from "react";
+import { useIsPhone } from "../../lib/responsive";
 
 export type SheetProps = {
   open: boolean;
@@ -21,13 +29,28 @@ export type SheetProps = {
   onClose: () => void;
   /** Anchor id (`<section-or-exhibit>/<component>`, §14) — renders `data-anchor` on the root. */
   anchor?: string;
+  /** Phone only: the panel fills the viewport height
+   * (100dvh) with its foot pinned — the long-editor form.
+   * No effect at desktop width. */
+  fullHeight?: boolean;
   className?: string;
   children?: ReactNode;
   footer?: ReactNode;
 };
 
-export function Sheet({ open, title, onClose, anchor, className, children, footer }: SheetProps) {
+export function Sheet({
+  open,
+  title,
+  onClose,
+  anchor,
+  fullHeight = false,
+  className,
+  children,
+  footer,
+}: SheetProps) {
   const panelRef = useRef<HTMLDivElement | null>(null);
+  const isPhone = useIsPhone();
+  const fullPhone = fullHeight && isPhone;
 
   useEffect(() => {
     if (!open) return;
@@ -61,7 +84,9 @@ export function Sheet({ open, title, onClose, anchor, className, children, foote
         aria-label={title}
         tabIndex={-1}
         className={[
-          "relative m-2 flex w-[calc(100%-1rem)] max-w-[480px] flex-col focus-visible:outline-none",
+          fullPhone
+            ? "relative m-0 flex w-full flex-col focus-visible:outline-none"
+            : "relative m-2 flex w-[calc(100%-1rem)] max-w-[480px] flex-col focus-visible:outline-none",
           className ?? "",
         ]
           .filter(Boolean)
@@ -75,6 +100,7 @@ export function Sheet({ open, title, onClose, anchor, className, children, foote
           boxShadow: "var(--ui-shadow-overlay)",
           padding: "var(--ui-panel-padding)",
           color: "var(--ui-content-primary)",
+          ...(fullPhone ? { height: "100dvh" } : {}),
         }}
       >
         <h2 className="mb-4 text-lg font-semibold">{title}</h2>

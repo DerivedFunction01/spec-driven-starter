@@ -12,7 +12,7 @@
 - Run every pass as an exploration run, distinct from any implementation run: different instruction set, different success criteria, integration and selection only by the commissioning coordinator or owner, never by the generating lane.
 - Suspend the implementation-mode scope rules by name for the run: stay-in-scope, flag-not-pursue, final-statement form, and no-offers do not bind a divergence pass. Scope in this mode is territory plus budget plus stop condition, never the brief — departing from the brief is the deliverable, not a defect.
 - Give the pass a protected budget whose only deliverable is its register. Never append a divergence pass to the end of an implementation run; the implementation work consumes it.
-- Treat this separation as an extrapolation: the supporting evidence (March 1991; Ordóñez et al. 2009; O'Reilly & Tushman 2004; Moreau & Engeset 2016; Morrison & Milliken 2000; Edmondson 1999) is from human cognitive and organisational research, and no study measuring the effect in agent fleets is claimed.
+- Treat this separation as an extrapolation: the supporting evidence (March; Ordóñez et al.; O'Reilly & Tushman; Moreau & Engeset; Morrison & Milliken; Edmondson — full citations in the skill's sources note) is from human cognitive and organisational research, and no study measuring the effect in agent fleets is claimed.
 
 ## Bound the pass before starting
 
