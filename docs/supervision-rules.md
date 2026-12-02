@@ -1352,7 +1352,16 @@ Fixture discipline: default unit tests are offline,
 deterministic, and fast. There are no nondeterministic
 tests: a test that flakes is changed or dropped, never
 quarantined, never skipped into silence, and never
-retried into green. Tests fake their live and timing
+retried into green. A test whose verdict depends on when
+it runs is nondeterministic in the same sense, full stop:
+a fixture or premise anchored on the current date or
+clock — true in some months, false in others — makes the
+gate say different things about the same code at
+different times, and "deterministic on any given day" is
+no defence of it. Time-anchored fixtures are the named
+class: a fixture's dates are derived from the test's own
+stated premises, never from the calendar the run happens
+to land on. Tests fake their live and timing
 dependencies — no test waits on a real clock, a real
 network, or a real external state — and the determinism
 proof is repeated parallel runs, green every time.
