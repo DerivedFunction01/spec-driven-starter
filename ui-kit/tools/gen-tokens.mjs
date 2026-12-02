@@ -1,19 +1,7 @@
 #!/usr/bin/env bun
-// gen-tokens.mjs — tokens/tokens.json (DTCG) -> themes/*.css
-//
-// Build-time only (bun). Generated files are checked in; regeneration is
-// deterministic (same tokens.json -> byte-identical CSS, no timestamps).
-// Usage: bun tools/gen-tokens.mjs
-//
-// Layout emitted (frozen, architecture.md):
-//   themes/index.css   Tailwind import FIRST, then fonts + one @import per
-//                      palette; :root primitives, @theme type scale, and the
-//                      global rules (scrollbar, .num/.mono utilities).
-//   themes/fonts.css   local @font-face only (bundled woff2, no URL fetch).
-//   themes/<palette>.css  one per palette, scoped to [data-palette="<name>"]
-//                      (olive also matches :root with no data-palette);
-//                      modes via [data-mode="dark"] and, for Auto, the
-//                      prefers-color-scheme media query.
+// gen-tokens.mjs — tokens/tokens.json (DTCG) -> themes/*.css:
+// index.css (Tailwind import first), fonts.css, one file per palette.
+// Build-time only (bun); output is checked in and deterministic.
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -203,11 +191,8 @@ function paletteCss(palette) {
 }
 
 // ---- density (first-class dimension; same names, two value sets) -------------
-// Comfortable = fundamentals SS2.5 defaults. Compact steps each value down
-// one step of the spacing scale where a smaller step exists (24->16, 16->12;
-// row height 40px->32px per SS2.5). Interactive targets are never density
-// tokens. Emitted last in index.css so [data-density="compact"] re-points
-// the palette-scoped component tokens of the same name.
+// Comfortable = fundamentals SS2.5 defaults; compact steps each value down
+// one spacing step where a smaller exists. Emitted last: compact re-points.
 const densityComfortable = flatten(tokens.density.comfortable, ["density", "comfortable"]);
 const densityCompact = flatten(tokens.density.compact, ["density", "compact"]);
 const densityCss =
@@ -223,12 +208,9 @@ const indexCss =
   HEADER +
   '@import "tailwindcss";\n' +
   '@import "./fonts.css";\n' +
-  // No katex import: the kit ships no math component, no
-  // KaTeX fonts, and no katex.css (gap K2, closed).
-  // The file the import named was a workbench-viewer asset
-  // vendored by hand beside ITS themes; here it left every
-  // consumer stubbing or skipping index.css. An app that
-  // renders KaTeX math vendors katex.css in its own layer.
+  // No katex import: the kit ships no math component or KaTeX
+  // assets; an app that renders KaTeX math vendors katex.css
+  // in its own layer.
   palettes.map((p) => `@import "./${p}.css";`).join("\n") +
   "\n\n:root {\n" +
   declarations([...primitiveDecls, ...chartDecls]) +
@@ -236,92 +218,34 @@ const indexCss =
   "\n@theme {\n" +
   themeLines.join("\n") +
   "\n}\n" +
-  // Scroll chain: both presentations are document-flow
-  // shells, so a boundary pull on the document must never
-  // chain to the host — in the artifact webview that chain
-  // is what triggers pull-to-refresh. overscroll-behavior
-  // is not inherited, so the document-level elements
-  // refuse it here: html, body, and the SDK shell wrapper.
-  // (The desktop shell root and its <main> also carry it
-  // inline in App.tsx; the phone shell is plain flow and
-  // needs nothing of its own.)
+  // Scroll chain: a boundary pull on the document must never chain
+  // to the host (it triggers pull-to-refresh in the webview);
+  // overscroll-behavior is not inherited, so it is refused here.
   "\nhtml {\n  overscroll-behavior: none;\n}\n" +
   "\nbody {\n  font-family: var(--ui-font-ui);\n  background: var(--ui-surface-canvas);\n  color: var(--ui-content-primary);\n  overscroll-behavior: none;\n}\n" +
   "\n.hatch-space-root {\n  overscroll-behavior: none;\n}\n" +
   '\n.num {\n  font-feature-settings: "tnum";\n}\n' +
   '\n.mono {\n  font-family: var(--ui-font-mono);\n  font-feature-settings: "zero";\n}\n' +
-  // Task lists (plan syntax standard): marked already emits
-  // disabled checkbox inputs for - [ ] / - [x] items; the
-  // prose scope only drops the redundant bullet and styles
-  // the box from tokens.
+  // Task lists: marked already emits disabled checkbox inputs
+  // for - [ ] / - [x]; the prose scope drops the redundant
+  // bullet and styles the box from tokens.
   '\n.ui-prose li:has(> input[type="checkbox"]) {\n  list-style: none;\n}\n' +
   '\n.ui-prose li > input[type="checkbox"] {\n  accent-color: var(--ui-accent);\n  margin-right: var(--ui-space-8);\n  vertical-align: -0.12em;\n}\n' +
-  // Prose links (plan syntax standard): marked emits
-  // bare anchors into the prose scope, and the document
-  // preflight leaves them inheriting the body colour
-  // with no underline — a link inside a block of prose
-  // is then distinguishable from its surrounding text
-  // by nothing at all (the reader-chrome form of the
-  // same shape was measured by axe as
-  // link-in-text-block, serious; critic F13).
-  // The prose scope gives its anchors the
-  // app's link colour plus the non-colour cue: an
-  // underline with a small offset. The accent token is
-  // already per-palette and per-mode, so one rule
-  // covers every appearance.
+  // Prose links: marked emits bare anchors and preflight leaves
+  // them body-coloured with no underline — indistinguishable
+  // from text — so the prose scope adds accent + offset underline.
   '\n.ui-prose a {\n  color: var(--ui-accent);\n  text-decoration: underline;\n  text-underline-offset: 0.14em;\n}\n' +
-  // Segmented controls (SegmentedControl, StateControls
-  // option rows): the native radio is visually hidden, so
-  // its keyboard focus indication must land on the visible
-  // segment. The components also carry peer-focus-visible
-  // utilities, but a utility only exists if the consumer's
-  // Tailwind build generated it from kit sources (the
-  // @source seam in the kit README) — this kit-owned rule
-  // ships in the kit's own CSS and holds regardless.
+  // Segmented controls: the native radio is visually hidden, so
+  // focus must land on the visible segment. Kit-owned rule: a
+  // consumer-generated utility may not exist; this always ships.
   '\n.ui-segmented-input:focus-visible + .ui-segmented-segment {\n  outline: 2px solid var(--ui-focus-ring);\n  outline-offset: 1px;\n}\n' +
-  // Toggle (components/controls/Toggle.tsx): the visible focus
-  // indicator lands on the track span, not the button —
-  // the button suppresses its own outline so the ring
-  // hugs the switch. The track also carries
-  // group-focus-visible utilities, but as with the
-  // segmented rule above, a utility only exists if the
-  // consumer's Tailwind build generated it; this
-  // kit-owned rule ships the guarantee in the kit's own
-  // CSS. It adds one thing the utility form cannot
-  // express: the inset separator ring. The focus-ring
-  // token IS the accent, and a checked track's fill is
-  // the accent too, so the accent ring alone camouflages
-  // against the checked fill — the critic
-  // confirmation pass read the digest switches as
-  // painting no indicator. The separator must contrast
-  // with the FILL, and the one token guaranteed to do
-  // that is the fill's own on- colour, so the ring is
-  // inset: 2px of on-accent inside the track's edge,
-  // legible in both modes and both switch states. (An
-  // outset separator would need contrast with the
-  // backdrop instead, which the kit cannot know — the
-  // track sits on cards, rows, and canvas alike.)
+  // Toggle: the focus-ring token IS the accent and a checked
+  // track's fill is the accent too, so the ring camouflages; the
+  // inset separator is the fill's own on- colour. Kit-owned rule.
   '\n.ui-toggle:focus-visible .ui-toggle-track {\n  outline: 2px solid var(--ui-focus-ring);\n  outline-offset: 1px;\n  box-shadow: inset 0 0 0 2px var(--ui-on-accent);\n}\n' +
-  // Checkbox (components/controls/Checkbox.tsx): the same
-  // camouflage shape as the Toggle, one component over.
-  // The visible element IS the button — a locked circle
-  // whose checked fill is the status-done hue — and its
-  // focus outline is the focus-ring token, i.e. the
-  // accent, which measures only 1.49–2.40:1 against the
-  // checked fill across palettes x modes (teal light:
-  // #0f766e on #009e73, 1.60:1), so the ring reads as
-  // part of the disc. The component also carries
-  // focus-visible utilities, but as with the rules
-  // above, a utility only exists if the consumer's
-  // Tailwind build generated it; this kit-owned rule
-  // ships the guarantee in the kit's own CSS. The inset
-  // separator is the fill's own on- colour — the white
-  // the component paints its check in (Checkbox.tsx's
-  // color: "#fff", mirrored here as data): the fill is
-  // a constant primitive in every palette and mode, so
-  // its on- colour is constant too, and the band holds
-  // against the fill the same 3.42:1 the check itself
-  // does, in both modes.
+  // Checkbox: the same camouflage shape — the checked fill is the
+  // done hue and the accent ring reads as part of the disc; the
+  // inset separator is the fill's own on- colour (#fff). Kit-owned.
   '\n.ui-checkbox:focus-visible {\n  outline: 2px solid var(--ui-focus-ring);\n  outline-offset: 1px;\n  box-shadow: inset 0 0 0 2px #fff;\n}\n' +
   "\n@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    transition-duration: 0.01ms !important;\n  }\n}\n" +
   densityCss;

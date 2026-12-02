@@ -1,20 +1,7 @@
-// CalendarTile — one day cell of a month grid. The
-// root follows the act: a <button> when the tile IS the
-// act (`onSelect`), a <div> when it is not (the tile
-// then contains its own links, which a button root
-// cannot legally contain — in that form the numeral
-// itself is the link when `href` is given, and `href`
-// is ignored in button form). State is data attributes
-// only (data-today / data-selected / data-closed /
-// data-in-month), so dress answers the tile, not the
-// surface. The state model is exactly today / selected /
-// closed / out-of-month: domain states (on-call,
-// painted, …) are not tile states and ride the
-// `children` seat under the numeral. The accessible
-// name is the caller's `label`, used verbatim — a
-// closed day's served reason reaches the name because
-// the caller composed it there (e.g. "December 12 —
-// Closed — holiday"), never because the tile formats.
+// CalendarTile — one day cell of a month grid. The root follows the act: a
+// <button> when the tile IS the act (`onSelect`), a <div> when it is not —
+// that form contains its own links, which a button root cannot legally hold.
+// State is data attributes only, and the name is the caller's label, verbatim.
 import { type CSSProperties, type ReactNode } from "react";
 
 export type CalendarTileProps = {
@@ -26,10 +13,9 @@ export type CalendarTileProps = {
   selected?: boolean;
   today?: boolean;
   closed?: boolean;
-  /** The served reason the day is closed. Carried for
-   *  the caller's name composition; the tile renders no
-   *  text from it — the reason's rendered seat is the
-   *  `children` slot, when the surface wants one. */
+  /** The served reason the day is closed. Carried for the caller's name
+   *  composition; the tile renders no text from it — its rendered seat
+   *  is the `children` slot, when the surface wants one. */
   closedReason?: string;
   disabled?: boolean;
   /** The full accessible name, used verbatim. */

@@ -1,29 +1,7 @@
-// DatePicker — THE date picker: a kit month grid,
-// never the browser's native date input (native inputs
-// are unthemeable and cannot render served day states).
-// The face is a grouped row (label + the full served
-// date label, or "Not set") — composed from the kit's
-// own GroupedList + Row, whose onClick form is the
-// button, so the face is the row anatomy itself, not a
-// copy of it. Two presentations on the one responsive
-// seam: phone is the kit Sheet with a STAGED pick
-// committed only by the foot's one primary act ("Done")
-// — closing discards the staging; desktop is an
-// anchored panel under the face committing at once —
-// Escape and outside-press close it, and there is
-// nothing staged to discard. Form-post carriage: with
-// a `name`, the COMMITTED value alone rides a hidden
-// input; a merely staged pick never reaches it.
-// No date library and no internal date formatting: the
-// value's label arrives served (`valueLabel`), day
-// states arrive served (`dayState`), and the only
-// strings the component composes are calendar names
-// from its own constants (month/weekday naming is
-// calendar vocabulary, not served-data formatting) and
-// the tiles' accessible names, built from served parts.
-// The grid is Monday-first; `picker-weeks` carries the
-// Sunday-first form for consumers that need it.
-// Contract: README, "Additions from the empkit register".
+// DatePicker — the kit month grid; never the browser's native date input.
+// Phone stages the pick (Done commits, closing discards); desktop commits at once.
+// With `name`, only the committed value rides the hidden input — a staged pick never reaches it.
+// Labels and day states arrive served; no date library and no internal date formatting.
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { addMonths, buildPickerWeeks, type PickerDay } from "../../lib/picker-weeks";

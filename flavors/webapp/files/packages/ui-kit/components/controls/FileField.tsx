@@ -1,58 +1,6 @@
-// FileField — the kit's one file input (register Step 5):
-// the hidden native <input type="file"> in this file is
-// the only legal file input in the kit; every surface
-// that takes a file rides one of the two forms here, and
-// no app hand-rolls a picker of its own.
-//
-// Field form (FileField): single and multi are modes of
-// the one component, never two inputs. The attach act is
-// a designed row (paperclip + "Attach file") over the
-// hidden input; in single mode the row retires while a
-// file is held. A drag-drop zone joins on desktop only
-// (the 480px seam, PHONE_MAX_WIDTH_PX in lib/responsive)
-// as a pointer-only enhancement — the attach row remains
-// the accessible act, and the zone is never the only way
-// in. Held files are rows in the GroupedList row anatomy
-// (name on the label line, meta on the details line) with
-// per-item named icon acts — View <name>, Download
-// <name>, Remove <name> — each rendered only when its
-// callback is wired, and no other action icons sit on
-// the row.
-//
-// The pick is read synchronously inside the change
-// handler (the File list is copied out before anything
-// else runs) and the input's value is cleared after, so
-// re-picking the same file fires the handler again.
-//
-// The verb-outcome contract, scoped to the field's own
-// acts: an async act (onRemove) resolving to a string is
-// a REFUSAL — the string renders as an alert line
-// (role="alert") under the field and the file stays (the
-// held state is the consumer's served state; the field
-// removes nothing itself). Success (a void resolution)
-// clears any standing refusal. A rejecting callback
-// never reads as success: its message renders the same
-// way. The refusal contract for a follow-up DRAWER — the
-// string rendering in the drawer's footer while the
-// drawer stays open — binds the consuming surface's
-// drawer, not this field: the served-record drawer mode
-// is a workflow composition, held behind the pattern
-// (plan Step 5), and no drawer is built here.
-//
-// Wiring form (FilePicker): exactly one hidden input and
-// no chrome at all, for surfaces whose attach triggers
-// are their own presentations (tiles, add rows, distant
-// drawer acts). It registers its open act through
-// onPickerReady on mount (null on unmount) so a distant
-// act fires the same picker. Its onPick hands up File[]
-// — the one signature for both forms — even when
-// `multiple` is off and the array holds a single File.
-//
-// The label renders as a span in the Field label idiom,
-// not as a <label>: a label element bound to the hidden
-// input would forward clicks from the held rows' text to
-// the picker, so the field's name is a statement beside
-// the control, never a second trigger for it.
+// FileField — the kit's one file input, in field and wiring (FilePicker) forms.
+// The label is a span, not a <label>: a label bound to the hidden input
+// would forward clicks from the held rows' text to the picker.
 // Contract: context/component-contracts.md#file-field.
 
 import {
@@ -74,11 +22,9 @@ export type HeldFile = {
   meta?: string;
 };
 
-/** The synchronous pick read both forms share: copy the
- *  File list out inside the change handler, then clear
- *  the input's value so re-picking the same file fires
- *  again. Clearing before the copy would empty the list;
- *  not clearing would swallow the re-pick. */
+/** Copy the File list out inside the change handler before
+ *  clearing the input's value: clearing first would empty
+ *  the list; not clearing would swallow a re-pick. */
 function readPick(e: ChangeEvent<HTMLInputElement>, onPick: (files: File[]) => void) {
   const picked = e.target.files ? Array.from(e.target.files) : [];
   e.target.value = "";
@@ -90,19 +36,16 @@ export type FileFieldProps = {
    *  statement of what the field IS; consequence and
    *  refusal text live under the field, never here. */
   label: string;
-  /** Multi mode: the attach row stands while files are
-   *  held and the input takes several files per pick.
-   *  Single mode (default): the attach row retires while
-   *  a file is held. */
+  /** Multi: the attach row stands while files are held;
+   *  single (default): it retires while a file is held. */
   multiple?: boolean;
   accept?: string;
   /** The held files, served by the consumer. */
   files: HeldFile[];
   onPick: (files: File[]) => void;
-  /** The remove act. Follows the verb-outcome contract:
-   *  resolving to a string is a refusal (the string
-   *  renders under the field, the file stays); resolving
-   *  void is success. Absent ⇒ no remove act renders. */
+  /** Resolving to a string is a refusal: the string renders
+   *  under the field and the file stays; void is success.
+   *  Absent ⇒ no remove act renders. */
   onRemove?: (id: string) => void | string | Promise<string | void>;
   /** Absent ⇒ no view act renders on the rows. */
   onView?: (file: HeldFile) => void;
@@ -318,12 +261,9 @@ export type FilePickerProps = {
   onPickerReady?: (open: (() => void) | null) => void;
 };
 
-/** The wiring form: exactly one hidden input, no field
- *  chrome, no trigger of its own — the surface's own
- *  presentations are the triggers, registered through
- *  onPickerReady or fired by the surface's own seat for
- *  this input. The pick is routed by the surface, never
- *  form-posted. */
+/** Wiring form: one hidden input, no chrome or trigger of
+ *  its own; the surface's presentations fire it via
+ *  onPickerReady. The pick is never form-posted. */
 export function FilePicker({ accept, multiple = false, onPick, onPickerReady }: FilePickerProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
 

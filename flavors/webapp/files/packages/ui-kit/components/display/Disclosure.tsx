@@ -1,29 +1,12 @@
-// Disclosure — the kit's fold (kit gap: the grouped
-// family had rows but no fold): a section whose closed
-// header carries the label and its summary sentence
-// alone, and whose body renders only when open — absent
-// from the tree when closed, never merely hidden. The
-// expand chevron is internal and rotating; it is a
-// different glyph from the row family's push chevron
-// (8×13, in GroupedList), which never rotates — the two
-// stay distinct by construction, so a surface never
-// reads a fold as a navigation push or the reverse.
-// One-open-at-a-time coordination is not this
-// component's business: each Disclosure owns its own
-// state (controlled via `open`/`onOpenChange`, or
-// uncontrolled from `defaultOpen`), and a consumer that
-// wants an accordion coordinates the controlled form
-// itself. Pure form-model: label, summary, and the dirty
-// state arrive as data; the body is the consumer's own
-// content, mounted in place inside this component's
-// bounded region.
+// Disclosure — the kit's fold: a section whose closed header carries the
+// label and its summary sentence alone, and whose body renders only when
+// open — absent from the tree when closed, never merely hidden.
+// One-open-at-a-time coordination is the consumer's, via the controlled form.
 import { type ReactNode, useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-/** The expand chevron — Lucide's ChevronDown, rotating
- *  180° on open so the closed form points down (more
- *  below) and the open form points up (collapse).
- *  Rotation rides the kit's panel motion tokens. */
+/** The expand chevron: rotates 180° on open, riding the kit's
+ *  panel motion tokens. */
 function ExpandChevron({ open }: { open: boolean }) {
   return (
     <ChevronDown
@@ -45,10 +28,9 @@ function ExpandChevron({ open }: { open: boolean }) {
 export type DisclosureProps = {
   /** The section's name — the header's label line. */
   label: ReactNode;
-  /** The one summary sentence the closed header carries
-   *  beside the label: what the section holds, in its
-   *  current state. The closed form is label + summary
-   *  alone; nothing else renders above the body. */
+  /** The one summary sentence the closed header carries beside the label:
+   *  what the section holds, in its current state. The closed form is
+   *  label + summary alone; nothing else renders above the body. */
   summary: ReactNode;
   /** The section holds unsaved changes: a marker with
    *  the words "Unsaved changes" rides beside the label. */

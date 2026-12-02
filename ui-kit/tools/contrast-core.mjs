@@ -63,11 +63,9 @@ export function ratioRgb(fg, bg) {
   if (l1 < l2) [l1, l2] = [l2, l1];
   return (l1 + 0.05) / (l2 + 0.05);
 }
-// Resolve a status hue $value to a hex: literal, a DTCG
-// alias into the primitives, a var(--ui-status-<other>)
-// reference to another status's hue, or deferred's
-// var(--ui-content-secondary) (the palette/mode's own
-// secondary content token).
+// Resolve a status hue $value to a hex: literal, a DTCG alias,
+// a var(--ui-status-<other>) reference to another status's hue,
+// or deferred's var(--ui-content-secondary) (the mode's secondary).
 export function resolveHue(raw, palette, mode, seen = new Set()) {
   if (raw.startsWith("#")) return raw;
   if (raw === "var(--ui-content-secondary)") {

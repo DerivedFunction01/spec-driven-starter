@@ -1,19 +1,5 @@
-// Fields — the kit's form controls (F4 of the entries
-// critic pass): a native <select> and a native
-// <input> under kit chrome, plus the Field labelled
-// wrapper. Native semantics underneath, exactly as
-// SegmentedControl sits on native radios: the browser's
-// own behaviour (IME, autofill, screen readers, the
-// platform picker) is the kit's, and the chrome is the
-// StateControls input/select row's — surface-2 fill,
-// 1px field-border (the priced boundary role, contrast
-// gate Part 6 B1), button radius, primary text, 38px
-// (44px coarse), the one focus ring,
-// disabled surface-1 + opacity 0.55 + secondary text —
-// so StateControls' generated fields and the hand-built
-// forms render as one family. The appearance idiom lives
-// HERE and StateControls consumes it too, so the two
-// never drift.
+// Fields — the kit's form controls: a native <select> and <input> under kit chrome, plus the Field wrapper.
+// Native semantics underneath; the appearance idiom lives here and StateControls consumes it, so the two never drift.
 // Contract: context/component-contracts.md#fields.
 
 import {
@@ -28,16 +14,9 @@ import {
 } from "react";
 import { ChevronDown } from "lucide-react";
 
-/** The field appearance, shared by StateControls and the
- * hand-built forms. Inline style for the token plumbing
- * (the kit's convention); classes carry sizing, the focus
- * ring, and the disabled treatment. Width is w-full
- * (mobile critic, K1): a field fills its
- * container — without a width the control renders at its
- * intrinsic size (a text input at the 234px HTML default)
- * and its value clips inside wider form columns. A call
- * site that needs a narrower field constrains its
- * container or pins a width class of its own. */
+/** The field appearance, shared by StateControls and hand-built forms.
+ * Width is w-full: a field fills its container; a narrower field
+ * constrains its container or pins a width class of its own. */
 export const FIELD_STYLE: CSSProperties = {
   backgroundColor: "var(--ui-surface-2)",
   color: "var(--ui-content-primary)",
@@ -55,10 +34,9 @@ export type SelectProps = SelectHTMLAttributes<HTMLSelectElement> & {
   ariaLabel?: string;
 };
 
-/** A native select in kit chrome. Options are data, not
- * children, so every call site states its full option set
- * (including an explicit placeholder option when the
- * field starts unset). */
+/** A native select in kit chrome. Options are data, not children,
+ * so every call site states its full option set, including an
+ * explicit placeholder option when the field starts unset. */
 export function Select({ options, ariaLabel, className, style, ...rest }: SelectProps) {
   return (
     <select
@@ -94,11 +72,9 @@ export function Input({ ariaLabel, className, style, ...rest }: InputProps) {
   );
 }
 
-/** The wiring a Field hands its control alongside the
- * id: `describedBy` is the id list (help and/or error)
- * the control carries as `aria-describedby`, and
- * `invalid` is the control's `aria-invalid` state — set
- * exactly when an error is present. */
+/** The wiring a Field hands its control: `describedBy` is the
+ * `aria-describedby` id list, and `invalid` is the `aria-invalid`
+ * state, set exactly when an error is present. */
 export type FieldControlBinding = {
   describedBy?: string;
   invalid: boolean;
@@ -111,33 +87,24 @@ export type FieldProps = {
   /** Visually hidden label instead (filter-bar groups,
    * where the group heading names the field). */
   labelHidden?: boolean;
-  /** Help text: a small secondary line under the
-   * control. Guidance, not validation — it renders
+  /** Help text: guidance, not validation — it renders
    * whether or not an error is present. */
   help?: string;
-  /** The validation error. It renders through the one
-   * alert form (a `role="alert"` block in the fail dress,
-   * the NoticeRow fail tokens) — never a plain paragraph
-   * — and marks the control invalid through the binding
-   * the render prop receives. */
+  /** The validation error: renders through the one alert form,
+   * never a plain paragraph, and marks the control invalid
+   * through the binding the render prop receives. */
   error?: string;
-  /** The control: a render prop receiving the generated
-   * id, so any kit control binds to the label, and the
-   * field's binding (described-by / invalid), which the
-   * control spreads onto itself. Existing call sites
-   * that take only the id keep compiling unchanged. */
+  /** The control: a render prop receiving the generated id and
+   * the field's binding, which the control spreads onto itself.
+   * Call sites that take only the id keep compiling unchanged. */
   children: (id: string, binding: FieldControlBinding) => ReactNode;
   className?: string;
   style?: CSSProperties;
 };
 
-/** The labelled-field wrapper: a visible label bound to
- * its control by htmlFor, in the label idiom the entries
- * forms already use. The label is a statement of what the
- * field IS; validation and consequence text live with the
- * control's section, never in the label. Help and error
- * ride under the control: help as a quiet secondary line,
- * the error through the one alert form. */
+/** The labelled-field wrapper. The label states what the field
+ * is; validation and consequence text live with the control's
+ * section, never in the label. */
 export function Field({
   label,
   labelHidden = false,
@@ -219,16 +186,9 @@ export type CellFieldProps = {
   children: ReactElement;
 };
 
-/** CellField — the bare posture for a control that lives
- * inside a table cell: it renders the control alone — no
- * wrapper element, no visible label — with the column
- * header applied as the control's `aria-label` when the
- * control does not already carry one. The block
- * composition of Field (wrapper, visible label, help,
- * error) is invalid inside a cell and is not offered
- * here: the surface owns validation display. Kind
- * discipline: check and text-like kinds only — select,
- * file, textarea, and password have no cell form. */
+/** CellField — a control alone inside a table cell, the column
+ * header applied as its `aria-label` unless it already carries
+ * one. Check and text-like kinds only; the surface owns validation. */
 export function CellField({ label, children }: CellFieldProps) {
   const child = Children.only(children) as ReactElement<{ "aria-label"?: string }>;
   if (child.props["aria-label"]) {
@@ -239,16 +199,9 @@ export function CellField({ label, children }: CellFieldProps) {
 
 export type ToolbarSelectProps = SelectProps;
 
-/** ToolbarSelect — the bare-posture select for a toolbar
- * row: the native select in the field chrome at full row
- * height (the FIELD_CLASSES 38px / 44px-coarse measure),
- * with a reserved chevron slot — the glyph is absolutely
- * positioned, pointer-events-none, over padding the
- * select reserves, so the value never runs under it.
- * The contract is commit-on-change: it is the native
- * select, the pick commits the moment it changes, with
- * no staging and no editor — the staged form is
- * PickerSelect's, not this one's. */
+/** ToolbarSelect — the bare-posture select for a toolbar row.
+ * Commit-on-change: the pick commits the moment it changes, with
+ * no staging and no editor — the staged form is PickerSelect's. */
 export function ToolbarSelect({ className, ...rest }: ToolbarSelectProps) {
   return (
     <span className="relative inline-flex max-w-full">

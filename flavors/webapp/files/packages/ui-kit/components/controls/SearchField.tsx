@@ -1,33 +1,7 @@
-// SearchField — the kit's search input, and the ruled
-// occupant of AppShell's `search` slot. A native
-// type="search" input under the Fields appearance idiom
-// (FIELD_STYLE / FIELD_CLASSES consumed from Fields.tsx,
-// never copied), with the three things a hand-rolled
-// search box gets wrong owned structurally instead of by
-// call-site discipline:
-//
-// - The leading search icon is an inset the component
-//   owns: the glyph sits absolutely positioned over the
-//   field's left padding (pointer-events-none), and the
-//   input's left padding is set inline past it, so text
-//   can never run under the magnifier.
-// - The clear act is the component's own button
-//   (aria-label "Clear search"), rendered only while the
-//   value is non-empty, seated in a right inset the input
-//   reserves inline whenever it shows. The browser's
-//   native cancel glyph is suppressed in the class list,
-//   so the two clear acts can never overlap.
-// - The Enter guard is unconditional and FIRST in the key
-//   handler: Enter is preventDefaulted before any
-//   consumer callback runs, so a search box can never
-//   submit its host form. Enter may still search — the
-//   optional onSubmit fires after the guard.
-//
-// An optional results line renders under the field while
-// the query is non-empty, its figure through the kit's
-// one count formatter (lib/format-count).
-// Contract: ui-kit/README.md, "Additions from the empkit
-// register" — SearchField.
+// SearchField — the kit's search input.
+// Enter is preventDefaulted unconditionally, before any
+// consumer callback, so it can never submit its host form.
+// Contract: ui-kit/README.md, "Additions from the empkit register".
 
 import { type KeyboardEvent, useRef } from "react";
 import { Search, X } from "lucide-react";

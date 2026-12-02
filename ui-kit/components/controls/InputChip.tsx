@@ -1,22 +1,6 @@
-// InputChip — a user-entered value token: the chip
-// form for a value the user themselves supplied (a
-// typed tag, a picked code, an entered address), as
-// distinct from StatusChip, which renders a served
-// status. The dress is the chip family's (the pill
-// radius, the small semibold line), in the neutral
-// sunken form — an entered value carries no tone.
-// The remove act is REQUIRED: it is a prop the type
-// cannot omit, and there is no remove-less form of
-// this component — a token the user entered and
-// cannot remove is a trap, not a display. The act is
-// an icon button whose accessible name carries the
-// value (`Remove <label>`), so a list of tokens reads
-// as a list of distinct removals.
-// Truncation: the label may ellipsize inside the chip
-// — this component is the named control-internal
-// ellipsis seat. The chip is capped in width and the
-// label truncates within that cap; the remove act is
-// flex-none and is never what gets squeezed.
+// InputChip — a user-entered value token, distinct from StatusChip's served status.
+// onRemove is required: there is no remove-less form — an entered
+// token the user cannot remove is a trap, not a display.
 // Contract: README, "Additions from the empkit register".
 import { X } from "lucide-react";
 

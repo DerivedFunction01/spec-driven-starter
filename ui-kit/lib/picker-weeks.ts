@@ -1,11 +1,7 @@
-// picker-weeks — the date picker's pure layout function:
-// the full weeks containing a month, as day cells. Pure
-// ISO string math (YYYY-MM-DD) — no date library, no
-// clock: the caller owns "today" and passes it in, and
-// bounds compare lexicographically, which is exact for
-// the ISO form. Out-of-month days are part of the grid
-// (they complete the weeks) and stay pickable — only the
-// min/max bounds disable a day.
+// picker-weeks — the date picker's pure layout function: the full
+// weeks containing a month, as day cells. Pure ISO string math, no
+// clock — the caller passes "today" in, and bounds compare
+// lexicographically. Out-of-month days stay pickable; only min/max disable.
 
 export type PickerDay = {
   /** The day as an ISO date string, YYYY-MM-DD. */
@@ -46,10 +42,9 @@ function daysInMonth(year: number, month: number): number {
   return new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
 }
 
-/** The full weeks containing the month: whole 7-day rows
- *  from the week containing the 1st through the week
- *  containing the last day, neighbouring months' days
- *  included. */
+/** The full weeks containing the month: whole 7-day rows from
+ *  the week containing the 1st through the week containing
+ *  the last day, neighbouring months' days included. */
 export function buildPickerWeeks(input: PickerWeeksInput): PickerDay[][] {
   const { year, month, todayISO, minISO, maxISO } = input;
   const weekStartsOn = input.weekStartsOn ?? 1;
@@ -79,10 +74,9 @@ export function buildPickerWeeks(input: PickerWeeksInput): PickerDay[][] {
   return weeks;
 }
 
-/** The ISO date `delta` months from `iso`, the day
- *  clamped to the target month's length (Jan 31 + 1
- *  month is Feb 28/29, never Mar 3). The picker's month
- *  navigation rides this. */
+/** The ISO date `delta` months from `iso`, the day clamped
+ *  to the target month's length (Jan 31 + 1 month is
+ *  Feb 28/29, never Mar 3). */
 export function addMonths(iso: string, delta: number): string {
   const year = Number(iso.slice(0, 4));
   const month = Number(iso.slice(5, 7)) - 1;

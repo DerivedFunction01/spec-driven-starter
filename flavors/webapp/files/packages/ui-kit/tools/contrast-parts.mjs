@@ -28,11 +28,9 @@ for (const [name, st] of Object.entries(tokens.status)) {
     }
   }
 }
-// Part 2 — content tokens x surfaces (scanner rule 1).
-// Every content voice — primary, secondary, and muted —
-// holds the AA bar (4.5:1) on every surface, fatally.
-// Muted joined the fatal set under the critic
-// finding B-2 (see the header note).
+// Part 2 — content tokens x surfaces: every content voice
+// (primary, secondary, muted) holds the fatal AA bar (4.5:1)
+// on every surface.
 const CONTENT_VOICES = ["primary", "secondary", "muted"];
 export let contentChecked = 0;
 export let contentFailures = 0;
@@ -58,12 +56,9 @@ for (const palette of Object.keys(tokens.semantic)) {
   }
 }
 
-// Part 3 — text on status tints (finding N-1; see the
-// header note). A tint is color-mix(hue, N%, transparent)
-// composited over the surface beneath, so the rendered
-// background is the per-channel blend of the hue at N%
-// with that surface; a mix of two opaque colours is the
-// same blend without the surface step.
+// Part 3 — text on status tints. A tint is color-mix(hue, N%,
+// transparent) over the surface beneath, so the ground is the
+// per-channel blend of the hue at N% with that surface.
 export let tintChecked = 0;
 export let tintFailures = 0;
 function checkTint(family, label, fgRgb, bgRgb) {
@@ -121,11 +116,9 @@ for (const palette of Object.keys(tokens.semantic)) {
     }
   }
 }
-// B — the mix badges (LogRow KindBadge tones, AppShell
-// hot CountBadge): text = color-mix(hue, FG%, the
-// palette/mode's content-primary) on the hue's tint.
-// The percentages are the components' constants,
-// mirrored here (see the header note).
+// B — the mix badges (LogRow KindBadge, AppShell hot
+// CountBadge): text = color-mix(hue, FG%, content-primary)
+// on the hue's tint. Percentages are the components', mirrored.
 for (const [tone, ref] of Object.entries(BADGE_TONES)) {
   const hue = hexToRgb(resolveHue(ref, "olive", "light"));
   for (const palette of Object.keys(tokens.semantic)) {
@@ -168,10 +161,8 @@ for (const palette of Object.keys(tokens.semantic)) {
   }
 }
 
-// Part 4 — text on solid fills (finding F-2; see the
-// header note). The fills are opaque, so the pair is the
-// whole story: the fill token and its on- token, read
-// straight from the semantic tokens (DTCG aliases
+// Part 4 — text on solid fills: the fill token and its on-
+// token, read straight from the semantic tokens (DTCG aliases
 // resolved), per palette x mode.
 export let solidChecked = 0;
 export let solidFailures = 0;
@@ -205,32 +196,15 @@ for (const palette of Object.keys(tokens.semantic)) {
   }
 }
 
-// Part 5 — Button state pairs (see the header note).
-// The component's state mixes, mirrored as data:
-// primary active = accent at BTN_PRIMARY_ACTIVE_PCT
-// toward the shade endpoint; danger hover = danger at
-// BTN_DANGER_HOVER_PCT; danger active = danger at
-// BTN_DANGER_ACTIVE_PCT. Rest and primary-hover states
-// are the plain tokens (already in Part 4's net as
-// pairs; they repeat here so the family reads whole, as
-// the component defines it).
+// Part 5 — Button state pairs: the component's state mixes, mirrored
+// as data — primary active = accent at BTN_PRIMARY_ACTIVE_PCT toward
+// the shade endpoint; danger hover/active at their BTN_* percentages.
 const BTN_PRIMARY_ACTIVE_PCT = 88;
 const BTN_DANGER_HOVER_PCT = 88;
 const BTN_DANGER_ACTIVE_PCT = 78;
-// The component's mix endpoint: the press-shade token
-// (black in light modes, white in dark), resolved per
-// palette x mode in the loop below, the way Part 4
-// resolves its pairs. The step direction is the
-// token's, per mode — the same discipline as
-// accent-hover, which steps darker under white text and
-// lighter under dark text. A fixed step toward black
-// spends the dark modes' contrast against their own
-// dark on-accent text: at the uncured endpoint the
-// danger active state (78% toward black) measured
-// 3.92:1 olive/dark and 3.67:1 teal/dark — the failure
-// this part was added to pin (see gate-red in the F9b
-// evidence) — and danger hover cleared the bar by only
-// 0.03 in teal/dark.
+// The mix endpoint is the press-shade token, resolved per
+// palette x mode; its step direction is per mode — a fixed
+// step toward black spends the dark modes' own contrast.
 export let buttonChecked = 0;
 export let buttonFailures = 0;
 function checkButton(label, fgRgb, bgRgb) {

@@ -1,42 +1,7 @@
-// GroupedList — the iOS form vocabulary of the kit sheet,
-// one home (kit gap K1): the inset
-// grouped list and its rows — GroupLabel, Row, StatRow,
-// SwitchRow, RadioRow, NoticeRow, ActionRow. The four apps
-// composed this family locally, in four dialects, from kit
-// tokens; the forms here are the shipped consensus of those
-// dialects (the scheduler's two-line Row discipline, the
-// attention app's checkmark RadioRow, the runner's divider
-// rule), stated once as pure form-model: labels, values,
-// and states arrive as data, and the rows carry no per-app
-// knowledge. Interactive controls inside the rows are the
-// kit's own primitives (Toggle here; Button, SegmentedControl
-// ride as row content).
-//
-// Row discipline (the owner's row ruling, from
-// the lease-row and label-fix cures): the label gets its
-// own line and flexes across the full row width; nothing
-// that must stay whole ever competes with it there. A
-// badge rides that line only through the badge slot —
-// flex-none, paid for first, it can never clip (the entity
-// form: the runner's lease rows, line 1 = title + badge,
-// line 2 = details). Trailing content (`end`) rides the
-// details line when a sub is present, right-aligned and
-// flex-none, so the details text truncates and the chip
-// never clips; with no sub it rides the label line.
-//
-// Row contract upgrades (empkit register, Step 8): the
-// value-or-"Not set" trailing form and per-intent chip
-// placement. `value` is the served value rendered in the
-// `end` position discipline; with no value, the not-set
-// form renders the not-set text in the secondary dress —
-// and with neither requested, nothing renders (honest
-// absence, no placeholder). A `chip` is placed per
-// intent, never in a uniform slot: `trailing` rides
-// line 1 under the badge-slot discipline, `own-row`
-// takes its own right-aligned line between the label
-// line and the details line so it never squeezes the
-// title. A chip never sits left and never breaks the
-// row's leading edge.
+// GroupedList — the kit's inset grouped list and its rows (GroupLabel, Row,
+// StatRow, SwitchRow, RadioRow, NoticeRow, ActionRow), one home: labels,
+// values, and states arrive as data; the rows carry no per-app knowledge.
+// The label owns its line; trailing content is flex-none, so no chip clips.
 import { type CSSProperties, type ReactNode } from "react";
 import { Check, ChevronRight, TriangleAlert } from "lucide-react";
 import { Toggle } from "../controls/Toggle";
@@ -92,32 +57,24 @@ export type RowProps = {
   /** Trailing content — rides the details line when `sub`
    *  is present, else the label line. Flex-none. */
   end?: ReactNode;
-  /** The served value, rendered as the trailing content
-   *  under the `end` position discipline. Mutually
-   *  exclusive with `end`: when both are passed, `end`
-   *  wins and `value` is ignored. */
+  /** The served value, rendered as trailing content under the `end`
+   *  discipline. Mutually exclusive with `end`: when both are passed,
+   *  `end` wins and `value` is ignored. */
   value?: ReactNode;
-  /** The not-set text rendered (in the secondary dress,
-   *  in the trailing position) when `value` is undefined.
-   *  Passing it — or `showNotSet` — is what asks for the
-   *  not-set form; with neither, an absent value renders
-   *  nothing (honest absence). */
+  /** The not-set text rendered when `value` is undefined. Passing it —
+   *  or `showNotSet` — asks for the not-set form; with neither, an
+   *  absent value renders nothing (honest absence). */
   notSetText?: string;
-  /** Ask for the not-set form with the default text
-   *  ("Not set") when `value` is undefined; `notSetText`
-   *  overrides the text. */
+  /** Ask for the not-set form with the default text ("Not set") when
+   *  `value` is undefined; `notSetText` overrides the text. */
   showNotSet?: boolean;
-  /** A status chip placed per intent (see
-   *  `chipPlacement`), never left, never breaking the
-   *  leading edge. Distinct from `badge`: when both are
-   *  passed, `badge` keeps line 1 and the chip follows
-   *  its own placement. */
+  /** A status chip placed per intent (see `chipPlacement`), never left.
+   *  Distinct from `badge`: when both are passed, `badge` keeps line 1
+   *  and the chip follows its own placement. */
   chip?: ReactNode;
-  /** `trailing` (the default): the chip rides line 1,
-   *  flex-none, under the badge-slot discipline.
-   *  `own-row`: the chip takes its own right-aligned line
-   *  between the label line and the details line, so it
-   *  never squeezes the title. */
+  /** `trailing` (default): the chip rides line 1, flex-none. `own-row`:
+   *  its own right-aligned line between the label and details lines,
+   *  so it never squeezes the title. */
   chipPlacement?: "trailing" | "own-row";
   chevron?: boolean;
   /** Present ⇒ the row is the open action (a button). */
@@ -253,11 +210,9 @@ export type SwitchRowProps = {
   disabled?: boolean;
 };
 
-/** SwitchRow — a labelled row whose control is the kit
- *  Toggle. The row carries the visible label; the Toggle's
- *  own label span is visually hidden (it stays in the
- *  accessibility tree as the switch's name) — the
- *  composition every app hand-rolled, internalized here. */
+/** SwitchRow — a labelled row whose control is the kit Toggle. The
+ *  Toggle's own label span is visually hidden but stays in the
+ *  accessibility tree as the switch's name. */
 export function SwitchRow({ label, sub, checked, onChange, disabled }: SwitchRowProps) {
   return (
     <div className="flex min-h-[47px] w-full flex-nowrap items-center gap-3 px-3.5 py-[11px]">
@@ -297,11 +252,9 @@ export type RadioRowProps = {
   onSelect: () => void;
 };
 
-/** RadioRow (kit sheet: "RadioRow (checkmark)") — one
- *  option of a single-choice group: label + sub-line, an
- *  accent checkmark when selected. The consumer wraps the
- *  group in role="radiogroup". For a standalone round
- *  radio control outside a row, see Radio in Checkbox.tsx. */
+/** RadioRow — one option of a single-choice group: label + sub-line,
+ *  an accent checkmark when selected. The consumer wraps the group
+ *  in role="radiogroup". */
 export function RadioRow({ label, sub, selected, onSelect }: RadioRowProps) {
   return (
     <button

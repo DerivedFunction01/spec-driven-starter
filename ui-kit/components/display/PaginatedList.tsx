@@ -1,15 +1,7 @@
-// PaginatedList — the served-pagination wrapper, in two
-// postures: `more` (the position line + a Show more act)
-// and `pages` (the range line, a per-page select, and
-// prev/next). The position text arrives served, as a
-// string, and renders verbatim — the component derives
-// nothing and formats nothing: it never counts children,
-// never computes a range, never formats a total. The
-// current page likewise arrives as a prop; the component
-// holds no page state over served data — a page change
-// is a callback carrying the requested page, and the
-// per-page select commits on change through its callback.
-// The page's rows are the caller's, rendered as given.
+// PaginatedList — the served-pagination wrapper (`more` and `pages`
+// postures). The position text arrives served and renders verbatim: the
+// component derives nothing, counts nothing, and holds no page state —
+// a page change is a callback carrying the requested page.
 import type { ReactNode } from "react";
 import { Button } from "../controls/Button";
 import { Select } from "../controls/Fields";

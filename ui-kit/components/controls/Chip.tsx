@@ -41,14 +41,8 @@ const WORDS: Record<RuledStatus, string> = {
   abandoned: "Abandoned",
 };
 
-// The pill itself stays 24px (the chip contract); the pressable
-// form's TARGET is the full contract height: a transparent,
-// borderless hit-area span inside the button stretches the
-// button's box to 38px (44px coarse) while the pill — the
-// button's first flex row — keeps its own 24px. The two boxes
-// are separate elements, so the target grows without the pill
-// growing (ui-context: interactive targets never shrink below
-// 38px; the chip's own size is its contract size).
+// The pill stays 24px; the pressable form's separate hit-area span stretches
+// the button's target to 38px (44px coarse) without growing the pill.
 const BASE_CLASSES =
   "inline-flex h-6 max-w-full min-w-0 items-center gap-1.5 px-2.5 text-xs font-medium whitespace-nowrap";
 

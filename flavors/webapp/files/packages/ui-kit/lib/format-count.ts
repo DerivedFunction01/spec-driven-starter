@@ -1,19 +1,7 @@
-// formatCount — the kit's ONE count formatter. Every
-// number-bearing component (Counter, the search results
-// line, chips that carry a count) renders its figure
-// through here, so no component invents digit strings and
-// no count overflows its dress.
-//
-// The ruled form (empkit register, item 7): exact to 999.
-// From 1,000 the figure compacts in its own unit — one
-// decimal, trailing zero dropped (1000 → "1k",
-// 1250 → "1.3k", 12000 → "12k"); at ≥100 in the unit the
-// figure is an integer (999,499 → "999k"); a figure that
-// rounds up to 1,000 in its unit promotes to the next
-// unit (999,950 → "1M"). The same form holds for M, B, T.
-// `compact` reports "this is a rounding", so a caller can
-// choose its rendering path (a title or spoken form can
-// carry the exact figure the dress cannot).
+// formatCount — the kit's ONE count formatter; every number-bearing
+// component renders through here. Exact to 999; from 1,000 the figure
+// compacts in its own unit — one decimal, trailing zero dropped,
+// integer at ≥100 in the unit, promotion at 1,000. `compact` = rounding.
 
 export type FormattedCount = {
   text: string;

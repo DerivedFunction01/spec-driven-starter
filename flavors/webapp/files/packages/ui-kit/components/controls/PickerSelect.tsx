@@ -1,42 +1,6 @@
-// PickerSelect — the picker select: an additional
-// select form beside the native Select, NOT a
-// replacement for it. The native Select remains the
-// default everywhere; this form applies only where a
-// native select cannot carry the surface — more than
-// ten options, served per-option state, or a staged
-// commit the surface requires (the plan's recorded
-// usage boundary).
-// The face is a grouped row: the label sits left in a
-// slot floored at min-content, so it can never be
-// painted over; the value region flexes and wraps — a
-// long value wraps to its own line rather than
-// truncating or running under the label — and the
-// chevron owns a fixed right slot. The face shows the
-// served value label (`valueLabel`, falling back to
-// the matching option's label) or "Not set" in the
-// not-set dress.
-// Two presentations on the one responsive seam: phone
-// is the kit Sheet listing the options as radio rows,
-// the pick STAGED in local state and committed only
-// by the foot's one primary act ("Done") — closing
-// discards the staging. Desktop is an anchored panel
-// under the face with the kit SearchField at its head
-// and immediate commit on pick; Escape and
-// outside-press close it, and there is nothing staged
-// to discard.
-// The filter IS the SearchField, composed, not a bare
-// input in its dress: SearchField's Enter guard
-// preventDefaults FIRST, unconditionally, so the
-// filter can never submit its host form; then its
-// onSubmit commits the top matching option through
-// the ordinary pick path, and its own clear act
-// empties the filter through the same onChange. An
-// empty filter result renders "No options match." as
-// a plain line.
-// Form-post carriage: with a `name`, the COMMITTED
-// value alone rides a hidden input; a merely staged
-// pick never reaches it. The component holds no option
-// state beyond the open editor's staging and filter.
+// PickerSelect — picker select beside the native Select, not a replacement.
+// Phone stages the pick and commits only on Done; closing discards staging.
+// With `name`, only the committed value rides the hidden input.
 // Contract: README, "Additions from the empkit register".
 
 import { useEffect, useState } from "react";
@@ -113,27 +77,24 @@ export function PickerSelect({
   );
 
   /** The ordinary pick path: desktop picks commit at
-   *  once through here, and the filter's Enter commits
-   *  its top match through here too — no second path. */
+   *  once, and the filter's Enter commits its top match
+   *  through here too — no second path. */
   const pickDesktop = (optionValue: string) => {
     onCommit(optionValue);
     setOpen(false);
   };
 
-  /** The filter's Enter, wired to SearchField's
-   *  onSubmit: SearchField's own guard preventDefaults
-   *  Enter before this runs, so the commit below can
-   *  never submit the host form; the top match commits
-   *  through the ordinary pick path — no second path. */
+  /** Wired to SearchField's onSubmit: its guard runs
+   *  first, so this commit can never submit the host
+   *  form. */
   const commitTopMatch = () => {
     const top = filtered.find((option) => !option.disabled);
     if (top) pickDesktop(top.value);
   };
 
-  /** One option list, two commit shapes: the phone
-   *  list stages, the desktop list commits. A disabled
-   *  option renders as a plain muted row in both — it
-   *  is not a pick that silently does nothing. */
+  /** One option list, two commit shapes: phone stages,
+   *  desktop commits. A disabled option is a plain muted
+   *  row, not a pick that silently does nothing. */
   const optionList = (onPick: (optionValue: string) => void, selected: string | null) => (
     <div role="radiogroup" aria-label={ariaLabel ?? label}>
       <GroupedList>

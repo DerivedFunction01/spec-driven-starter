@@ -1,21 +1,7 @@
-// Dialog — the centred dialog (overlay contracts). The
-// Sheet's construction idiom — backdrop button, Escape
-// listener, focus moves to the panel on open, the visible
-// title is the accessible name — in the centred form: for
-// dialog needs that are not the Sheet's side panel and
-// not commit guards (guards route through Guard, which
-// composes this dialog for its dialog rung).
-// Header contract: the close act is THE close — an X at
-// the header's top-right, absolutely positioned, and the
-// title container carries a close reserve (padding-right
-// at the px-10 measure) so a long title wraps inside its
-// own measure and never runs under the close act. No
-// second close renders anywhere: the backdrop dismisses,
-// Escape dismisses, and neither is a second close act.
-// The content region scrolls inside the panel's bound
-// (max height net of the root's padding) and the footer
-// wraps exactly as the Sheet's footer wraps.
-// Contract: context/component-contracts.md#dialog.
+// Dialog — the centred dialog. The header's X is THE close —
+// no second close renders anywhere — and the title carries a
+// close reserve so it never runs under the X. Commit guards
+// route through Guard, which composes this dialog.
 import { type ReactNode, useEffect, useRef } from "react";
 
 export type DialogProps = {

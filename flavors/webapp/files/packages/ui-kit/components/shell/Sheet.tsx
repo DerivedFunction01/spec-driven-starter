@@ -1,25 +1,7 @@
-// Sheet — modal panel / confirm sheet (the approve confirm is
-// the canonical use). Escape (document listener) + backdrop
-// button close; focus moves to the panel on open; the visible
-// title is the accessible name.
-// Panel contract (mobile critic, K2): the panel's
-// width is net of its own margins (100% − 1rem against the
-// m-2), so its margin box never overflows the root — the
-// w-full + m-2 form rendered at x=−8 on phone. The content
-// region scrolls (overflow-y-auto over the min-h-0 bound):
-// a form taller than the panel scrolls inside it instead of
-// painting over the footer. The footer wraps, and its
-// children hold their natural width, so a crowded action
-// row wraps to a second line instead of ellipsizing its
-// labels to stubs.
-// The fullHeight form (overlay contracts): at phone width
-// the panel takes the whole viewport height (100dvh, no
-// margin, full width) so a long editor's foot stays
-// pinned by the same flex column — the body region grows
-// (min-h-0 flex-1) and scrolls, the footer rides the
-// flow after it. On desktop, or without fullHeight, the
-// panel renders exactly as the standard form.
-// Contract: context/component-contracts.md#sheet.
+// Sheet — modal panel / confirm sheet: Escape and the backdrop close,
+// focus moves to the panel on open, the visible title is the accessible
+// name. Panel width is net of its own margins — its margin box never
+// overflows the root — and content scrolls inside the panel's bound.
 import { type ReactNode, useEffect, useRef } from "react";
 import { useIsPhone } from "../../lib/responsive";
 

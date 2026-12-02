@@ -1,14 +1,7 @@
-// KitSpecimenAdditions — the additions half of the kit
-// specimen harness (NOT a section component; sections never
-// import it). Renders the kit primitives added after the
-// original harness — search, counter, date picking,
-// disclosure, file fields, the overlay contracts, pagination,
-// the picker select, the input chip, the editor shell, and
-// the row and field upgrades — in their contracted variants
-// with local fixture state, so the contracts matrix is
-// reviewable in one render. Split from Specimen.tsx along
-// the additions seam to keep each harness file under the
-// line cap; the original sections stay in Specimen.tsx.
+// KitSpecimenAdditions — the additions half of the specimen
+// harness (NOT a section component; sections never import
+// it). Renders the primitives added after the original
+// harness in their contracted variants with fixture state.
 import { type ReactNode, useRef, useState } from "react";
 import { Button } from "../controls/Button";
 import { Counter } from "../display/Counter";

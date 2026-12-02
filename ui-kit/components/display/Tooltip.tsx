@@ -1,8 +1,6 @@
-// Tooltip — the ONE tooltip system: the data-tip mechanism.
-// No native title, no second system. The tip appears on hover
-// and on focus-within after a 300ms delay; it is a label aid
-// only (icon Buttons still carry aria-label).
-// Contract: context/component-contracts.md#tooltip.
+// Tooltip — the ONE tooltip system: the data-tip mechanism. No native
+// title, no second system. It is a label aid only (icon Buttons still
+// carry aria-label).
 import type { ReactNode } from "react";
 
 export type TooltipProps = {

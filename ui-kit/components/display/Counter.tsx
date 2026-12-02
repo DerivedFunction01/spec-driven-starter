@@ -1,19 +1,7 @@
-// Counter — the one count pill (empkit register, item 7):
-// a standalone count for nav, rail, and dock seats, over
-// the kit's ONE count formatter (`lib/format-count.ts`) —
-// the figure is never invented here. Zero is absence: a
-// non-positive count renders nothing on every path, so a
-// seat that carries a Counter never shows an empty pill.
-// The exact figure renders plain; a compact figure
-// renders the formatter's text with the unit subordinate
-// (smaller, secondary) when a unit is supplied. A `label`
-// switches the pill to the spoken form: the dress keeps
-// the compact figure, the accessible name carries the
-// exact count. Figures are tabular, so a changing count
-// never shifts its seat. Not `Badge` (derived / review
-// states) and not `Chip` (the ruled-status table): this
-// pill carries a number and nothing else.
-// Contract: ui-kit/README.md (Additions) — Counter.
+// Counter — the one count pill: a standalone count over the kit's ONE
+// count formatter (`lib/format-count.ts`); the figure is never invented
+// here. Zero is absence: a non-positive count renders nothing, so a seat
+// carrying a Counter never shows an empty pill.
 import type { CSSProperties } from "react";
 import { formatCount } from "../../lib/format-count";
 

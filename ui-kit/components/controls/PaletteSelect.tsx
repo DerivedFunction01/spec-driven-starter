@@ -1,9 +1,5 @@
-// PaletteSelect — appearance setting, EXACT ruled contract
-// (owner-ruled; Subplan 05 codes #/settings
-// against this signature). Palette ids arrive via props —
-// never hardcoded here. ≤4 options ⇒ segmented; more ⇒ a
-// native select (same appearance cells as an input row).
-// Contract: context/component-contracts.md#paletteselect.
+// PaletteSelect — appearance setting. Palette ids arrive via props, never hardcoded here.
+// ≤4 options ⇒ segmented; more ⇒ a native select.
 import { useId } from "react";
 import { SegmentedControl } from "./SegmentedControl";
 

@@ -1,15 +1,7 @@
-// verify-picker-weeks — deterministic pins for
-// lib/picker-weeks, the DatePicker's layout function.
-// Fixture ISO strings only: no DOM, no clock, no live
-// data. Run with bun (the kit's TS lib imports directly):
-//
-//   bun tools/verify-picker-weeks.mjs
-//
-// Exit 0 iff every pin holds. The pins fix the contract
-// the picker renders by: full weeks containing the month,
-// out-of-month days present and pickable, only the
-// min/max bounds disable, and addMonths clamping the day
-// to the target month's length.
+// verify-picker-weeks — deterministic pins for lib/picker-weeks,
+// the DatePicker's layout function. Fixture ISO strings only; run
+// with bun. Exit 0 iff every pin holds: full weeks containing the
+// month, out-of-month days pickable, only min/max bounds disable.
 
 import { addMonths, buildPickerWeeks } from "../lib/picker-weeks.ts";
 

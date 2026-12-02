@@ -1,27 +1,7 @@
-// Guard — the severity routing over the kit's guard
-// primitives (overlay contracts). Every guarded act
-// routes through here; a surface never composes its own
-// guard chrome. The ladder:
-// - "none" — the act is undoable: a plain Button, no
-//   guard at all; Undo is offered after the act, by the
-//   surface, and is not a component here.
-// - "arm" — ArmConfirm: the first activation arms in
-//   place with a plain-voice statement of the action, its
-//   object, and its consequence; the second commits; an
-//   edit to what the commit reads disarms.
-// - "dialog" — the centred Dialog (ConfirmAction form):
-//   title, object, consequence; the commit fires only
-//   from the dialog's own confirm control.
-// Type-to-confirm is deliberately NOT a rung: no surface
-// evidences it, so the severity union carries no member
-// for it — the rung is unrepresentable in the type, and
-// a surface cannot request what the type refuses.
-// GuardForm is the dialog rung's form seat: it owns the
-// <form>, intercepts the submit, and invokes the action
-// with a FormData snapshot taken at submit time ONLY
-// when the dialog confirms — no path from the form's
-// trigger to the action skips the dialog.
-// Contract: context/component-contracts.md#guard.
+// Guard — severity routing for guarded acts: every guarded
+// act routes through here, never its own guard chrome. The
+// ladder is "none" | "arm" | "dialog"; type-to-confirm is
+// deliberately not a rung — unrepresentable in the type.
 
 import { type FormEvent, type ReactNode, useRef, useState } from "react";
 import { Button, type ButtonVariant } from "../controls/Button";
@@ -167,9 +147,8 @@ export function GuardForm({
   const snapshotRef = useRef<FormData | null>(null);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
-    // The submit never reaches the action: it is
-    // intercepted, the standing values are snapshotted,
-    // and the dialog opens. Only the dialog's confirm
+    // The submit never reaches the action: values are
+    // snapshotted and the dialog opens; only its confirm
     // invokes onCommit, with this snapshot.
     e.preventDefault();
     snapshotRef.current = new FormData(e.currentTarget);

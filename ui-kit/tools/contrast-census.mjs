@@ -9,10 +9,9 @@ import {
   tokens, verbose,
 } from "./contrast-core.mjs";
 
-// Part 6 — non-text pairs, composite grounds, and the
-// spend census (see the header note). Non-text families
-// hold the WCAG non-text 3:1; composite text families
-// hold the same fatal 4.5:1 as Parts 1–5.
+// Part 6 — non-text pairs, composite grounds, and the spend
+// census. Non-text families hold the WCAG non-text 3:1;
+// composite text families hold the fatal 4.5:1 of Parts 1–5.
 const NON_TEXT_BAR = 3;
 export let ntChecked = 0;
 export let ntFailures = 0;
@@ -74,9 +73,8 @@ for (const palette of Object.keys(tokens.semantic)) {
     }
   }
 }
-// F2 — focus-ring x tint grounds: status tints at
-// 14%/22% over every surface (the pressable chip's ring
-// ground), and the NoticeRow opaque blends into
+// F2 — focus-ring x tint grounds: status tints at 14%/22%
+// over every surface, and the NoticeRow opaque blends into
 // surface-2 (hard-gate 12%, orange 20%).
 for (const [name, st] of Object.entries(tokens.status)) {
   if (name === "chart") continue;
@@ -115,12 +113,9 @@ for (const palette of Object.keys(tokens.semantic)) {
     );
   }
 }
-// F3 — the separator pairs: the inset band a solid-fill
-// focusable carries, priced against its fill. on-accent
-// against the accent-family fills (the Toggle's checked
-// track, rest and hover); white — the Checkbox's check
-// colour, a constant in the generator's theme rule —
-// against the done hue (the checked disc's fill).
+// F3 — separator pairs: the inset band a solid-fill focusable
+// carries, priced against its fill — on-accent against the
+// accent fills; white (the Checkbox check colour) against done.
 for (const palette of Object.keys(tokens.semantic)) {
   for (const mode of ["light", "dark"]) {
     const onAccent = semHex6(palette, mode, "on-accent");
@@ -135,12 +130,9 @@ for (const palette of Object.keys(tokens.semantic)) {
     checkNT("F3", `separator white on done fill / ${palette}/${mode}`, ratio("#ffffff", doneHue));
   }
 }
-// B1 — field-border role x every surface: the priced
-// boundary for Fields (the shared FIELD_STYLE),
-// PaletteSelect, Checkbox/Radio unchecked, the Toggle
-// off-state track, and the segmented controls' checked
-// segment (whose grounds are the sunken track and its
-// surface-2 fill — both in the surface set).
+// B1 — field-border role x every surface: the priced boundary
+// for Fields, PaletteSelect, unchecked Checkbox/Radio, the
+// Toggle off-state track, and the segmented checked segment.
 for (const palette of Object.keys(tokens.semantic)) {
   for (const mode of ["light", "dark"]) {
     const field = semHex6(palette, mode, "field-border");
@@ -185,11 +177,9 @@ for (const palette of Object.keys(tokens.semantic)) {
     }
   }
 }
-// M4 — the AppShell hot-count stack: the vermilion
-// badge's mix text on its tint over accent-soft over
-// surface-1 (the SidebarNav ground — see the header
-// note). The badge percentages are Part 3 family B's
-// mirrored constants.
+// M4 — the AppShell hot-count stack: the vermilion badge's
+// mix text on its tint over accent-soft over surface-1. The
+// badge percentages are Part 3 family B's mirrored constants.
 const VERMILION_RGB = hexToRgb(resolveHue("{primitive.color.okabe.vermilion}", "olive", "light"));
 for (const palette of Object.keys(tokens.semantic)) {
   for (const mode of ["light", "dark"]) {
@@ -294,10 +284,9 @@ for (const selector of REQUIRED_THEME_RULES6) {
     censusFail6(`themes/index.css: kit-owned focus rule missing: ${selector}`);
   }
 }
-// outline-none: each occurrence must be classified
-// here, compensated by the named mechanism; a
-// classification whose spend vanished is stale and
-// itself a finding.
+// outline-none: each occurrence must be classified here,
+// compensated by the named mechanism; a classification whose
+// spend vanished is stale and itself a finding.
 const OUTLINE_NONE6 = [
   {
     file: "Chip.tsx",
@@ -348,16 +337,9 @@ for (const file of componentFiles6) {
     }
   }
 }
-// Border spends: every var(--ui-*) spent on a border
-// property, per file, classified below as priced (by a
-// Part 6 family), decorative (with its reason), or
-// provisional (a re-point owed elsewhere, printed as a
-// NOTE on every run until the spend moves — the one
-// entry this class carried, Button's secondary
-// boundary, retired when its re-point to field-border
-// landed). A hue spent through
-// a `var(--ui-status-${…})` template is keyed
-// status-<dynamic>.
+// Border spends: every var(--ui-*) on a border property, per
+// file, classified below as priced, decorative (with reason),
+// or provisional (a re-point owed, NOTEd until the spend moves).
 const BORDER_SPENDS6 = {
   "AnnotationBadge.tsx|status-<dynamic>": [
     "decorative",
@@ -531,15 +513,9 @@ for (const [key, [kind, reason]] of Object.entries(BORDER_SPENDS6)) {
     console.log(`NOTE [census] provisional border spend: ${key} — ${reason}`);
   }
 }
-// Color-mix census — every color-mix spend in the
-// components, classified below as priced by a named
-// part or classified with its reason; the per-file
-// occurrence count must match the classifications, and
-// each classification's needle must still be present
-// (a vanished spend makes its classification stale —
-// itself a finding). The needles carry the mix
-// percentages: this kit's constants are inline
-// literals, so a changed percentage breaks its needle.
+// Color-mix census — every color-mix spend, classified below
+// as priced or with its reason; per-file counts must match and
+// each needle must still be present. Needles carry the mix %.
 const COLOR_MIX_SPENDS6 = [
   { file: "AppShell.tsx", needle: "var(--ui-okabe-vermilion) 16%", as: "priced — Part 3 family B (hot CountBadge tint); on the active nav row the stack is M4" },
   { file: "AppShell.tsx", needle: "var(--ui-okabe-vermilion) 43%", as: "priced — Part 3 family B (hot CountBadge text mix); the active-row stack is M4" },

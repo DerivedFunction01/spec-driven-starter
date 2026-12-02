@@ -1,15 +1,7 @@
-// verify-log-payload — deterministic pins for
-// lib/log-payload, the LogRow clamp predicate. Fixture
-// strings only: no DOM, no clock, no live data. Run with
-// bun (the kit's TS lib imports directly):
-//
-//   bun tools/verify-log-payload.mjs
-//
-// Exit 0 iff every pin holds. The pins fix the contract
-// LogRow renders by: the clamp is a strict prefix of the
-// payload, cut at the line budget first and the char
-// budget second; a payload equal to its clamp does not
-// overflow.
+// verify-log-payload — deterministic pins for lib/log-payload,
+// the LogRow clamp predicate. Fixture strings only; run with bun.
+// Exit 0 iff every pin holds: the clamp is a strict prefix of the
+// payload, cut at the line budget first, the char budget second.
 
 import {
   LOG_PAYLOAD_MAX_CHARS,
