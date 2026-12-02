@@ -1,12 +1,13 @@
 """Restatement scanner: one home per rule, deltas elsewhere.
 
-A sentence of ``MIN_WORDS`` or more in two tracked documents
-is a finding; fenced blocks are not read, and deliberate
-duplication is named in ``EXCEPTIONS`` with its reason.
+A sentence of ``MIN_WORDS`` or more in two tracked documents is a finding;
+fenced blocks are not read. Deliberate duplication is named with its reason
+in ``EXCEPTIONS`` or the carrier-local ``restatement_exceptions.json``.
 """
 
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
@@ -59,6 +60,29 @@ EXCEPTIONS = {
     "with the unexamined remainder named as residual": _RESEARCH_SPINE,
 }
 
+LOCAL_EXCEPTIONS = Path(
+    "backend/foundation/scanners/content/restatement_exceptions.json"
+)
+
+
+def _exceptions(root: Path) -> dict[str, str]:
+    """Canonical exceptions merged with the carrier's companion;
+    a malformed companion fails loudly rather than hiding
+    the carrier's dispositions."""
+    merged = dict(EXCEPTIONS)
+    companion = root / LOCAL_EXCEPTIONS
+    if companion.is_file():
+        data = json.loads(companion.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or not all(
+            isinstance(k, str) and isinstance(v, str) for k, v in data.items()
+        ):
+            raise ValueError(
+                f"{LOCAL_EXCEPTIONS}: expected a JSON object of sentence to reason"
+            )
+        merged.update(data)
+    return merged
+
+
 _FENCE_RE = re.compile(r"^```", re.MULTILINE)
 _SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
 _WORD_RE = re.compile(r"[^a-z0-9 ]")
@@ -95,6 +119,7 @@ def _sentences(text: str) -> list[str]:
 
 
 def scan(root: Path) -> list[Finding]:
+    exceptions = _exceptions(root)
     homes: dict[str, list[str]] = {}
     for path in _markdown_files(root):
         try:
@@ -105,7 +130,7 @@ def scan(root: Path) -> list[Finding]:
             homes.setdefault(sentence, []).append(rel(root, path))
     findings: list[Finding] = []
     for sentence, files in sorted(homes.items()):
-        if len(files) < 2 or sentence in EXCEPTIONS:
+        if len(files) < 2 or sentence in exceptions:
             continue
         files.sort()
         for extra in files[1:]:

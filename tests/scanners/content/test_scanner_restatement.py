@@ -49,6 +49,38 @@ class RestatementScannerTests(unittest.TestCase):
             write(tmp, "docs/b.md", f"{prose}\n")
             self.assertEqual(scan(Path(tmp)), [])
 
+    def test_carrier_companion_exception_is_clean(self):
+        import json
+
+        from backend.foundation.scanners.content.restatement import (
+            LOCAL_EXCEPTIONS,
+        )
+
+        norm = (
+            "the gate runs every scanner over the tracked tree "
+            "before any landing is reported as done"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, "docs/a.md", f"{LONG}\n")
+            write(tmp, "docs/b.md", f"{LONG}\n")
+            write(
+                tmp,
+                str(LOCAL_EXCEPTIONS),
+                json.dumps({norm: "the carrier's named disposition"}),
+            )
+            self.assertEqual(scan(Path(tmp)), [])
+
+    def test_malformed_companion_fails_loudly(self):
+        from backend.foundation.scanners.content.restatement import (
+            LOCAL_EXCEPTIONS,
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, "docs/a.md", f"{LONG}\n")
+            write(tmp, str(LOCAL_EXCEPTIONS), "[not an object]")
+            with self.assertRaises(ValueError):
+                scan(Path(tmp))
+
     def test_sentence_repeated_within_one_document_is_clean(self):
         with tempfile.TemporaryDirectory() as tmp:
             write(tmp, "docs/a.md", f"{LONG}\n\n{LONG}\n")
