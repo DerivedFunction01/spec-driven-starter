@@ -20,27 +20,32 @@
 // the pick STAGED in local state and committed only
 // by the foot's one primary act ("Done") — closing
 // discards the staging. Desktop is an anchored panel
-// under the face with a filter input at its head and
-// immediate commit on pick; Escape and outside-press
-// close it, and there is nothing staged to discard.
-// The filter carries the SearchField Enter discipline:
-// Enter is preventDefaulted FIRST, unconditionally,
-// so the filter can never submit its host form; then
-// Enter commits the top matching option through the
-// ordinary pick path. An empty filter result renders
-// "No options match." as a plain line.
+// under the face with the kit SearchField at its head
+// and immediate commit on pick; Escape and
+// outside-press close it, and there is nothing staged
+// to discard.
+// The filter IS the SearchField, composed, not a bare
+// input in its dress: SearchField's Enter guard
+// preventDefaults FIRST, unconditionally, so the
+// filter can never submit its host form; then its
+// onSubmit commits the top matching option through
+// the ordinary pick path, and its own clear act
+// empties the filter through the same onChange. An
+// empty filter result renders "No options match." as
+// a plain line.
 // Form-post carriage: with a `name`, the COMMITTED
 // value alone rides a hidden input; a merely staged
 // pick never reaches it. The component holds no option
 // state beyond the open editor's staging and filter.
 // Contract: README, "Additions from the empkit register".
 
-import { type KeyboardEvent, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { ChevronRight } from "lucide-react";
 import { useIsPhone } from "../../lib/responsive";
 import { GroupedList, RadioRow, Row } from "../display/GroupedList";
 import { Sheet } from "../shell/Sheet";
 import { Button } from "./Button";
-import { FIELD_CLASSES, FIELD_STYLE } from "./Fields";
+import { SearchField } from "./SearchField";
 
 export type PickerSelectOption = {
   value: string;
@@ -65,29 +70,6 @@ export type PickerSelectProps = {
   ariaLabel?: string;
   disabled?: boolean;
 };
-
-/** The push chevron — the same inline SVG the row
- *  family carries (8×13, 2px round-cap stroke), in its
- *  fixed slot; it never rotates (rotation is the
- *  fold's glyph, not the push's). */
-function Chevron() {
-  return (
-    <svg
-      width="8"
-      height="13"
-      viewBox="0 0 8 13"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className="shrink-0"
-      style={{ color: "var(--ui-content-muted)" }}
-    >
-      <path d="M1.5 1.5 6.5 6.5 1.5 11.5" />
-    </svg>
-  );
-}
 
 export function PickerSelect({
   label,
@@ -138,15 +120,14 @@ export function PickerSelect({
     setOpen(false);
   };
 
-  const handleFilterKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") {
-      // The Enter guard: unconditional, and BEFORE any
-      // commit — a search box never submits its host
-      // form.
-      e.preventDefault();
-      const top = filtered.find((option) => !option.disabled);
-      if (top) pickDesktop(top.value);
-    }
+  /** The filter's Enter, wired to SearchField's
+   *  onSubmit: SearchField's own guard preventDefaults
+   *  Enter before this runs, so the commit below can
+   *  never submit the host form; the top match commits
+   *  through the ordinary pick path — no second path. */
+  const commitTopMatch = () => {
+    const top = filtered.find((option) => !option.disabled);
+    if (top) pickDesktop(top.value);
   };
 
   /** One option list, two commit shapes: the phone
@@ -215,7 +196,13 @@ export function PickerSelect({
             {value === null ? "Not set" : displayLabel}
           </span>
           <span className="flex flex-none items-center">
-            <Chevron />
+            <ChevronRight
+              size={16}
+              strokeWidth={2}
+              aria-hidden="true"
+              className="shrink-0"
+              style={{ color: "var(--ui-content-muted)" }}
+            />
           </span>
         </button>
       </GroupedList>
@@ -257,6 +244,9 @@ export function PickerSelect({
           <div
             role="dialog"
             aria-label={ariaLabel ?? label}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") closePicker();
+            }}
             className="absolute inset-x-0 top-full z-50 mt-2"
             style={{
               backgroundColor: "var(--ui-surface-3)",
@@ -269,20 +259,13 @@ export function PickerSelect({
               color: "var(--ui-content-primary)",
             }}
           >
-            <input
-              type="search"
+            <SearchField
               value={filter}
-              onChange={(e) => setFilter(e.target.value)}
-              onKeyDown={handleFilterKeyDown}
+              onChange={setFilter}
+              onSubmit={commitTopMatch}
               placeholder="Type to filter"
-              aria-label={`Filter ${label}`}
-              className={[
-                FIELD_CLASSES,
-                "mb-3",
-                "[&::-webkit-search-cancel-button]:hidden",
-                "[&::-webkit-search-decoration]:hidden",
-              ].join(" ")}
-              style={{ ...FIELD_STYLE }}
+              ariaLabel={`Filter ${label}`}
+              className="mb-3"
             />
             <div className="max-h-[320px] overflow-y-auto">
               {optionList(pickDesktop, value)}

@@ -18,6 +18,7 @@
 // label truncates within that cap; the remove act is
 // flex-none and is never what gets squeezed.
 // Contract: README, "Additions from the empkit register".
+import { X } from "lucide-react";
 
 export type InputChipProps = {
   /** The entered value, rendered verbatim. */
@@ -28,28 +29,6 @@ export type InputChipProps = {
   disabled?: boolean;
   className?: string;
 };
-
-/** The remove glyph — the kit's inline SVG idiom (24
- *  viewBox, 2px round-cap stroke), the same X the
- *  SearchField clear act carries. */
-function RemoveIcon() {
-  return (
-    <svg
-      width="12"
-      height="12"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </svg>
-  );
-}
 
 export function InputChip({ label, onRemove, disabled = false, className }: InputChipProps) {
   return (
@@ -84,7 +63,7 @@ export function InputChip({ label, onRemove, disabled = false, className }: Inpu
           color: "var(--ui-content-secondary)",
         }}
       >
-        <RemoveIcon />
+        <X size={12} strokeWidth={2} aria-hidden="true" />
       </button>
     </span>
   );

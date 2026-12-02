@@ -38,68 +38,8 @@
 // title. A chip never sits left and never breaks the
 // row's leading edge.
 import { type CSSProperties, type ReactNode } from "react";
+import { Check, ChevronRight, TriangleAlert } from "lucide-react";
 import { Toggle } from "../controls/Toggle";
-
-/** The kit's chevron — the same inline SVG LogRow carries
- *  (8×13, 2px round-cap stroke), so the kit stays
- *  dependency-free. */
-function Chevron() {
-  return (
-    <svg
-      width="8"
-      height="13"
-      viewBox="0 0 8 13"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      aria-hidden="true"
-      className="shrink-0"
-      style={{ color: "var(--ui-content-muted)" }}
-    >
-      <path d="M1.5 1.5 6.5 6.5 1.5 11.5" />
-    </svg>
-  );
-}
-
-function Check({ size, strokeWidth }: { size: number; strokeWidth: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  );
-}
-
-function AlertMark() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="mt-[1px] shrink-0"
-    >
-      <path d="M12 4 22 20H2Z" />
-      <path d="M12 10v4" />
-      <path d="M12 17.5h.01" />
-    </svg>
-  );
-}
 
 export type GroupedListProps = {
   children: ReactNode;
@@ -233,7 +173,15 @@ export function Row({
           <span className="flex flex-none items-center">{chip}</span>
         ) : null}
         {hasSub ? null : trailing}
-        {chevron ? <Chevron /> : null}
+        {chevron ? (
+          <ChevronRight
+            size={16}
+            strokeWidth={2}
+            aria-hidden
+            className="shrink-0"
+            style={{ color: "var(--ui-content-muted)" }}
+          />
+        ) : null}
       </div>
       {chip && chipPlacement === "own-row" ? (
         <div className="flex flex-nowrap items-center justify-end">{chip}</div>
@@ -381,7 +329,7 @@ export function RadioRow({ label, sub, selected, onSelect }: RadioRowProps) {
       </span>
       {selected ? (
         <span className="flex-none" style={{ color: "var(--ui-accent)" }}>
-          <Check size={18} strokeWidth={2.6} />
+          <Check size={18} strokeWidth={2.6} aria-hidden />
         </span>
       ) : null}
     </button>
@@ -423,7 +371,7 @@ export function NoticeRow({ title, children, tone = "warn" }: NoticeRowProps) {
       style={style}
       role={tone === "fail" ? "alert" : "status"}
     >
-      <AlertMark />
+      <TriangleAlert size={18} aria-hidden className="mt-[1px] shrink-0" />
       <span className="min-w-0 [overflow-wrap:anywhere]">
         {title ? <b className="font-bold">{title}</b> : null}
         {title ? " " : null}

@@ -30,6 +30,7 @@
 // ships a column of empty circles (the critic,
 // the attention rule editor: 15 of 15 unlabelled).
 import { type CSSProperties } from "react";
+import { Check } from "lucide-react";
 
 const LOCKED_BOX = (size: number): CSSProperties => ({
   width: size,
@@ -84,21 +85,7 @@ export function Checkbox({ checked, onChange, label, disabled = false, className
         .join(" ")}
       style={style}
     >
-      {checked ? (
-        <svg
-          width="13"
-          height="13"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M20 6 9 17l-5-5" />
-        </svg>
-      ) : null}
+      {checked ? <Check size={13} strokeWidth={3.2} aria-hidden="true" /> : null}
     </button>
   );
 }

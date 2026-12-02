@@ -21,6 +21,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { ChevronLeft, ChevronRight, LayoutGrid } from "lucide-react";
 import { useIsPhone } from "../../lib/responsive";
 
 export type AppShellNavItem = {
@@ -65,53 +66,8 @@ export type AppShellProps = {
   children?: ReactNode;
 };
 
-/* The shell's own glyphs, drawn to the exhibits' artwork (the kit
- * imports no icon library; app glyphs arrive through props). */
-
-function AppsGlyph() {
-  return (
-    <svg width={17} height={17} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-      <rect x="3" y="3" width="8" height="8" rx="2" />
-      <rect x="13" y="3" width="8" height="8" rx="2" />
-      <rect x="3" y="13" width="8" height="8" rx="2" />
-      <rect x="13" y="13" width="8" height="8" rx="2" />
-    </svg>
-  );
-}
-
-function ChevronRightGlyph() {
-  return (
-    <svg
-      width={8}
-      height={13}
-      viewBox="0 0 8 13"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      aria-hidden
-    >
-      <path d="M1.5 1.5 6.5 6.5 1.5 11.5" />
-    </svg>
-  );
-}
-
-function ChevronLeftGlyph() {
-  return (
-    <svg
-      width={9}
-      height={14}
-      viewBox="0 0 8 13"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      aria-hidden
-    >
-      <path d="M6.5 1.5 1.5 6.5 6.5 11.5" />
-    </svg>
-  );
-}
+/* The shell's own marks are Lucide icons; app glyphs
+ * arrive through props. */
 
 function CountBadge({ item }: { item: AppShellNavItem }) {
   if (item.count === undefined) return null;
@@ -230,7 +186,7 @@ export function SidebarNav({
           fontWeight: 600,
         }}
       >
-        <AppsGlyph /> Apps
+        <LayoutGrid size={17} fill="currentColor" aria-hidden /> Apps
       </button>
       <div className="flex items-center gap-[10px] px-[10px] pt-[8px] pb-[14px]">
         <div
@@ -332,7 +288,7 @@ function PhoneNavRow({
         }}
       >
         {item ? <CountBadge item={item} /> : null}
-        <ChevronRightGlyph />
+        <ChevronRight size={16} strokeWidth={2} aria-hidden />
       </span>
     </button>
   );
@@ -424,7 +380,7 @@ export function PhoneShell(props: AppShellProps) {
               fontWeight: 550,
             }}
           >
-            <ChevronLeftGlyph />{" "}
+            <ChevronLeft size={16} strokeWidth={2} aria-hidden />{" "}
             <span className="[overflow-wrap:anywhere]">{phoneBack?.label ?? appName}</span>
           </button>
         ) : null}
@@ -455,7 +411,7 @@ export function PhoneShell(props: AppShellProps) {
                 label="Apps"
                 icon={
                   <span style={{ color: "var(--ui-content-secondary)", display: "flex" }}>
-                    <AppsGlyph />
+                    <LayoutGrid size={17} fill="currentColor" aria-hidden />
                   </span>
                 }
                 onOpen={onApps}

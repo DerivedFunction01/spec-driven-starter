@@ -25,6 +25,7 @@
 // Sunday-first form for consumers that need it.
 // Contract: README, "Additions from the empkit register".
 import { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { addMonths, buildPickerWeeks, type PickerDay } from "../../lib/picker-weeks";
 import { useIsPhone } from "../../lib/responsive";
 import { GroupedList, Row } from "../display/GroupedList";
@@ -95,19 +96,11 @@ function ChevronButton({
       className="flex h-[38px] w-[38px] cursor-pointer items-center justify-center border-0 bg-transparent disabled:cursor-not-allowed disabled:opacity-35 focus-visible:outline-2 focus-visible:outline-(--ui-focus-ring) [@media(pointer:coarse)]:h-[44px] [@media(pointer:coarse)]:w-[44px]"
       style={{ color: "var(--ui-content-secondary)", borderRadius: "var(--ui-button-radius)" }}
     >
-      <svg
-        width="8"
-        height="13"
-        viewBox="0 0 8 13"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        aria-hidden="true"
-        style={direction === "prev" ? { transform: "rotate(180deg)" } : undefined}
-      >
-        <path d="M1.5 1.5 6.5 6.5 1.5 11.5" />
-      </svg>
+      {direction === "prev" ? (
+        <ChevronLeft size={20} strokeWidth={2} aria-hidden="true" />
+      ) : (
+        <ChevronRight size={20} strokeWidth={2} aria-hidden="true" />
+      )}
     </button>
   );
 }

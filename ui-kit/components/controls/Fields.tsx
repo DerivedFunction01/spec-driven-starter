@@ -26,6 +26,7 @@ import {
   type SelectHTMLAttributes,
   useId,
 } from "react";
+import { ChevronDown } from "lucide-react";
 
 /** The field appearance, shared by StateControls and the
  * hand-built forms. Inline style for the token plumbing
@@ -236,27 +237,6 @@ export function CellField({ label, children }: CellFieldProps) {
   return cloneElement(child, { "aria-label": label });
 }
 
-/** The toolbar chevron — an inline SVG in the kit's
- * dependency-free form, marking the reserved chevron
- * slot ToolbarSelect owns. */
-function ChevronDown() {
-  return (
-    <svg
-      width="12"
-      height="8"
-      viewBox="0 0 12 8"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M1.5 1.75 6 6.25 10.5 1.75" />
-    </svg>
-  );
-}
-
 export type ToolbarSelectProps = SelectProps;
 
 /** ToolbarSelect — the bare-posture select for a toolbar
@@ -281,7 +261,7 @@ export function ToolbarSelect({ className, ...rest }: ToolbarSelectProps) {
         className="pointer-events-none absolute top-1/2 right-3 flex -translate-y-1/2 items-center"
         style={{ color: "var(--ui-content-muted)" }}
       >
-        <ChevronDown />
+        <ChevronDown size={16} strokeWidth={2} aria-hidden />
       </span>
     </span>
   );

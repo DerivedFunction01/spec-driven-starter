@@ -123,7 +123,10 @@ The kit additions adopted from the Steam v2 employee kit's
 behaviour contracts (research register:
 `empkit-to-spec-kit-register`), each built
 spec-kit-native — self-contained, token-styled, native
-semantics underneath, served data as props:
+semantics underneath, served data as props. Icons
+throughout the kit are lucide-react components — the kit's
+one icon dependency, pinned in `package.json`; no component
+inlines SVG icon paths:
 
 - `components/controls/SearchField.tsx` — the search input:
   owns its leading-icon inset, clear act, and the browser
@@ -244,7 +247,11 @@ and the contrast gate passed both palettes × both modes
 Consumers take the generated CSS in `themes/` as a checked-in
 distribution from this home (vendored with provenance); they do
 not regenerate it, and no second generator exists in any
-language — one generator, here, full stop (plan §10.4). A new
+language — one generator, here, full stop (plan §10.4). The
+kit's runtime dependencies are lucide-react (icons) and katex
+(Math rendering), both pinned in `package.json`; consumers
+install the two — component source and the generated themes
+otherwise vendor as before. A new
 look is a few file edits in this home's token/theme files,
 never edits across consumers; needing to touch consumers is a
 defect against the kit. A surface needing more extends the kit

@@ -18,24 +18,18 @@
 // content, mounted in place inside this component's
 // bounded region.
 import { type ReactNode, useId, useState } from "react";
+import { ChevronDown } from "lucide-react";
 
-/** The expand chevron — a 24-grid ChevronDown (the
- *  Lucide geometry the kit's other 24-grid marks use),
- *  rotating 180° on open so the closed form points down
- *  (more below) and the open form points up (collapse).
+/** The expand chevron — Lucide's ChevronDown, rotating
+ *  180° on open so the closed form points down (more
+ *  below) and the open form points up (collapse).
  *  Rotation rides the kit's panel motion tokens. */
 function ExpandChevron({ open }: { open: boolean }) {
   return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
+    <ChevronDown
+      size={16}
+      strokeWidth={2}
+      aria-hidden
       className="mt-[2px] shrink-0"
       style={{
         color: "var(--ui-content-muted)",
@@ -44,9 +38,7 @@ function ExpandChevron({ open }: { open: boolean }) {
         transitionDuration: "var(--ui-motion-duration-panel)",
         transitionTimingFunction: "var(--ui-motion-ease)",
       }}
-    >
-      <path d="m6 9 6 6 6-6" />
-    </svg>
+    />
   );
 }
 

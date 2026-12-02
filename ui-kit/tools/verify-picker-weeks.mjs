@@ -25,8 +25,8 @@ function pin(name, cond, detail) {
 const flat = (weeks) => weeks.flat();
 const byIso = (weeks, iso) => flat(weeks).find((d) => d.iso === iso);
 
-// February 2026, Monday-first: Feb 1 2026 is a Sunday, so
-// the grid opens Monday Jan 26 and runs 5 weeks.
+// Month index 1, Monday-first: the 1st is a Sunday, so
+// the grid opens on the preceding Monday and runs 5 weeks.
 const febMon = buildPickerWeeks({ year: 2026, month: 1, todayISO: "2026-12-01" });
 pin("feb-monday week count", febMon.length === 5, `got ${febMon.length}`);
 pin("feb-monday first cell", febMon[0][0].iso === "2026-01-26", febMon[0][0].iso);
@@ -41,7 +41,7 @@ pin(
     byIso(febMon, "2026-01-26").disabled === false,
 );
 
-// February 2026, Sunday-first: the grid opens on Feb 1.
+// Month index 1, Sunday-first: the grid opens on the 1st.
 const febSun = buildPickerWeeks({
   year: 2026,
   month: 1,
@@ -50,8 +50,8 @@ const febSun = buildPickerWeeks({
 });
 pin("feb-sunday first cell", febSun[0][0].iso === "2026-02-01", febSun[0][0].iso);
 
-// A 6-week month: August 2026, Monday-first (Aug 1 is a
-// Saturday; Aug 31 is a Monday).
+// A 6-week month: month index 7, Monday-first (the 1st is a
+// Saturday; the 31st is a Monday).
 const aug = buildPickerWeeks({ year: 2026, month: 7, todayISO: "2026-12-01" });
 pin("august week count", aug.length === 6, `got ${aug.length}`);
 pin(

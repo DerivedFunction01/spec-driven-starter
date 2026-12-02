@@ -45,6 +45,7 @@
 // the row's button, so the two never fight: the row's
 // tap opens the drawer, the toggle's tap only expands.
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import {
   LOG_PAYLOAD_MAX_LINES,
   clampLogPayload,
@@ -98,42 +99,17 @@ export interface LogRowEntry {
   detail?: LogRowDetail;
 }
 
-/** The payload toggle's chevron (10×6): points down
- *  while clamped (more below), up once expanded. */
+/** The payload toggle's chevron (Lucide ChevronDown):
+ *  points down while clamped (more below), up once
+ *  expanded. */
 function ClampChevron({ expanded }: { expanded: boolean }) {
   return (
-    <svg
-      width="10"
-      height="6"
-      viewBox="0 0 10 6"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      aria-hidden="true"
+    <ChevronDown
+      size={16}
+      strokeWidth={1.8}
+      aria-hidden
       style={{ transform: expanded ? "rotate(180deg)" : undefined }}
-    >
-      <path d="M1 1 5 5 9 1" />
-    </svg>
-  );
-}
-
-/** The mockup's chevron (8×13, 2px round-cap stroke) —
- *  inline SVG so the kit stays dependency-free. */
-function Chevron() {
-  return (
-    <svg
-      width="8"
-      height="13"
-      viewBox="0 0 8 13"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M1.5 1.5 6.5 6.5 1.5 11.5" />
-    </svg>
+    />
   );
 }
 
@@ -261,7 +237,7 @@ export function LogRow({ entry, onOpen, className }: LogRowProps) {
             className="shrink-0"
             style={{ color: "var(--ui-content-muted)", marginTop: 3, lineHeight: 1 }}
           >
-            <Chevron />
+            <ChevronRight size={16} strokeWidth={2} aria-hidden />
           </span>
         ) : null}
       </span>
@@ -540,7 +516,7 @@ export function LogRowDrawer({ entry, onClose, onEntityOpen, entityLeading }: Lo
                   className="shrink-0"
                   style={{ color: "var(--ui-content-muted)", lineHeight: 1 }}
                 >
-                  <Chevron />
+                  <ChevronRight size={16} strokeWidth={2} aria-hidden />
                 </span>
               </button>
             </div>

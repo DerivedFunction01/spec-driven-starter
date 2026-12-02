@@ -62,6 +62,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { Download, Eye, Paperclip, X } from "lucide-react";
 import { Button } from "./Button";
 
 /** One held file, as served: the consumer owns this
@@ -82,83 +83,6 @@ function readPick(e: ChangeEvent<HTMLInputElement>, onPick: (files: File[]) => v
   const picked = e.target.files ? Array.from(e.target.files) : [];
   e.target.value = "";
   if (picked.length > 0) onPick(picked);
-}
-
-function Paperclip() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-    </svg>
-  );
-}
-
-function Eye() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  );
-}
-
-function Download() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <path d="m7 10 5 5 5-5" />
-      <path d="M12 15V3" />
-    </svg>
-  );
-}
-
-function RemoveMark() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </svg>
-  );
 }
 
 export type FileFieldProps = {
@@ -261,7 +185,7 @@ export function FileField({
             className="flex min-h-[47px] w-full cursor-pointer flex-nowrap items-center gap-3 border-0 bg-transparent px-3.5 py-[11px] text-left hover:bg-(--ui-surface-1) focus-visible:outline-2 focus-visible:outline-(--ui-focus-ring)"
             style={{ color: "var(--ui-accent)" }}
           >
-            <Paperclip />
+            <Paperclip size={18} strokeWidth={2} aria-hidden="true" className="shrink-0" />
             <span className="min-w-0 truncate text-[14.5px] font-medium">Attach file</span>
           </button>
         ) : null}
@@ -296,7 +220,7 @@ export function FileField({
                     disabled={disabled}
                     onClick={() => onView(file)}
                   >
-                    <Eye />
+                    <Eye size={18} strokeWidth={2} aria-hidden="true" />
                   </Button>
                 ) : null}
                 {onDownload ? (
@@ -307,7 +231,7 @@ export function FileField({
                     disabled={disabled}
                     onClick={() => onDownload(file)}
                   >
-                    <Download />
+                    <Download size={18} strokeWidth={2} aria-hidden="true" />
                   </Button>
                 ) : null}
                 {onRemove ? (
@@ -320,7 +244,7 @@ export function FileField({
                       void handleRemove(file);
                     }}
                   >
-                    <RemoveMark />
+                    <X size={18} strokeWidth={2} aria-hidden="true" />
                   </Button>
                 ) : null}
               </div>

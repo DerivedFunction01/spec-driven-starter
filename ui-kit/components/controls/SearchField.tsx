@@ -30,50 +30,9 @@
 // register" — SearchField.
 
 import { type KeyboardEvent, useRef } from "react";
+import { Search, X } from "lucide-react";
 import { formatCount } from "../../lib/format-count";
 import { FIELD_CLASSES, FIELD_STYLE } from "./Fields";
-
-/** The search glyph — inline SVG in the kit's idiom
- *  (24 viewBox, 2px round-cap stroke), so the kit stays
- *  dependency-free. */
-function SearchIcon() {
-  return (
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="11" cy="11" r="8" />
-      <path d="m21 21-4.3-4.3" />
-    </svg>
-  );
-}
-
-/** The clear glyph — the same inline SVG idiom. */
-function ClearIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </svg>
-  );
-}
 
 export type SearchFieldProps = {
   value: string;
@@ -127,7 +86,7 @@ export function SearchField({
           className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"
           style={{ color: "var(--ui-content-muted)" }}
         >
-          <SearchIcon />
+          <Search size={16} strokeWidth={2} aria-hidden="true" />
         </span>
         <input
           ref={inputRef}
@@ -162,7 +121,7 @@ export function SearchField({
               color: "var(--ui-content-secondary)",
             }}
           >
-            <ClearIcon />
+            <X size={14} strokeWidth={2} aria-hidden="true" />
           </button>
         ) : null}
       </div>
