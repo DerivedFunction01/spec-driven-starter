@@ -189,6 +189,15 @@ inlines SVG icon paths:
   type refuses it; a guarded form's action fires only from
   the dialog's confirm control, with snapshotted form
   data — no path from trigger to action skips the dialog.
+- Filter and facet panels ride the same device swap as
+  pickers and editors. The desktop form is the shell's
+  rail or an anchored panel; the phone form is the kit
+  `Sheet` — the panel scrolls itself, never the page, and
+  an in-flow fold is not a form for this class. A sheet
+  of this class carries its own close control inside the
+  sheet (an opener the sheet covers is not a close path),
+  Escape closes it, and every close path returns the
+  opener's expanded state to match the sheet's state.
 - `components/display/GroupedList.tsx` (`Row`) and
   `components/controls/Fields.tsx` — the row and field
   contract upgrades: `Row` gains the value-or-"Not set"

@@ -248,7 +248,8 @@ not run.
   exactly that state and only an owner's screenshot caught
   it.
 - **Page-growth ruler** — for every covered control on a
-  census route (editors and pickers), the document height
+  census route (editors, pickers, and filter/facet
+  panels), the document height
   before and after the control opens, at the contract
   widths and on both device classes: opening fails when
   the height grows by more than 2px with no overlay
