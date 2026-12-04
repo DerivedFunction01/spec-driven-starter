@@ -16,11 +16,19 @@
 
 - Apply the ghost deck test to the title list. Read in sequence, the titles alone must tell the whole argument. Repair the logic at this stage, where repair is cheap.
 
-- Give the deck a narrative spine and hold it throughout. Use the pyramid form (governing message, summary, supporting sections, conclusion) for business decks and situation, complication, resolution for research and consulting decks.
+- Give the deck a narrative spine and hold it throughout. Use the pyramid form (governing message, summary, supporting sections, conclusion) for business decks, situation, complication, resolution for research and consulting decks, and the catalogue form for decks whose contents are mandated topics standing as equal siblings.
+
+- Order a catalogue by precedence, imposing no governing argument across its topics. Prerequisite dependency first (a topic that must be understood before another goes first), then the audience's job-task or workflow sequence, then risk or severity, then the source document's own order as the fallback when nothing above discriminates, kept then because it makes the deck auditable against its source. Frame slides still bookend a catalogue, and every topic still carries its own action title.
 
 - Assign each slide exactly one job in the argument. Split any slide that is doing two jobs.
 
-- Budget slides to the slot. Allow roughly 1.5 to 2 minutes per slide for a live talk and put overflow into speaker notes or a labeled appendix, never into smaller type.
+- A split produces a pair with a shared form. Give each slide of the pair its own action-title sentence stating its own takeaway, never a repeated title and never a "(continued)" suffix. Keep one layout and one exhibit family across the pair, so the split reads as one argument in two frames. Where the deck is subject to accessibility requirements, append a part marker such as "1 of 2" to each title of the pair.
+
+- Derive the deck's length, never pick a slide count. For a live deck, divide the slot minutes by the profile rate: 1.5 to 2 minutes per slide in the standard profile, 2 to 3 for teaching and dense delivery, 1 for fast academic formats. For a catalogue or mandated deck, derive the count from the content, mandated topics times their defensible splits plus frame slides, and check it against the live budget. For a read-ahead deck, size by reading time instead: about 10 minutes for a pre-read read at a meeting, about 20 for a sent pre-read, longer for reference decks, and past roughly 50 pages or roughly 250 words per page, write a document instead of a deck.
+
+- Treat the derived budget as a planning bound, not a target. A deck shorter than its budget is finished, never padded to reach it. Put overflow into speaker notes or a labeled appendix, never into smaller type.
+
+- When mandated topics, after defensible splits, exceed the budget, triage depth, never mandated coverage: every mandated topic keeps its slide. Demote depth in this order: supporting detail to the appendix, examples and enrichment to notes or a job aid, non-mandated topics to the appendix or out entirely. Sort non-mandated content freely as must know, need to know, nice to know. If depth demotion still cannot fit the slot, split the deck into a series of two decks or two sessions. Never drop a mandated topic and never silently overrun the slot.
 
 - Put supporting detail in speaker notes. Notes carry the narration, the slide carries the evidence.
 
@@ -47,12 +55,13 @@
   - Cap bullets at 5 per slide. Keep each bullet to one idea, at most 12 words, and at most 2 lines.
   - Hold body text at or above 16 pt in PPTX and 26 px in HTML. Hold captions and source lines at or above 11 pt in PPTX and 18 px in HTML.
   - Cap title, section, and quote slides at 25 words total. Cap support text on a stat slide at 20 words, because the number is the slide.
+  - Put a brief source line on every slide that carries borrowed data, a borrowed figure, or a sourced claim: author or body, year or document identifier, short form. This duty binds both profiles, and spoken credit or a note does not substitute for it, because a shared deck loses its notes.
 
 - Apply the dense profile only when the deck must stand alone as a read-ahead document, or when the user asks for a consulting or academic deck.
 
   - Cap body text at 100 words per slide and total words at 140. Cap bullets at 6, each at most 15 words.
   - Hold body text at or above 14 pt in PPTX and 22 px in HTML. Raise the body floor to 20 pt when the deck is an academic talk presented live.
-  - Require a source line on every data slide and a citation on every borrowed figure.
+  - Require the full citation form on every data slide and borrowed figure, beyond the brief source line both profiles carry, and close the deck with a references slide.
   - Keep the one-exhibit rule, the action title rule, and the whitespace floor unchanged. Dense never means crowded.
 
 - Enforce the floors before the caps. When content does not fit at the minimum sizes, cut words, split the slide, or move material off the slide into speaker notes or the appendix, routed by the prose routing section of this skill. Never shrink type below a floor to force a fit.
@@ -63,7 +72,7 @@
 
 - Route overflow by audience, never by convenience. Prose exists to be read by someone, and the route names who reads it and when.
 
-- Use speaker notes when a presenter carries the deck live. Narration, transitions, caveats, anecdotes, and the reasoning behind a number belong in the notes of the slide they support. Write notes as full sentences the speaker can say aloud, in speaking order, and keep them off the slide entirely. A slide that only makes sense with its notes open is a failed slide, because the slide alone must still land its action title and its evidence.
+- Use speaker notes when a presenter carries the deck live, and set the notes mode at the planning stage: full, minimal, or none. In full mode, narration, transitions, caveats, anecdotes, and the reasoning behind a number belong in the notes of the slide they support, written as full sentences the speaker can say aloud, in speaking order, and kept off the slide entirely. In minimal mode, notes carry only the citation for the slide's claims and the items that must be exact: a figure, a definition, a warning or trap the presenter must not get wrong. Narration prose in minimal-mode notes is a defect, and teaching overflow in minimal mode routes to followup slides or the appendix, never into the notes. In none mode the deck carries no notes and stands entirely on its slides. In every mode, a slide that only makes sense with its notes open is a failed slide, because the slide alone must still land its action title and its evidence.
 
 - Use appendix slides when the deck must stand alone, when the audience reads ahead or afterwards, or when the material is evidence someone may challenge. Backing tables, method detail, extra cuts of the data, definitions, and full citations belong on appendix slides. Build appendix slides in the same style as the main deck, label the section Appendix, and number appendix slides separately from the main flow.
 
@@ -71,9 +80,23 @@
 
 - Hold appendix slides to the dense profile at most. An appendix slide may carry more than a main slide, but it still obeys the one-exhibit rule, the action title rule, and the type floors. A wall of text is not an appendix slide, it is a document page, and it belongs in a document instead.
 
-- Never split the difference. Do not shrink prose onto the slide, do not hide load-bearing content in notes for a deck that will be read without a presenter, and do not duplicate the same prose in both notes and appendix. Pick the route per deck at the planning stage and record it beside the style pick.
+- Never split the difference. Do not shrink prose onto the slide, do not hide load-bearing content in notes for a deck that will be read without a presenter, and do not duplicate the same prose in both notes and appendix. Pick the route and the notes mode per deck at the planning stage and record both beside the style pick.
 
-- Check the route in QA. For a notes deck, confirm every content slide carries notes and no slide depends on them. For an appendix deck, confirm every appendix slide is labeled, numbered, and pointed to from the main flow.
+- Check the route in QA. For a full-mode notes deck, confirm every content slide carries notes and no slide depends on them. For a minimal-mode deck, audit every note against the allowed contents: citation and exact items only. For an appendix deck, confirm every appendix slide is labeled, numbered, and pointed to from the main flow.
+
+## Acronyms and definitions
+
+- Expand every acronym at first use, with the acronym in parentheses, and use the acronym alone after. Scope first use to the unit the audience actually enters: the whole deck for a speaker-led deck, each section for a read-ahead deck, whose readers enter mid-deck and flip back.
+
+- Spell out a term used once in the deck in full, and never introduce its acronym. Never expand a term the audience demonstrably already knows.
+
+- An acronym may stand alone in an action title when space requires, with its expansion in the slide's first body text or source line.
+
+- Collect a glossary in the appendix, never at the front, when the deck uses more than a handful of recurring acronyms or is kept as a reference artifact. Glossary entries carry expansions and short glosses only, never substantive or regulatory material.
+
+- Keep a definition that is itself the content on its slide in full. A regulatory definition being taught, or a term whose meaning is the slide's exhibit, is content, not glossary material.
+
+- Count expansions as body words under the density caps. The cost control is the single-use ban and the known-audience exemption, never an accounting exemption.
 
 ## Layout rules that bind every style
 
@@ -100,6 +123,18 @@
 - Left-align body text. Center only titles and hero numbers.
 
 - Keep titles of the same slide type at the same position, size, and alignment on every slide. Compare slides against each other in QA, not only against themselves.
+
+## Choosing the exhibit
+
+- Give a slide a graphic only when the graphic earns its place: it evidences the slide's assertion, or it carries a relationship or quantity the text cannot carry as fast. A graphic that does neither is decoration. Cut it and let the slide stay typographic.
+
+- Choose the exhibit for numbers by the shape of the data. One or two numbers stand bare, as text or a hero number, with no chart. Precise values over a small set go in a table. Patterns, trends, and exceptions over many points go in a chart. A count out of a whole, or a frequency the audience must feel, goes in a unit chart or icon array stated in natural frequencies, such as 10 out of 1,000, never as a bare percentage. Comparisons of magnitude go in bars, sorted when values are close or categories run past about seven.
+
+- Choose the exhibit for content by the relationship it shows. A process or sequence takes a flow diagram in the shape of its relationship: linear, circular, or convergent. A part-whole or hierarchy takes a structure diagram, a tree or a matrix. A physical object the audience must recognize takes a photograph. A physical object the audience must act on or assemble takes a line drawing or diagram, which simplifies to the operative detail. A place takes a map only when location or geographic pattern is the point. An abstract concept takes no default visual: a chart when the concept is quantified, otherwise typographic.
+
+- Reproduce standardized symbols exactly. When a slide displays a symbol from a standardized system, such as ISO 7010 safety signs, GHS or HazCom pictograms, or ANSI Z535 safety labels, reproduce the registered original, shape, color, and artwork, scaled and never redrawn, restyled, or recolored to the deck palette. A standardized symbol is content, not decoration: it is exempt from this skill's palette and icon rules, and substituting a generic icon for one is a content error, failed at the content gate.
+
+- Adding an exhibit never raises a slide's word caps. An exhibit-led slide is expected to land below the caps, and a slide at its cap with an exhibit is a density suspect.
 
 ## Style roster
 
@@ -351,6 +386,8 @@
 
 - Pass the content gate first. Extract all text from the finished deck and check for missing content, wrong order, typos, and leftover placeholder text such as lorem, TODO, or bracketed insert markers. Fix any hit before continuing.
 
+- When the deck is built against a mandated list (topics, learning objectives, source requirements, a brief's required sections), check coverage at the content gate. Build a coverage map from each mandated item to its slide or slides and check it in both directions: a mandated item mapped to no slide fails the gate, and a content slide mapped to no mandated item is flagged as an orphan for a keep-or-cut decision. When no mandated list exists, no map is required and this check does not run.
+
 - Pass the density gate second. Count words per slide from the extracted text and compare each slide against the active profile caps, the bullet caps, and the size floors. Split or trim every slide that fails, then rebuild and recount.
 
 - Pass the file gate third for PPTX. Confirm the file opens cleanly, and when the deck came from a template, baseline the validation against the template so its pre-existing faults do not read as yours while real regressions still surface.
@@ -368,6 +405,7 @@
   - Typefaces and sizes match the style entry, and chart labels look identical from chart to chart.
   - Images carry the style's treatment consistently, and no icon grid or icon row appears anywhere.
   - Titles of the same slide type sit at the same height and alignment across the deck.
+  - Split pairs share one layout and one exhibit family, and the title list still passes the ghost deck test with every split in place.
 
 - Re-render only the slides you changed after fixes, inspect them again, and stop when the changed slides pass. Deliver only after the visual gate passes on the final files.
 

@@ -79,3 +79,14 @@ Not adopted:
 - The exact density numbers. The standard profile caps of 50 body words, 75 total words, 5 bullets at 12 words, and the dense profile caps of 100 and 140, are this skill's synthesis, anchored on the academic source above and on the Anthropic typography ranges.
 - The roster entry completeness checklist and the trial-before-use rule for new styles.
 - The rule that a supplied template outranks the roster while density and QA still bind.
+
+## Presentation research base
+
+The mechanisms on notes modes, split pairs, coverage mapping, catalogue ordering, citation duty in both profiles, overload triage, acronym placement, exhibit selection, and derived deck length trace to a general research pass over published presentation, instructional-design, style-guide, standards, and data-visualisation practice. Its principal sources:
+
+- Instructional design and facilitator practice: ATD facilitator-guide guidance, the Penn State Beyond the Podium open textbook, Biggs constructive alignment via the MacPherson Institute, Gagné, Briggs and Wager on learning hierarchies, and published curriculum triage in the must know, need to know, nice to know form.
+- Style guides: the Federal Plain Language Guidelines, the DoD issuances writing style guide, the Google developer documentation style guide, the Microsoft writing style guide, and WCAG guidance on abbreviations.
+- Accessibility: the Government of Canada PowerPoint accessibility tip sheet and the Cal State accessible course content reference, for unique titles and part markers on continued slides.
+- Data visualisation and exhibit choice: Alley's assertion-evidence guidelines, Knaflic on storytelling with data, Few on communicating numbers, the FT Visual Vocabulary, Galesic, Garcia-Retamero and Gigerenzer on icon arrays and natural frequencies, and Mayer's coherence principle for the decoration ban.
+- Standards: ISO 7010, OSHA HazCom Appendix C, and ANSI Z535, whose symbol forms are fixed by their issuers and are reproduced, never restyled.
+- Deck length: the measured pitch-deck data (DocSend) contradicts any universal slide cap across its own samples, which is why length in this skill is a derived budget and not a count.
