@@ -373,13 +373,13 @@
 
 ## Available connectors
 
-- [Google Slides](/opt/hatch/connectors/google_slides/CONNECTOR.md) for delivering or importing a finished deck when the user wants it in Google Slides.
+- Google Slides, through your platform's connector for it, for delivering or importing a finished deck when the user wants it in Google Slides.
 
-- [Vercel](/opt/hatch/connectors/vercel/CONNECTOR.md) for hosting an HTML deck at a live URL when the user wants to share it by link.
+- Vercel, through your platform's connector for it, for hosting an HTML deck at a live URL when the user wants to share it by link.
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+- Use your platform's connector and skill discovery to find other connectors and related skills.
 
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up as a custom connector, or build one.
 
 ## Websites
 

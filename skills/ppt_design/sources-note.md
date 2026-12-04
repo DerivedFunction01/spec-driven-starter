@@ -1,6 +1,6 @@
 # Sources note — ppt_design
 
-Every mechanism in `SKILL.md` traces to a source here or is marked as an owner ruling or an original synthesis. All four code sources were read at their primary files on 2026-12-04. Patterns were re-implemented in original wording throughout. No text, code, templates, or assets were copied from any source.
+Every mechanism in `SKILL.md` traces to a source here or is marked as an owner ruling or an original synthesis. All four code sources were read at their primary files. Patterns were re-implemented in original wording throughout. No text, code, templates, or assets were copied from any source.
 
 ## anthropics/skills — pptx skill (tier 1, official)
 
@@ -63,7 +63,7 @@ Adapted, re-implemented in our own words:
 - Action titles as complete sentences stating the takeaway, with the ghost deck test that titles alone must tell the argument.
 - The narrative spines, situation complication resolution and answer-first, and the one-argument-per-deck rule.
 - Exhibit discipline. One exhibit per slide, the key finding annotated on the chart, figures rebuilt at presentation size, nothing on a slide that will not be discussed.
-- Text discipline as the anchor for this skill's density numbers. Its roughly 40-word body cap and 20 pt body floor for live academic talks ground the standard profile's 50-word cap and the dense profile's academic floor.
+- Text discipline as the anchor for this skill's density numbers. Its body cap and body floor for live academic talks ground the standard profile's cap and the dense profile's academic floor; the values themselves live in SKILL.md's density section, which is their only home.
 - Citation placement on the slide and a references slide, required under the dense profile.
 - The slide budget of roughly one slide per minute, loosened here to 1.5 to 2 minutes per slide for general decks.
 
