@@ -102,3 +102,14 @@ The mechanisms on exhibit form selection, the diagram-earning test, channel assi
 - Emphasis and grouping: Tufte on data-ink and small multiples, Reynolds after Williams on decisive contrast, and the Gestalt proximity literature for grouping by spacing.
 
 Two points in this material are determinations, not researched defaults, and the skill states them as such. The diagram element ceiling is declared per deck in the plan, because the published candidates disagree too widely for any one to be adopted. Between-diagram size steps are a theme-declared choice rather than a formula, because no published source prices sizing diagrams by node count or label length for slides.
+
+## Zone-fill research base
+
+The zone-fill rule in the layout section rests on a later pass over slide-role and exhibit-allocation sources, kept in full in the research register.
+
+- Allocation: Müller-Brockmann on elements fitted precisely to grid fields, the PowerPoint layout and placeholder system as the template form of zone-first composition, and the assertion-evidence model of Alley, whose named defect is the graphic shrunk small by a competing bullet list.
+- Scale within the zone: Reynolds and Duarte on filling the frame and scaling type as large as the space affords, with Garner and Alley's classroom studies as bundled-change evidence, recorded with that caveat.
+- Boundaries: Knaflic against stretching a visual to take up available space, and Mayer's coherence evidence against adding material to fill, both carried in the rule as its closing clauses rather than as vetoes on sizing.
+- The diagnostic: Robin Williams on trapped white space, emptiness pooled where it does no separating, grouping, or focusing work, which names the under-filled content slide the rule convicts.
+
+One point in this material is a negative result, recorded as such. No source prices whitespace or occupancy numerically by slide role: the figures in circulation contradict each other and carry no measured basis, so the skill sets no occupancy number, and per-deck tier sizes under the zone-fill rule remain a theme determination.

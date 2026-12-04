@@ -104,6 +104,8 @@
 
 - Keep at least 30 to 40 percent of every slide empty. Treat 30 percent as the floor for content slides, and let emptiness carry the design instead of decoration.
 
+- Size the exhibit to its zone on content slides. The layout fixes the exhibit's zone after the headline, the margins, and the slide's emptiness are taken, and the exhibit is composed to fill that zone, its type set at the largest size the zone affords within the profile's floors and the exhibit's ceilings. Emptiness belongs around the zone, where it separates and focuses. Emptiness pooled inside the zone, around an exhibit too small for it, is trapped white space, and on a content slide it is a defect: grow the exhibit, add the graphic the content earns under the exhibit-choice rule, or reallocate the zone. Title, section, quote, and closing slides are exempt, because on a frame slide the emptiness is the design and no exhibit is grown to fill it. Filling a zone never adds content to fill space and never stretches a data graphic past its honest proportions, and inside a diagram the nodes stay one size under the Diagrams section: the diagram fills the zone, the nodes do not grow within it.
+
 - Create contrast with type scale. Pair a very large headline or hero number with small quiet labels, and keep the ratio between the largest and smallest text on a slide at roughly 3 to 1 or more.
 
 - Hold margins of at least 0.6 in in PPTX and 96 px in HTML on every side. Keep at least 0.3 in or 32 px between content blocks, and use one gap size consistently between layout blocks across the deck. Inside a grouped diagram, spacing carries grouping instead, under the Diagrams section.
@@ -444,6 +446,7 @@
   - No elements overlap, collide with footers or source lines, or sit closer than the minimum gap.
   - Margins hold on every side and similar elements align consistently across slides.
   - Density looks as measured. No slide reads as crowded, and the whitespace floor holds.
+  - No content slide strands a small exhibit in its zone. Emptiness sits around the zone, not pooled inside it.
   - The focal point is singular and obvious within two seconds.
   - Only roster colors appear. Flag any off-palette color, any gradient, and any accent used beyond its rule as palette drift.
   - Typefaces and sizes match the style entry, and chart labels look identical from chart to chart.
