@@ -106,7 +106,7 @@
 
 - Create contrast with type scale. Pair a very large headline or hero number with small quiet labels, and keep the ratio between the largest and smallest text on a slide at roughly 3 to 1 or more.
 
-- Hold margins of at least 0.6 in in PPTX and 96 px in HTML on every side. Keep at least 0.3 in or 32 px between content blocks, and use one gap size consistently across the deck.
+- Hold margins of at least 0.6 in in PPTX and 96 px in HTML on every side. Keep at least 0.3 in or 32 px between content blocks, and use one gap size consistently between layout blocks across the deck. Inside a grouped diagram, spacing carries grouping instead, under the Diagrams section.
 
 - Place one exhibit per slide at most. An exhibit is a chart, a table, a diagram, or an image. Combine two charts only when they form a single comparison, otherwise give the second point its own slide.
 
@@ -120,6 +120,20 @@
 
 - Style charts identically across the deck. Use the same label colors, label sizes, and gridline treatment on every chart, set chart colors from the deck palette only, hide the legend on single-series charts, and show values on the marks.
 
+- Label exhibits directly. Each label sits on or immediately beside the part it names, with a leader line when needed, never in a separate legend, numbered key, or caption block the reader must cross-reference. When direct labels clutter a diagram beyond readability, segment or split the diagram. Never revert to a key.
+
+- Assign exhibit encodings by data kind. Quantity and order ride on position and length first, in the measured accuracy order: position on a common scale, then non-aligned position, then length, then angle, then area, then volume, then shading and saturation. Category rides on hue and shape. Give the attribute the reader must judge most precisely the most accurate available channel. Never put a category on a luminance or saturation gradient, which asserts a false order, and never put a quantity on hue, which has no order.
+
+- Start every bar chart at zero. Give a slide chart no secondary axis and no 3D form. Reference graphics in a dense-profile appendix may carry forms the audience studies rather than glances.
+
+- Carry many series or slices as small multiples, a grid of identical-format, identical-scale panels the reader learns once and compares many times, never as all series overlapped in one plot and never with scales varying between panels. Apply the form only to slices genuinely commensurable on one scale. Panels over incommensurable categories manufacture a comparison.
+
+- Run the removal test on every element inside an exhibit: chart scaffolding, node decoration, connectors, bands. Ask whether removing the element loses information or meaning. What fails is erased or muted, never restyled. Necessary scaffolding is muted, not deleted. This test is the decoration ban of the exhibit-choice rule applied per element, inside the exhibit, where the slide-level rule does not reach.
+
+- Treat a channel the deck's theme system has already assigned a meaning as reserved: a severity color vocabulary, a semantic color token, a standardised shape and color pairing. A reserved channel is not available for decorative differentiation, emphasis, or branding anywhere in the deck. Draw decorative variation only from channels and tokens the system leaves unassigned, and add variety by adding an unassigned token, never by repurposing an assigned one.
+
+- Let no meaning in an exhibit or diagram ride on color alone. Every color distinction carries a second cue on the element itself, a label, shape, pattern, or position. A legend explaining colors does not satisfy this rule. A lightness difference counts as the second cue only at a relative-luminance contrast of at least 3 to 1.
+
 - Left-align body text. Center only titles and hero numbers.
 
 - Keep titles of the same slide type at the same position, size, and alignment on every slide. Compare slides against each other in QA, not only against themselves.
@@ -128,13 +142,41 @@
 
 - Give a slide a graphic only when the graphic earns its place: it evidences the slide's assertion, or it carries a relationship or quantity the text cannot carry as fast. A graphic that does neither is decoration. Cut it and let the slide stay typographic.
 
+- Declare the reader's task before choosing an exhibit for data. Lookup of individual precise values takes a table. A pattern, trend, exception, or whole-set comparison takes a chart. A deck that owes both tasks carries both forms, or a heatmap, a table whose cells carry a magnitude color dimension while keeping the exact values. A form mismatched to the declared task is the defect, whichever form was chosen. What stays tabular is lookup and precise-value work, not comparative data generally, because comparative results often convert to a chart precisely because the interest is comparative.
+
 - Choose the exhibit for numbers by the shape of the data. One or two numbers stand bare, as text or a hero number, with no chart. Precise values over a small set go in a table. Patterns, trends, and exceptions over many points go in a chart. A count out of a whole, or a frequency the audience must feel, goes in a unit chart or icon array stated in natural frequencies, such as 10 out of 1,000, never as a bare percentage. Comparisons of magnitude go in bars, sorted when values are close or categories run past about seven.
 
+- Classify a quantitative exhibit's comparison before choosing its form. The headline's comparison is exactly one of component (share of a total), item (ranking), time series (change), frequency distribution (items per range), or correlation (relation between variables), read from the headline's signal words. The class selects the form, not the data and not a chart menu. A slide carrying two comparisons splits, or subordinates one. This classification binds quantitative exhibits only. Structural, spatial, and procedural content routes through the relationship rule below.
+
 - Choose the exhibit for content by the relationship it shows. A process or sequence takes a flow diagram in the shape of its relationship: linear, circular, or convergent. A part-whole or hierarchy takes a structure diagram, a tree or a matrix. A physical object the audience must recognize takes a photograph. A physical object the audience must act on or assemble takes a line drawing or diagram, which simplifies to the operative detail. A place takes a map only when location or geographic pattern is the point. An abstract concept takes no default visual: a chart when the concept is quantified, otherwise typographic.
+
+- Convert a set of labelled items into a drawn, labelled diagram only when the diagram-earning test passes: the information the reader must use together is indexed by location, because the items bear spatial, part-whole, containment, adjacency, or connection relations, and the reader's inferences require finding several facts about one element and its neighbours at one place. In the diagram, group all information used together at one location. If a list loses nothing, keep the list. A diagram whose positions are arbitrary asserts proximity, containment, or connection the content does not have, and that false assertion is a defect.
 
 - Reproduce standardized symbols exactly. When a slide displays a symbol from a standardized system, such as ISO 7010 safety signs, GHS or HazCom pictograms, or ANSI Z535 safety labels, reproduce the registered original, shape, color, and artwork, scaled and never redrawn, restyled, or recolored to the deck palette. A standardized symbol is content, not decoration: it is exempt from this skill's palette and icon rules, and substituting a generic icon for one is a content error, failed at the content gate.
 
 - Adding an exhibit never raises a slide's word caps. An exhibit-led slide is expected to land below the caps, and a slide at its cap with an exhibit is a density suspect.
+
+## Diagrams
+
+- Declare the deck's diagram element ceiling in the plan before building. A diagram carries at most that many elements. The ceiling's number is a plan determination, set per deck, never a constant of this skill.
+
+- A diagram that would exceed the ceiling decomposes into a summary diagram plus detail diagrams, or splits across slides in the split-pair form. It never compresses to fit.
+
+- Never scale a diagram down to fit a slide. When a diagram does not fit at the profile's type floors, split it across slides, or collapse groups of steps into one high-level node with the detail on its own slide, in that order. A global scale-down that takes labels toward or below the floor is a defect.
+
+- Keep nodes of the same type inside one diagram at one size and one label size. A size difference inside a diagram is lawful only as a declared importance signal, or as upward-only expansion where a label cannot fit at the standard size after the label itself has been shortened. Spare room is never a reason for a bigger node.
+
+- Between diagrams, size steps are permitted only as a theme-declared scale, bounded below by the profile's type floors and above by a ceiling the theme states. A size formula computed from node counts or label lengths is never a rule of a build.
+
+- Write node labels as brief verb-first phrases. Phrase a decision node as a question, and label every decision exit with its answer. Achieve fit by shortening the label, never by growing the box past the diagram's standard size or shrinking the type.
+
+- Read every diagram in exactly one direction, top to bottom or left to right, with the start at the origin corner. Spend layout effort in this priority order: eliminate connector crossings first, then bends, then asymmetry. Grid-snapping is neatness, not comprehension, and never justifies a crossing.
+
+- Let the shape vocabulary bind. A diagram that uses the flowchart vocabulary takes its semantics with it, under ISO 5807: terminator only for start and end, rectangle for process, diamond only for a decision stated as a question with one labelled exit per answer, parallelogram for input and output. A semantic shape used decoratively, or a new shape invented for a new step type inside that vocabulary, is a defect. Declare one shape vocabulary per deck. Shapes from outside the declared vocabulary are lawful only as that declared vocabulary, applied consistently. A graphic that is not a flowchart is not bound, but borrowing its shapes borrows the meanings.
+
+- Make differentiation decisive or absent. Where steps or elements are differentiated, the treatments must be clearly different. A slightly different weight, size, or shade reads as an error and creates no ranking. Merge near-duplicate treatments or push them apart. Subtle differentiation is a defect, not refinement.
+
+- Let spacing carry grouping inside a grouped diagram before any container does. The gap within a group is clearly smaller than the gap between groups, about 2 to 1 as the usable default, and a ratio near 1.2 to 1 does not group. Add a border or band only where spacing alone cannot carry the grouping. This rule binds inside a grouped diagram, and the layout rule's one gap size binds between layout blocks, so the two do not conflict.
 
 ## Style roster
 

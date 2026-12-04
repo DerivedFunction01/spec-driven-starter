@@ -90,3 +90,15 @@ The mechanisms on notes modes, split pairs, coverage mapping, catalogue ordering
 - Data visualisation and exhibit choice: Alley's assertion-evidence guidelines, Knaflic on storytelling with data, Few on communicating numbers, the FT Visual Vocabulary, Galesic, Garcia-Retamero and Gigerenzer on icon arrays and natural frequencies, and Mayer's coherence principle for the decoration ban.
 - Standards: ISO 7010, OSHA HazCom Appendix C, and ANSI Z535, whose symbol forms are fixed by their issuers and are reproduced, never restyled.
 - Deck length: the measured pitch-deck data (DocSend) contradicts any universal slide cap across its own samples, which is why length in this skill is a derived budget and not a count.
+
+## Diagram and graphics research base
+
+The mechanisms on exhibit form selection, the diagram-earning test, channel assignment, and diagram internals trace to a general research pass over diagrammatic reasoning, graphical perception, graph drawing, notation design, standards, and design-system practice. Its principal sources:
+
+- Diagrammatic reasoning and form selection: Larkin and Simon on diagrammatic versus sentential representations, Vessey on cognitive fit, Few on tables and graphs, Zelazny on comparison classification, and Knaflic on chart baselines and axes.
+- Graphical perception: Cleveland and McGill on elementary perceptual tasks, replicated by Heer and Bostock, and Munzner on channel expressiveness and effectiveness.
+- Diagram internals: Purchase on graph-drawing aesthetics, Moody on the physics of notations, Mayer on spatial contiguity and segmenting, and vendor flowchart guidance from Microsoft, Creately, and Lucid, with Analytica as a reference implementation for uniform node sizing.
+- Standards and design systems: ISO 5807 for flowchart symbol semantics, ANSI Z535 and ISO 3864 with ISO 7010 for reserved severity and safety encodings, WCAG guidance for meaning never carried by color alone, and the Cisco Momentum design system for the separation of semantic and decorative tokens.
+- Emphasis and grouping: Tufte on data-ink and small multiples, Reynolds after Williams on decisive contrast, and the Gestalt proximity literature for grouping by spacing.
+
+Two points in this material are determinations, not researched defaults, and the skill states them as such. The diagram element ceiling is declared per deck in the plan, because the published candidates disagree too widely for any one to be adopted. Between-diagram size steps are a theme-declared choice rather than a formula, because no published source prices sizing diagrams by node count or label length for slides.
