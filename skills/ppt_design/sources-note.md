@@ -1,0 +1,81 @@
+# Sources note — ppt_design
+
+Every mechanism in `SKILL.md` traces to a source here or is marked as an owner ruling or an original synthesis. All four code sources were read at their primary files on 2026-12-04. Patterns were re-implemented in original wording throughout. No text, code, templates, or assets were copied from any source.
+
+## anthropics/skills — pptx skill (tier 1, official)
+
+Source: `skills/pptx/SKILL.md` in github.com/anthropics/skills, read in full. The repo is Apache-2.0 licensed and the skill file points to its own LICENSE.txt for terms.
+
+Adapted, re-implemented in our own words:
+
+- The three-route split of create with PptxGenJS, edit or template-fill through unpacked XML, and read through text extraction.
+- The structured deck method. Theme first, one layout per slide frame, fill by placeholder name, apply the theme after writing the file.
+- The PptxGenJS footgun set, condensed. Layout before slides, hex colors without hash or baked alpha, option objects mutated in place, shadow offset floor, charSpacing over letterSpacing, one instance per file, bullet handling, zero margins for aligned text, speaker notes through addNotes, native charts styled from the palette.
+- The template discipline. Thumbnail the template first, map content to varied layouts, delete unused template groups whole, structural edits before content edits, namespace-safe XML parsing, validation baselined against the template.
+- The QA shape. Content QA on extracted text with a placeholder grep, file validation after every build, and full visual QA on rendered slide images with a defect checklist, re-rendering only changed slides.
+- The font reliability warning. LibreOffice renders QA previews with substituted fonts, so typefaces outside a metric-safe list get extra slack and their preview fit is not trusted.
+
+Not adopted:
+
+- Its palette suggestions and its icon-in-colored-circle layout ideas. The owner bans icon rows and default blue palettes, and the roster in this skill replaces its palette list wholesale.
+- Its default white background guidance is kept only as the fallback when a style does not specify a background. Its warning against cream defaults conflicts with the owner's Editorial style and was resolved in favor of the owner, since Editorial is an explicit choice rather than a default. Recorded in the report to the owner.
+
+## zarazhangrui/frontend-slides (tier 2, reference implementation)
+
+Source: repo README, SKILL.md structure, and STYLE_PRESETS.md as read at github.com/zarazhangrui/frontend-slides, plus corroborating full-text mirrors of its SKILL.md. MIT license.
+
+Adapted, re-implemented in our own words:
+
+- The single-file HTML deck. Inline CSS and JavaScript, no build step, no framework.
+- The fixed 1920 by 1080 stage scaled uniformly to the viewport, with the hard rule that every slide fits the viewport with no internal scrolling.
+- Style as a named preset system. A deck picks one preset whose colors, fonts, and signature elements are specified together, which this skill generalizes into the roster entry format.
+- Visual style discovery. When the user cannot name a style, generate single-slide previews and let them pick from pictures. This skill caps the previews at three and draws them only from roster styles.
+- The density choice between speaker-led and reading-first decks, which this skill hardens into the standard and dense profiles with numeric caps.
+- The layout vocabulary idea of composing slides from a small set of named frames, reflected here in the one-exhibit and exhibit-first rules.
+
+Not adopted:
+
+- Its 34-template bold pack and open-ended template accumulation. The owner wants a curated roster with a completeness gate for additions, not a template pile.
+- Its deploy and PDF export scripts. This workspace already has connector routes for hosting, named in the skill.
+
+## hugohe3/ppt-master (tier 2, reference implementation)
+
+Source: `skills/ppt-master/SKILL.md` and README at github.com/hugohe3/ppt-master. MIT license, with the author requesting attribution, which this note provides. No code was taken, so no license obligation is triggered beyond courtesy.
+
+Adapted, re-implemented in our own words:
+
+- The routed workflow shape. One entry point that selects exactly one route, generation, template filling, beautifying, or native editing, and follows only that route's procedure.
+- The design-spec-before-build discipline. Its strategist stage confirms a communication contract and writes a design specification before any slide is authored, which maps to this skill's plan-the-argument and pick-one-aesthetic gates.
+- The layered workspace idea of brand, style, layout, and deck as separable reusable layers, reflected here in the roster entry separating palette and type from layout rules.
+- The native-depth principle. Output stays editable native objects rather than flattened images, which this skill applies to PPTX charts, text, and shapes.
+
+Not adopted:
+
+- Its attribution guard script and integrity gate. A skill in this workspace does not police its own copying.
+- Its SVG-first authoring pipeline and narration features, which are outside this skill's scope.
+
+## Gabberflast/academic-pptx-skill (tier 2, reference implementation)
+
+Source: SKILL.md and content_guidelines.md read in full at github.com/Gabberflast/academic-pptx-skill. The repo LICENSE file and README state MIT. One mirror of its SKILL.md frontmatter described the license as proprietary, which conflicts with the repo's own LICENSE, so this skill takes ideas only, in original wording, and copies nothing. The underlying methods, action titles and the pyramid structure, are Barbara Minto's consulting practice and are not original to the repo.
+
+Adapted, re-implemented in our own words:
+
+- Action titles as complete sentences stating the takeaway, with the ghost deck test that titles alone must tell the argument.
+- The narrative spines, situation complication resolution and answer-first, and the one-argument-per-deck rule.
+- Exhibit discipline. One exhibit per slide, the key finding annotated on the chart, figures rebuilt at presentation size, nothing on a slide that will not be discussed.
+- Text discipline as the anchor for this skill's density numbers. Its roughly 40-word body cap and 20 pt body floor for live academic talks ground the standard profile's 50-word cap and the dense profile's academic floor.
+- Citation placement on the slide and a references slide, required under the dense profile.
+- The slide budget of roughly one slide per minute, loosened here to 1.5 to 2 minutes per slide for general decks.
+
+Not adopted:
+
+- Its single fixed look of white backgrounds, one sans-serif, and at most three colors for every deck. That is one valid discipline for evidence talks, kept here inside the Consulting Dense style and the dense profile, but the owner's roster of distinct aesthetics outranks it as a universal rule.
+
+## Owner rulings and original synthesis (no external source)
+
+- The three starting aesthetics named by the owner, Editorial, Swiss grid, and dark-mode technical, expanded into the ten-style roster under the owner's correction that the set is open and extensible.
+- The hard bans. No blue or purple gradients, no gradient decoration, no icon grids or 3-box icon rows, no stock corporate feel.
+- The whitespace target of 30 to 40 percent and the one-focal-point rule, converted here into measurable floors.
+- The exact density numbers. The standard profile caps of 50 body words, 75 total words, 5 bullets at 12 words, and the dense profile caps of 100 and 140, are this skill's synthesis, anchored on the academic source above and on the Anthropic typography ranges.
+- The roster entry completeness checklist and the trial-before-use rule for new styles.
+- The rule that a supplied template outranks the roster while density and QA still bind.

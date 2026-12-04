@@ -1,0 +1,392 @@
+# Presentation Design
+
+## When to use this skill
+
+- Use this skill whenever you create, restyle, or beautify a slide deck, whether the output is a PPTX file or a single-file HTML deck.
+
+- Use it for decks built from scratch and for decks filled into an existing template. When the user supplies a template, the template's own visual system outranks the roster in this skill, while the density limits and the QA gates still bind.
+
+- Do not use this skill for reading or extracting content from an existing deck without changing it. Use the documents skill for that.
+
+## Plan the argument before any slide
+
+- Write the deck's single governing message in one sentence before designing anything. Every slide must serve that message.
+
+- Draft the full deck as a list of action titles first, one line per slide. An action title is a complete sentence that states the slide's takeaway, never a topic label such as "Results" or "Market Overview".
+
+- Apply the ghost deck test to the title list. Read in sequence, the titles alone must tell the whole argument. Repair the logic at this stage, where repair is cheap.
+
+- Give the deck a narrative spine and hold it throughout. Use the pyramid form (governing message, summary, supporting sections, conclusion) for business decks and situation, complication, resolution for research and consulting decks.
+
+- Assign each slide exactly one job in the argument. Split any slide that is doing two jobs.
+
+- Budget slides to the slot. Allow roughly 1.5 to 2 minutes per slide for a live talk and put overflow into speaker notes or a labeled appendix, never into smaller type.
+
+- Put supporting detail in speaker notes. Notes carry the narration, the slide carries the evidence.
+
+## Pick one aesthetic and commit
+
+- Choose exactly one style from the roster in this skill before building any slide. The roster is a starting set, not a closed set, and the adding procedure later in this skill governs how it grows.
+
+- Match the style to the material and the audience, not to habit. If the brief names a style, use it. If the user cannot choose from names, render one title slide in each of up to three shortlisted roster styles and let the user pick from the pictures, then delete the previews.
+
+- Record the pick where the build can enforce it. Put the style name and its tokens in one place at the top of the build, as a theme object for PPTX or as CSS custom properties for HTML, and let every slide draw from that single source.
+
+- Hold the pick across the whole deck. Never mix two roster styles in one deck, and never drift the palette, the typefaces, or the divider treatment midway.
+
+- Permit only the variants a style entry itself defines, such as a dark title slide inside a light deck. Treat any other variant as palette drift and fail it in QA.
+
+- Let a style tighten the shared limits in this skill, such as a higher whitespace floor. Never let a style loosen them.
+
+## Density limits that bind every style
+
+- Apply the standard profile by default. It suits speaker-led decks, pitches, talks, and demos.
+
+  - Cap the headline at 15 words and 2 lines. Write it as a complete sentence with a verb, quantify it when the data allows, and never end it with a period.
+  - Cap body text at 50 words per slide, excluding the headline, captions, and source lines. Cap total words on the slide at 75.
+  - Cap bullets at 5 per slide. Keep each bullet to one idea, at most 12 words, and at most 2 lines.
+  - Hold body text at or above 16 pt in PPTX and 26 px in HTML. Hold captions and source lines at or above 11 pt in PPTX and 18 px in HTML.
+  - Cap title, section, and quote slides at 25 words total. Cap support text on a stat slide at 20 words, because the number is the slide.
+
+- Apply the dense profile only when the deck must stand alone as a read-ahead document, or when the user asks for a consulting or academic deck.
+
+  - Cap body text at 100 words per slide and total words at 140. Cap bullets at 6, each at most 15 words.
+  - Hold body text at or above 14 pt in PPTX and 22 px in HTML. Raise the body floor to 20 pt when the deck is an academic talk presented live.
+  - Require a source line on every data slide and a citation on every borrowed figure.
+  - Keep the one-exhibit rule, the action title rule, and the whitespace floor unchanged. Dense never means crowded.
+
+- Enforce the floors before the caps. When content does not fit at the minimum sizes, cut words, split the slide, or move material off the slide into speaker notes or the appendix, routed by the prose routing section of this skill. Never shrink type below a floor to force a fit.
+
+- Measure density, do not eyeball it. Extract the text of the finished deck, count words per slide against the active profile, and fix every slide that exceeds a cap before visual QA begins.
+
+## Where the prose goes: speaker notes or appendix slides
+
+- Route overflow by audience, never by convenience. Prose exists to be read by someone, and the route names who reads it and when.
+
+- Use speaker notes when a presenter carries the deck live. Narration, transitions, caveats, anecdotes, and the reasoning behind a number belong in the notes of the slide they support. Write notes as full sentences the speaker can say aloud, in speaking order, and keep them off the slide entirely. A slide that only makes sense with its notes open is a failed slide, because the slide alone must still land its action title and its evidence.
+
+- Use appendix slides when the deck must stand alone, when the audience reads ahead or afterwards, or when the material is evidence someone may challenge. Backing tables, method detail, extra cuts of the data, definitions, and full citations belong on appendix slides. Build appendix slides in the same style as the main deck, label the section Appendix, and number appendix slides separately from the main flow.
+
+- Reference every appendix slide from the main deck. Put a small pointer on the slide it backs, such as a caption line naming the appendix number, and keep pointers honest. Never park a slide in the appendix that no main slide points to, and never let the appendix carry an argument the main deck needs.
+
+- Hold appendix slides to the dense profile at most. An appendix slide may carry more than a main slide, but it still obeys the one-exhibit rule, the action title rule, and the type floors. A wall of text is not an appendix slide, it is a document page, and it belongs in a document instead.
+
+- Never split the difference. Do not shrink prose onto the slide, do not hide load-bearing content in notes for a deck that will be read without a presenter, and do not duplicate the same prose in both notes and appendix. Pick the route per deck at the planning stage and record it beside the style pick.
+
+- Check the route in QA. For a notes deck, confirm every content slide carries notes and no slide depends on them. For an appendix deck, confirm every appendix slide is labeled, numbered, and pointed to from the main flow.
+
+## Layout rules that bind every style
+
+- Give every slide one focal point. Make it the largest or highest-contrast element on the slide, and subordinate everything else to it.
+
+- Keep at least 30 to 40 percent of every slide empty. Treat 30 percent as the floor for content slides, and let emptiness carry the design instead of decoration.
+
+- Create contrast with type scale. Pair a very large headline or hero number with small quiet labels, and keep the ratio between the largest and smallest text on a slide at roughly 3 to 1 or more.
+
+- Hold margins of at least 0.6 in in PPTX and 96 px in HTML on every side. Keep at least 0.3 in or 32 px between content blocks, and use one gap size consistently across the deck.
+
+- Place one exhibit per slide at most. An exhibit is a chart, a table, a diagram, or an image. Combine two charts only when they form a single comparison, otherwise give the second point its own slide.
+
+- Annotate the key finding directly on the chart. Mark the focal point with a callout, a highlight, or a contrasting series color so the audience never has to hunt for the takeaway.
+
+- Prefer real visuals over iconography. Build custom SVG diagrams, restyle charts in the deck palette, or use one cohesive set of images. Never build the 3-box icon row, the icon grid, or rows of icons in colored circles.
+
+- Use an icon only as a single focal mark or a small functional label, drawn in the deck palette at strong contrast. Never use icons as decoration to fill space.
+
+- Ban the generic look outright in every style. No blue or purple gradients, no gradient fills of any kind as decoration, no stock corporate template layouts, no accent stripes or color bars on slide or card edges, and no short accent line under a title.
+
+- Style charts identically across the deck. Use the same label colors, label sizes, and gridline treatment on every chart, set chart colors from the deck palette only, hide the legend on single-series charts, and show values on the marks.
+
+- Left-align body text. Center only titles and hero numbers.
+
+- Keep titles of the same slide type at the same position, size, and alignment on every slide. Compare slides against each other in QA, not only against themselves.
+
+## Style roster
+
+- Treat each entry below as a complete design system. A deck built in a style uses its background, palette, typefaces, scale, dividers, chart treatment, and image treatment together, and obeys its forbids list.
+
+- Write palette values as six-digit hex without a leading hash in PptxGenJS, and with the hash in CSS.
+
+### Editorial
+
+- Set the background to warm paper F7F3EC, the surface tint to EFE6D8, the ink to 211D16, muted text to 6E6353, and the single accent to oxblood 7A1F1F.
+
+- Set headlines in Playfair Display, falling back to Libre Caslon Text, then to Cambria for PPTX. Set body text in Source Serif 4, falling back to Georgia with slack, then to Cambria for PPTX. Set kickers and labels in a letterspaced uppercase sans, Inter or Arial.
+
+- Build the type scale on a 1.333 ratio from a 17 pt or 28 px base. Let headlines run 34 to 48 pt in PPTX and 64 to 96 px in HTML.
+
+- Divide zones with full-width hairline rules at 0.75 pt in the muted tone. Use rules as structure between the header zone and the body, never as a short underline beneath a title.
+
+- Style charts as thin ink lines with no area fills, no gridlines except a single baseline, and direct labels at the line ends.
+
+- Treat images as editorial photography with a warm consistent grade, set in straight-edged frames with a caption in small italic serif beneath.
+
+- Forbid sans-serif headlines, cool gray or blue tones, drop shadows, rounded corners, and more than one accent color.
+
+### Swiss Grid
+
+- Set the background to white FFFFFF, the ink to 111111, muted text to 6B6B6B, a light surface to F2F2F2, and the single accent to Swiss red E30613.
+
+- Set all type in Helvetica Neue, falling back to Inter, then to Arial. Use one family only, with weight and size carrying the hierarchy.
+
+- Build the type scale on a 1.5 ratio from a 16 pt or 26 px base. Let headlines run oversized at 44 to 66 pt in PPTX and 88 to 130 px in HTML, flush left with tight leading.
+
+- Lay out on a strict multi-column grid with visible discipline. Align every element to the grid, set text ragged right, and use generous empty columns as part of the composition.
+
+- Divide with full-width black rules at 1.5 to 2.25 pt, or with whitespace alone. Never use hairlines, boxes with thin borders, or centered dividers.
+
+- Style charts as flat bars and lines in black and the accent only, with no gridlines, no legend for two series or fewer, and labels set directly on the marks.
+
+- Treat images as unadorned rectangles cropped hard to the grid. Use black and white photography unless the subject demands color.
+
+- Forbid centered text, rounded corners, shadows, gradients, serif type, and any second accent color.
+
+### Dark Technical
+
+- Set the background to 0C1116, the surface to 151C24, the border tone to 2A3542, the main text to E8EEF4, muted text to 8B98A5, and one accent chosen per deck, either signal cyan 22C3E6 or terminal green 3FB96F.
+
+- Set headlines in Inter or Space Grotesk, falling back to Arial. Set body text in Inter, falling back to Calibri or Arial. Set labels, code, and data in JetBrains Mono, falling back to Consolas with slack, then to Courier New.
+
+- Build the type scale on a 1.25 ratio from a 16 pt or 26 px base, and break it deliberately for hero numbers at 72 to 110 pt in PPTX and 140 to 200 px in HTML.
+
+- Commit to dark on every slide including the title and closing slides. Never sandwich a light content section into a dark deck.
+
+- Divide with 1 px borders in the border tone and with surface contrast. Never use drop shadows to separate elements on dark.
+
+- Style charts as thin bright lines on the dark background, with gridlines in the border tone at low visibility, direct labels, and the accent reserved for the focal series.
+
+- Treat images as screenshots and diagrams on the surface tone, framed by the border tone. Build diagrams as line-art SVG in text and accent colors.
+
+- Forbid light slides, purple or blue gradient glows, neon effects on more than the focal element, and light text below the muted tone for body copy.
+
+### Brutalist Raw
+
+- Set the background to F2F0EA or white FFFFFF, the ink to 000000, muted text to 4A4A4A, and the single accent to safety orange FF4D00.
+
+- Set headlines in Archivo Black or Space Grotesk ExtraBold, falling back to Arial Black with slack. Set body text in Archivo or Space Grotesk, falling back to Arial. Set labels in a mono, Space Mono or Courier New, uppercase.
+
+- Build the type scale on a 1.618 ratio from a 16 pt or 26 px base. Let headlines run 48 to 80 pt in PPTX and 96 to 150 px in HTML, uppercase, with tight leading.
+
+- Frame content blocks with solid black borders at 2 to 3 px and hard offset shadows in black or the accent. Use no rounded corners anywhere.
+
+- Divide with thick black rules at 3 pt or with full-bleed blocks of the accent. Expose the grid instead of hiding it.
+
+- Style charts as heavy black bars with the focal bar in the accent, thick axes, and big direct labels. Avoid line charts with thin strokes.
+
+- Treat images as raw, uncropped-feeling photography or coarse halftone, set flush inside black frames. Never apply soft filters or rounded masks.
+
+- Forbid pastels, thin type weights, centered layouts, subtle gray hairlines, and any decoration that reads as polish for its own sake.
+
+### Bauhaus Geometric
+
+- Set the background to warm white F4F1EA, the ink to 161513, and the palette to exactly three primaries, red D22630, blue 1D4F9C, and yellow F2A900, used as flat shapes.
+
+- Set headlines in Poppins or Josefin Sans SemiBold, falling back to Century Gothic for PPTX. Set body text in Poppins or Work Sans, falling back to Century Gothic or Calibri.
+
+- Build the type scale on a 1.414 ratio from a 16 pt or 26 px base. Keep headlines geometric and compact at 36 to 54 pt in PPTX and 72 to 108 px in HTML.
+
+- Compose with the primary shapes themselves. Use circles, semicircles, triangles, and bars in the three primaries as the composition and the divider system, placed on the grid.
+
+- Style charts in the three primaries only, as flat bars, columns, and pie or donut forms with direct labels and no gridlines.
+
+- Treat images sparingly. Prefer shape compositions and flat illustration in the primaries over photography, and duotone any photo into ink plus one primary.
+
+- Forbid gradients, shadows, rounded organic forms, photography-led slides, and any color outside the three primaries plus ink and background.
+
+### Retro Print
+
+- Set the background to cream paper F3EAD8, the ink to 2B2118, muted text to 7A6A55, and two accents chosen per deck from rust C4502B, mustard D9A441, olive 6B7248, and faded teal 3E6B6F.
+
+- Set headlines in Zilla Slab or Rokkitt, falling back to Bookman Old Style or Century Schoolbook for PPTX. Set body text in the same slab family at regular weight, falling back to Century Schoolbook.
+
+- Build the type scale on a 1.25 ratio from a 17 pt or 28 px base. Keep headlines at 32 to 44 pt in PPTX and 60 to 88 px in HTML.
+
+- Divide with double rules or single rules at 1.5 pt in ink, and frame plates with ink borders. A subtle paper grain or halftone texture is permitted as the one surface treatment.
+
+- Style charts as ink line work and flat rust or mustard bars, with hand-labeled direct annotations and no digital-looking gradients or glows.
+
+- Treat images with a halftone or duotone print treatment in ink plus one accent. Never place glossy full-color stock photography.
+
+- Forbid pure white backgrounds, neon or saturated digital colors, sans-serif body text, and clean vector icon sets.
+
+### Ma Minimal
+
+- Set the background to white FFFFFF or bone F7F6F2, the ink to 1A1A1A, muted text to 8A867E, and one accent chosen per deck, either vermillion C73E2C or indigo 2A4D69.
+
+- Set all type in Inter Light or Helvetica Neue Light, falling back to Calibri for PPTX. Use weights of 600 or below only, and let space and placement carry the hierarchy.
+
+- Build the type scale on a 1.2 ratio from a 16 pt or 26 px base, then break it once per slide for a single large element. Keep most text small and quiet.
+
+- Raise the whitespace floor to 50 percent for this style. Place content asymmetrically, low or to one side, and leave the rest of the slide deliberately empty.
+
+- Use no dividers by default. Separate by distance alone, and allow at most one hairline in the muted tone when structure truly needs it.
+
+- Style charts as a single thin ink line or a few ink bars with one accent mark, minimal labels, and no axes decoration.
+
+- Treat one image as the slide when an image appears, set large with wide empty margins around it. Never build galleries or multi-image grids.
+
+- Forbid cards, boxes, borders around content, multiple accents, bold display type, and any urge to fill the empty space.
+
+### Consulting Dense
+
+- Set the background to white FFFFFF, the ink to 1A1A1A, muted text to 5A6573, the primary to deep navy 1F3864, and one accent chosen per deck, either teal 0E7C7B or burgundy 8A1538.
+
+- Set all type in Arial for PPTX or Inter for HTML, in one family throughout. Use bold for the action title and inline lead-ins only.
+
+- Build the type scale on a 1.2 ratio from a 14 pt or 22 px base under the dense profile. Keep action titles at 24 to 30 pt in PPTX and 44 to 56 px in HTML so the full sentence fits on two lines.
+
+- Lay out exhibit-first. Give the chart or table the left 60 percent of the slide and a narrow takeaway rail on the right, and put the source line at the bottom of every data slide.
+
+- Divide with a single hairline under the action title zone in the muted tone and with whitespace elsewhere. Use no other decoration.
+
+- Style charts in the primary plus grays, with the focal series in the accent, labeled axes with units, data labels on the marks, and the key finding annotated on the chart itself.
+
+- Treat images as evidence only. Use diagrams and charts built in the palette, and keep photography out unless the subject is the photo.
+
+- Forbid serif type, decorative imagery, more than two chart colors plus gray, unlabeled axes, and any slide whose title is a topic label instead of a sentence.
+
+### Monochrome Accent
+
+- Set the background to white FFFFFF or near-black 141414 for a dark variant, and build the whole deck on a gray ramp of FFFFFF, E8E8E8, 8A8A8A, 3A3A3A, and 1A1A1A. Add exactly one accent, with signal red E30613 as the default.
+
+- Set all type in one family chosen per deck, such as Inter, Archivo, or Helvetica Neue, with Arial as the PPTX fallback. Never pair two families in this style.
+
+- Build the type scale on a 1.414 ratio from a 16 pt or 26 px base, and let scale and gray value do the work that color does in other styles.
+
+- Use the accent at most three times per slide, and only on the focal element, the key number, or the focal chart series. Everything else stays in the gray ramp.
+
+- Divide with gray rules whose weight varies by zone, from hairline in E8E8E8 to 2 pt in 1A1A1A. Never divide with the accent.
+
+- Style charts entirely in grays with the focal series in the accent, direct labels, and no legend for two series or fewer.
+
+- Treat all photography as grayscale. Never place a color photograph in this style.
+
+- Forbid a second accent, tinted or colored backgrounds, color imagery, and accent use on body text or bullets.
+
+### Duotone Photographic
+
+- Set the system on two tones chosen per deck, one shadow tone and one highlight tone. Use deep teal 0F3B3A with warm sand E8DCC8, or ink navy 14213D with paper F2E9DC, as the starting pairs.
+
+- Map every photograph to the two tones before placing it. Set text in the highlight tone or white, and set any solid slide in the shadow tone.
+
+- Set headlines in a bold condensed sans, Oswald or Archivo Narrow, falling back to Arial Narrow for PPTX. Set the small amount of body text in the same family at regular weight or in Inter.
+
+- Build the type scale on a 1.5 ratio from a 16 pt or 26 px base. Let the headline run 48 to 72 pt in PPTX and 96 to 140 px in HTML over or beside the image.
+
+- Cap text hard in this style. Run the title plus at most one support line per slide, and let the photograph carry the message.
+
+- Place text only on calm areas of the image. Add a scrim of the shadow tone at 40 to 60 percent opacity where the image is busy, and never set text over faces or detail.
+
+- Style charts rarely and simply, as highlight-tone lines or bars on the shadow tone, matching the photograph treatment.
+
+- Forbid untreated color photographs, more than two image treatments in a deck, text blocks longer than two lines, and any palette color outside the two tones plus white.
+
+## Adding a style to the roster
+
+- Add a style only as a complete entry. An entry that cannot be specified concretely stays out of the roster until it can.
+
+- Require every entry to contain all of the following before it may be used on a real deck.
+
+  - A name and a one-line statement of the material and audience it suits.
+  - Background and surface colors, ink and muted text colors, and the accent rule, all as hex values with their roles named.
+  - A headline typeface and a body typeface, each with a fallback chain that ends in a PPTX-safe font.
+  - A type-scale ratio, a base size for PPTX and HTML, and the headline size range.
+  - A divider and rule treatment, stated as weights and colors.
+  - A chart styling rule covering series colors, gridlines, and labels.
+  - An image treatment rule.
+  - A forbids list of at least three anti-patterns specific to the style.
+  - A density profile assignment, standard or dense, with any tightening of the shared limits stated.
+
+- Append the new entry as its own subsection at the end of the roster, written in the same form as the existing entries. Never edit the workflow, density, layout, or QA sections to accommodate a new style.
+
+- Trial the new style before real use. Build a three-slide test deck in it, run the full QA in this skill including thumbnail inspection, and keep the entry only if the trial passes without exceptions.
+
+- Remove or repair an entry that repeatedly fails QA. A style that cannot hold its own rules in practice is a liability, not an option.
+
+## Build workflow for PPTX
+
+- Build new decks as structured decks with PptxGenJS. Define the theme first, define one layout per slide frame, fill slides by placeholder name, and apply the theme after writing the file, so the deck restyles in one place and edits cleanly in PowerPoint.
+
+- Set the layout before adding slides. Use LAYOUT_WIDE at 13.33 by 7.5 in unless the user asks for 4 by 3, and remember that coordinates past the canvas edge are written silently and simply fall off the slide.
+
+- Write colors as six-digit hex with no hash and no alpha baked in. Use the transparency and opacity options for translucency, each on the element type it supports.
+
+- Build a fresh options object for every add call. PptxGenJS mutates option objects in place, so a shared shadow or style object corrupts later shapes.
+
+- Keep shadow offsets at zero or above, use charSpacing rather than letterSpacing, and create one PptxGenJS instance per output file.
+
+- Set bullet to true on list items with breakLine on every item except the last, and never type a literal bullet character. Set margin to zero on any text box that must align with a shape or a rule.
+
+- Put footer text, page numbers, and logos on the layout, never repeated on individual slides. Put speaker notes in addNotes, never in a text box on the slide.
+
+- Keep charts native with addChart so they stay editable, and style them from the deck palette with titles, data labels, and quiet axes. Render a chart as an image only when PowerPoint has no native form for it, such as a Sankey or a network diagram.
+
+- Build custom diagrams as SVG, rasterize them at 256 px or larger on the long edge, and insert them as images with the full data URI prefix. Keep the SVG source beside the build script so the diagram stays editable.
+
+- Validate the written file before visual QA. Open it with python-pptx as a smoke test, and run a schema validation when one is available, fixing every fault in the generator rather than by hand-editing the packed XML.
+
+- Fill a supplied template by a different route. Render thumbnails of the template first, map each content section to a suitable layout, vary the layouts instead of forcing every section onto one title-and-bullets slide, and delete any unused template group whole, image and text together.
+
+- Edit template XML with a namespace-safe parser such as defusedxml. Do all structural work, adding, deleting, and reordering slides, before editing any slide content.
+
+## Build workflow for HTML decks
+
+- Build the deck as one self-contained HTML file with inline CSS and JavaScript. Use no build step and no framework, so the file opens anywhere and archives cleanly.
+
+- Author every slide on a fixed 1920 by 1080 stage and scale the stage uniformly to the viewport. Require every slide to fit the viewport exactly, with no internal scrolling on any slide.
+
+- Define the chosen style once as CSS custom properties for its palette, typefaces, scale, and rule weights. Let every slide consume those properties and nothing else.
+
+- Load web fonts with a system fallback chain that ends in the style's PPTX-safe fallback, so the deck degrades gracefully offline and prints predictably.
+
+- Add keyboard navigation, a slide counter, and a print stylesheet that emits one slide per page. Keep animation minimal and purposeful, and disable it in print.
+
+- Build charts as inline SVG styled from the custom properties, with direct labels. Never drop in a chart library with its own default palette.
+
+- Convert an existing PPTX by extracting its text and images first, showing the user the extracted content for confirmation, then rebuilding it in the chosen style rather than copying its old styling.
+
+## QA gates before delivery
+
+- Run every gate in order and fix failures at the source, in the generator or the markup, never by patching the rendered output. A deck is not done when the code runs. It is done when all four gates pass.
+
+- Pass the content gate first. Extract all text from the finished deck and check for missing content, wrong order, typos, and leftover placeholder text such as lorem, TODO, or bracketed insert markers. Fix any hit before continuing.
+
+- Pass the density gate second. Count words per slide from the extracted text and compare each slide against the active profile caps, the bullet caps, and the size floors. Split or trim every slide that fails, then rebuild and recount.
+
+- Pass the file gate third for PPTX. Confirm the file opens cleanly, and when the deck came from a template, baseline the validation against the template so its pre-existing faults do not read as yours while real regressions still surface.
+
+- Pass the visual gate last, on every slide. Render the deck to images, as full-resolution PNG or JPEG renders from PDF for PPTX and as 1920 by 1080 screenshots per slide for HTML, and inspect every image, ideally with fresh eyes or a subagent that did not write the build.
+
+- Inspect each rendered slide against this checklist and record a pass or a fix for each item.
+
+  - No text overflows its box or the slide edge, and no word or figure breaks across lines.
+  - No elements overlap, collide with footers or source lines, or sit closer than the minimum gap.
+  - Margins hold on every side and similar elements align consistently across slides.
+  - Density looks as measured. No slide reads as crowded, and the whitespace floor holds.
+  - The focal point is singular and obvious within two seconds.
+  - Only roster colors appear. Flag any off-palette color, any gradient, and any accent used beyond its rule as palette drift.
+  - Typefaces and sizes match the style entry, and chart labels look identical from chart to chart.
+  - Images carry the style's treatment consistently, and no icon grid or icon row appears anywhere.
+  - Titles of the same slide type sit at the same height and alignment across the deck.
+
+- Re-render only the slides you changed after fixes, inspect them again, and stop when the changed slides pass. Deliver only after the visual gate passes on the final files.
+
+## Available connectors
+
+- [Google Slides](/opt/hatch/connectors/google_slides/CONNECTOR.md) for delivering or importing a finished deck when the user wants it in Google Slides.
+
+- [Vercel](/opt/hatch/connectors/vercel/CONNECTOR.md) for hosting an HTML deck at a live URL when the user wants to share it by link.
+
+- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
+
+- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+
+## Websites
+
+- [anthropics/skills pptx skill](https://github.com/anthropics/skills/blob/main/skills/pptx/SKILL.md) for the reference PptxGenJS workflow, structured deck construction, and render QA procedure this skill adapts.
+
+- [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides) for the reference single-file HTML deck approach, style preset discipline, and visual style discovery by preview.
+
+- [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/SKILL.md) for the reference routed workflow covering generation, template filling, and beautifying of native PPTX decks.
+
+- [Gabberflast/academic-pptx-skill](https://github.com/Gabberflast/academic-pptx-skill) for the reference content discipline of action titles, exhibit discipline, and text limits in evidence-led decks.
