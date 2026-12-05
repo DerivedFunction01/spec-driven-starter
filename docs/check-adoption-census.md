@@ -1,7 +1,7 @@
 # Check-adoption census — Steam Power and Workhorse superapp vs the starter
 
 Findings first: of 59 candidate checks censused, 16 are adopted into this
-programme's steps, 21 are adapted (the mechanism crosses, the source form
+program's steps, 21 are adapted (the mechanism crosses, the source form
 does not), 11 are declined as domain-specific, and 11 are already present in
 the starter's generic machinery. The material gaps are concentrated in three
 places: the starter has no date/time one-home scanner in either source form,
@@ -10,7 +10,7 @@ classes), and no rendered accessibility legs at all — its a11y coverage is a
 static HTML scanner plus a sample-page surface net. Every UI-layer contrast
 mechanism existed only inside the Workhorse Kit, which the generic starter
 neither referenced from `check.py` nor seeded into a new project; Steps 2–6 of
-the governing plan for the generic UI kit programme
+the governing plan for the generic UI kit program
 were the cure for that row, and the cure has landed: the mechanism now lives
 in the starter's one UI kit (`ui-kit/` — the former Workhorse Kit, renamed
 when the generic kit was dropped), and the webapp flavor seeds it into a new
@@ -106,7 +106,7 @@ declarations through `pipeline/gate/runner.py`; a red leg is fatal.
 | ruff format/lint legs (`staticlegs.py`) | Format and lint over declared targets | Present — `check.py` static legs | None — already carried |
 | `scanners` leg (`staticlegs.py`) | Delegates to a package's own scanner suite via a named module | Present — the scanner framework itself (`backend/foundation/checks/runner.py` + registry) | None — already carried |
 | `isolation-unittest` | Suite wrapped in a real-state hash snapshot; any change fails the leg | Present — `check.py`'s test-isolation proof, same mechanism | None — already carried |
-| AST import-graph targeting (`pipeline/gate/targeting/`) | Tests targeted by reverse-dependency import graph; prose-only changes detected from AST dumps | Absent — starter targeting is git-mirror mapping; `docs/checks.md` already lists this as a noted upgrade | Adapt — stays a documented upgrade pattern in `docs/checks.md`; no build step in this programme |
+| AST import-graph targeting (`pipeline/gate/targeting/`) | Tests targeted by reverse-dependency import graph; prose-only changes detected from AST dumps | Absent — starter targeting is git-mirror mapping; `docs/checks.md` already lists this as a noted upgrade | Adapt — stays a documented upgrade pattern in `docs/checks.md`; no build step in this program |
 | `frontends.json` served-by legs | Per-app frontend legs (build, typecheck, mock validation, render smoke) declared as data, served by each app's own scripts | Partial — the webapp flavor's composed check is the generic analogue; served-by declarations are absent | Adapt — Step 10: the flavor check gains kit legs in served-by form |
 | `kit/tools/verify-contrast.mjs` Parts 1–4 | Status/content/muted text on surfaces, text-on-tint with component constants mirrored as data, text-on-solid via `on-` pairs; fatal | Absent generically — kit-only; the starter's surface net computes contrast only over the sample page's declared colours | Adopt — Steps 3/5/6 as the generic kit's gate |
 | `kit/tools/gen-tokens.mjs` | Deterministic token→CSS generation; byte-identical regeneration is the drift proof | Absent generically — the starter frontend has no tokens; `templates/ui-tokens-template.md` is a prose template | Adopt — Step 2 (the generic kit's generator) |
