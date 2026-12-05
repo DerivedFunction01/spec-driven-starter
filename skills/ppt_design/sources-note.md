@@ -113,3 +113,14 @@ The zone-fill rule in the layout section rests on a later pass over slide-role a
 - The diagnostic: Robin Williams on trapped white space, emptiness pooled where it does no separating, grouping, or focusing work, which names the under-filled content slide the rule convicts.
 
 One point in this material is a negative result, recorded as such. No source prices whitespace or occupancy numerically by slide role: the figures in circulation contradict each other and carry no measured basis, so the skill sets no occupancy number, and per-deck tier sizes under the zone-fill rule remain a theme determination.
+
+## Headings research base
+
+The title and subheader rules in the planning section rest on a later pass over slide-headline, scanning, and title-case sources, kept in full in the headings research register (2026_12_04_ppt_design_headings_research.md). Its principal sources:
+
+- Headline form and length: Garner and Alley on the assertion-evidence model, with Alley's own guidelines, whose length bound is the two-line fit rather than a word count, and the Decky AI census of 1,155 titles from 48 consulting decks, which finds action titles at a median of 15 words with half running past it and 95.5 percent fitting two lines.
+- Compactness: Letchford, Moat, and Preis and Jamali and Nikzad on shorter document titles, read as direction only, with Mayer's coherence experiments as the mechanism and Nielsen Norman Group scanning research and Duarte's glance test as the reading-time bound.
+- Title case: the APA's published title-case rules with comparative summaries of Chicago, AP, and MLA, which agree on the core and split on the preposition threshold, plus Chicago's hyphenated-compound rules and its preservation of brand and scientific-name casing.
+- Division of labour and demotion: reconstructions of the McKinsey exhibit anatomy, action title, descriptor subheading, and source line, and Nielsen Norman Group on the summary line never repeating the headline.
+
+Two points in this material are recorded plainly rather than smoothed. Title case for sentence-length titles is an owner ruling: the style guides prescribe it for headings, and measured consulting practice runs 98.7 percent sentence case for action titles, and the skill follows the owner with the conflict on record. The preposition threshold follows Chicago's 18th edition, prepositions of five letters or more capitalized, chosen from four disagreeing systems as a house determination, with the Chicago and AP manuals paywalled and their rules taken from cross-checked institutional summaries.

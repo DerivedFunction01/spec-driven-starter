@@ -12,7 +12,17 @@
 
 - Write the deck's single governing message in one sentence before designing anything. Every slide must serve that message.
 
-- Draft the full deck as a list of action titles first, one line per slide. An action title is a complete sentence that states the slide's takeaway, never a topic label such as "Results" or "Market Overview".
+- Draft the full deck as a list of action titles first, one line per slide. An action title is a complete sentence that states the slide's takeaway, never a topic label such as "Results" or "Market Overview". Keep every title as short as the slide allows. State the slide's one claim, cut every word that does not carry it, and fit the title in two lines at the title size. A title that needs a second point gives that point to the subheader or splits the slide. Basis: owner preference and external evidence.
+
+- Give a title at most one subheader, and hold it to a single brief line. The subheader carries the second beat only, the measure, the scope, or the qualifier the title omits, and it never repeats the title's words. Basis: owner preference and external evidence.
+
+- Keep counts, provenance, caveats, and exceptions out of titles. A count belongs in the subheader or in the exhibit's caption, provenance belongs in the source line, and a caveat or an exception belongs in the caption, the body, or the notes. Basis: owner preference and external evidence.
+
+- Set titles and subheaders in title case on the Chicago pattern. Capitalize the first word and the last word, the first word of a subheader, and every noun, pronoun, verb, adjective, and adverb. Lowercase the articles a, an, and the, the coordinating conjunctions, the word as, the to of an infinitive, and prepositions of four letters or fewer, unless one of them opens or closes the title. Capitalize prepositions of five letters or more. Basis: owner preference, with the style guides' prescription behind it for headings and a recorded conflict with deck practice for sentence titles.
+
+- In a hyphenated compound, capitalize the first element and each later element that is a major word. Keep an element lowercase when it is an article, a preposition, or a coordinating conjunction, and keep the element after a prefix such as anti or pre lowercase unless it is a proper noun. Capitalize both parts of a hyphenated spelled out number. Basis: external prescription.
+
+- Preserve the casing a name carries of its own. Acronyms keep their capitals, proper nouns keep their capitals, and brand and product names keep their internal capitals and their lowercase first letters in any position. A scientific name keeps its genus capitalized and its species name lowercase. Basis: external prescription.
 
 - Apply the ghost deck test to the title list. Read in sequence, the titles alone must tell the whole argument. Repair the logic at this stage, where repair is cheap.
 
@@ -50,8 +60,8 @@
 
 - Apply the standard profile by default. It suits speaker-led decks, pitches, talks, and demos.
 
-  - Cap the headline at 15 words and 2 lines. Write it as a complete sentence with a verb, quantify it when the data allows, and never end it with a period.
-  - Cap body text at 50 words per slide, excluding the headline, captions, and source lines. Cap total words on the slide at 75.
+  - Cap the headline at 15 words, and fit it in 2 lines at the title size. Write it as a complete sentence with a verb, quantify it when the data allows, and never end it with a period.
+  - Cap body text at 50 words per slide, excluding the headline and its subheader, captions, and source lines. Cap total words on the slide at 75.
   - Cap bullets at 5 per slide. Keep each bullet to one idea, at most 12 words, and at most 2 lines.
   - Hold body text at or above 16 pt in PPTX and 26 px in HTML. Hold captions and source lines at or above 11 pt in PPTX and 18 px in HTML.
   - Cap title, section, and quote slides at 25 words total. Cap support text on a stat slide at 20 words, because the number is the slide.
