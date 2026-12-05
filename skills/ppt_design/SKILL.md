@@ -398,6 +398,8 @@
 
 - Build new decks as structured decks with PptxGenJS. Define the theme first, define one layout per slide frame, fill slides by placeholder name, and apply the theme after writing the file, so the deck restyles in one place and edits cleanly in PowerPoint.
 
+- Build the deck in fonts that travel. A face with a metric-compatible substitute (Arial by Liberation Sans, Calibri by Carlito, Cambria by Caladea, Times New Roman by Liberation Serif) keeps its line breaks in a renderer that lacks the true face, and a face with no metric-compatible substitute (Arial Black is the standing example) keeps its layout only where the true face is installed. Basis: external evidence.
+
 - Set the layout before adding slides. Use LAYOUT_WIDE at 13.33 by 7.5 in unless the user asks for 4 by 3, and remember that coordinates past the canvas edge are written silently and simply fall off the slide.
 
 - Write colors as six-digit hex with no hash and no alpha baked in. Use the transparency and opacity options for translucency, each on the element type it supports.
@@ -407,6 +409,10 @@
 - Keep shadow offsets at zero or above, use charSpacing rather than letterSpacing, and create one PptxGenJS instance per output file.
 
 - Set bullet to true on list items with breakLine on every item except the last, and never type a literal bullet character. Set margin to zero on any text box that must align with a shape or a rule.
+
+- Set line spacing and text insets explicitly on every text frame. Automatic line spacing is computed from font metric tables that renderers read differently, and a default inset is each renderer's own, so a setting left unset is a setting each surface chooses for itself. Basis: external evidence.
+
+- Never let autofit carry a fit. Autofit stores a shrink ratio that each renderer recalculates against its own metrics, so a box that fits by autofit in one renderer sits at a different size in another, and no renderer reports the difference as overflow. Fit is proven by measure at the set size, with autofit off. Basis: external evidence.
 
 - Put footer text, page numbers, and logos on the layout, never repeated on individual slides. Put speaker notes in addNotes, never in a text box on the slide.
 
@@ -449,6 +455,8 @@
 - Pass the file gate third for PPTX. Confirm the file opens cleanly, and when the deck came from a template, baseline the validation against the template so its pre-existing faults do not read as yours while real regressions still surface.
 
 - Pass the visual gate last, on every slide. Render the deck to images, as full-resolution PNG or JPEG renders from PDF for PPTX and as 1920 by 1080 screenshots per slide for HTML, and inspect every image, ideally with fresh eyes or a subagent that did not write the build.
+
+- Judge text fit on the renderer the deck is delivered to. A render from any other surface is evidence about that surface: it clears the boxes whose fonts resolve to the true face or a metric-compatible substitute in that surface, under the headroom the contract sets, and it leaves every other box unjudged rather than passed. Basis: owner observation and external evidence.
 
 - Inspect each rendered slide against this checklist and record a pass or a fix for each item.
 
