@@ -163,12 +163,17 @@ def load_package(path, rep):
     return (zf, names, roots)
 
 
-def check_content_types(names, roots, rep):
+def check_content_types(names, roots, rep, zf=None):
     ct = roots.get("[Content_Types].xml")
     if ct is None:
         return
     defaults = {d.get("Extension") for d in ct.iter(q("ct:Default"))}
     overrides = {o.get("PartName").lstrip("/") for o in ct.iter(q("ct:Override"))}
+    for part in sorted(overrides):
+        if part not in names:
+            rep.add("Blocker", "package", "[Content_Types].xml",
+                    "override declares part %s, which the package does not "
+                    "contain" % part)
     for name in names:
         if name.endswith("/") or name == "[Content_Types].xml" \
                 or name.endswith(".rels"):
@@ -177,6 +182,18 @@ def check_content_types(names, roots, rep):
         if name not in overrides and ext not in defaults:
             rep.add("Major", "package", name,
                     "part has no content-type declaration")
+    used_exts = {n.rsplit(".", 1)[-1] for n in names
+                 if "." in n and not n.endswith("/")}
+    unused = sorted(defaults - used_exts)
+    if unused:
+        rep.add("Minor", "package", "[Content_Types].xml",
+                "default content types no part uses: %s" % ", ".join(unused))
+    if zf is not None:
+        empty_dirs = [i.filename for i in zf.infolist()
+                      if i.filename.endswith("/") and i.file_size == 0]
+        if empty_dirs:
+            rep.add("Minor", "package", "package",
+                    "%d zero-byte directory entries" % len(empty_dirs))
 
 
 def check_rels(names, roots, rep):
@@ -345,8 +362,8 @@ def main(argv):
     pkg = load_package(path, rep)
     if pkg is None:
         return emit(rep, opts)
-    _zf, names, roots = pkg
-    check_content_types(names, roots, rep)
+    zf, names, roots = pkg
+    check_content_types(names, roots, rep, zf)
     check_rels(names, roots, rep)
     ordered, size = slide_order(names, roots, rep)
 
