@@ -10,7 +10,7 @@ def chrome():
     for p in sorted(base.glob("chromium_headless_shell-*/chrome-linux/headless_shell")) + \
              sorted(base.glob("chromium-*/chrome-linux/chrome")):
         return str(p)
-    raise SystemExit("no chromium found under ~/.cache/ms-playwright")
+    raise SystemExit(f"no chromium found under {base}")
 
 def shot(browser, html, out, w, h):
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
