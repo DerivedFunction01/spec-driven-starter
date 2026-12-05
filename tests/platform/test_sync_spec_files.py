@@ -72,6 +72,64 @@ class SyncSpecFilesTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0)
             self.assertIn("2 ok", result.stdout)
 
+    def build_import_tree(self, root: Path, sync_dep: bool,
+                          carry_dep: bool) -> Path:
+        canonical = root / "canonical"
+        pkg = canonical / "pkg"
+        pkg.mkdir(parents=True)
+        (pkg / "__init__.py").write_text("", encoding="utf-8")
+        (pkg / "dep.py").write_text("X = 1\n", encoding="utf-8")
+        (pkg / "main.py").write_text(
+            "from pkg.dep import X\n", encoding="utf-8")
+        repo = root / "consumer"
+        (repo / "pkg").mkdir(parents=True)
+        (repo / "pkg" / "__init__.py").write_text(
+            "", encoding="utf-8")
+        (repo / "pkg" / "main.py").write_text(
+            "from pkg.dep import X\n", encoding="utf-8")
+        if carry_dep:
+            (repo / "pkg" / "dep.py").write_text(
+                "X = 1\n", encoding="utf-8")
+        files = [{"source": "pkg/__init__.py",
+                  "dest": "pkg/__init__.py"},
+                 {"source": "pkg/main.py", "dest": "pkg/main.py"}]
+        if sync_dep:
+            files.append({"source": "pkg/dep.py",
+                          "dest": "pkg/dep.py"})
+        registry = {"canonical_root": str(canonical),
+                    "targets": [{"name": "consumer",
+                                 "repo": str(repo),
+                                 "files": files}]}
+        registry_path = root / "registry.json"
+        registry_path.write_text(json.dumps(registry),
+                                 encoding="utf-8")
+        return registry_path
+
+    def test_missing_import_is_a_problem(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_import_tree(
+                Path(tmp), sync_dep=False, carry_dep=False)
+            result = run("--registry", str(registry))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("missing-import consumer:pkg/main.py "
+                          "imports pkg.dep", result.stdout)
+
+    def test_carried_dependency_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_import_tree(
+                Path(tmp), sync_dep=False, carry_dep=True)
+            result = run("--registry", str(registry))
+            self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_synced_dependency_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_import_tree(
+                Path(tmp), sync_dep=True, carry_dep=False)
+            result = run("--registry", str(registry), "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            result = run("--registry", str(registry))
+            self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_missing_registry_refuses(self):
         result = run("--registry", "/nonexistent/spec-sync.json")
         self.assertEqual(result.returncode, 2)

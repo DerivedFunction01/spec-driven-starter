@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Sync spec-form files from this repo (canonical) to repos
 carrying copies, per var/config/spec-sync.json. Default
-reports drift; --apply copies whole files and rewrites
-marked fragment blocks between their markers in place."""
+reports drift; --apply copies files and marked fragments.
+Both modes report imports a target neither syncs nor carries."""
 
 from __future__ import annotations
 
+import ast
 import json
 import shutil
 import sys
@@ -31,6 +32,85 @@ def pairs(registry: dict):
         for entry in target["files"]:
             yield (target["name"], canonical / entry["source"],
                    repo / entry["dest"], entry["dest"], entry)
+
+
+def canonical_modules(canonical: Path) -> dict[str, str]:
+    modules = {}
+    for path in canonical.rglob("*.py"):
+        rel = path.relative_to(canonical)
+        if rel.parts[0] in ("var", ".venv"):
+            continue
+        dotted = ".".join(rel.with_suffix("").parts)
+        if dotted.endswith(".__init__"):
+            dotted = dotted[: -len(".__init__")]
+        modules[dotted] = rel.as_posix()
+    return modules
+
+
+def imported_modules(source: Path, package: str) -> set[str]:
+    try:
+        tree = ast.parse(source.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError):
+        return set()
+    found = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            found.update(alias.name for alias in node.names)
+        elif isinstance(node, ast.ImportFrom):
+            if node.level:
+                parts = package.split(".") if package else []
+                keep = len(parts) - (node.level - 1)
+                base = parts[:keep] if keep > 0 else []
+                if node.module:
+                    base += node.module.split(".")
+            elif node.module:
+                base = node.module.split(".")
+            else:
+                continue
+            if base:
+                found.add(".".join(base))
+                found.update(
+                    ".".join(base + [alias.name])
+                    for alias in node.names)
+    return found
+
+
+def import_gaps(registry: dict) -> list[str]:
+    canonical = Path(registry["canonical_root"])
+    modules = canonical_modules(canonical)
+    gaps = []
+    for target in registry["targets"]:
+        repo = Path(target["repo"])
+        synced = {entry["source"] for entry in target["files"]}
+        dests = {entry["source"]: entry["dest"]
+                 for entry in target["files"]}
+        for entry in target["files"]:
+            source_rel = entry["source"]
+            if not source_rel.endswith(".py"):
+                continue
+            source = canonical / source_rel
+            if not source.is_file():
+                continue
+            package = ".".join(
+                Path(source_rel).parent.parts)
+            for name in sorted(imported_modules(source, package)):
+                parts = name.split(".")
+                needed = None
+                for cut in range(len(parts), 0, -1):
+                    candidate = ".".join(parts[:cut])
+                    if candidate in modules:
+                        needed = modules[candidate]
+                        break
+                if needed is None or needed in synced:
+                    continue
+                dest = repo / dests.get(needed, needed)
+                if dest.is_file():
+                    continue
+                gaps.append(
+                    f"missing-import {target['name']}:{source_rel} "
+                    f"imports {name} ({needed}) — not synced to or "
+                    f"carried by the target")
+    return gaps
 
 
 def marker_pair(marker: str) -> tuple[bytes, bytes]:
@@ -106,6 +186,7 @@ def main(argv: list[str]) -> int:
             print(f"synced {label} (was {state})")
         else:
             problems.append(f"{state} {label}")
+    problems.extend(import_gaps(registry))
     for problem in problems:
         print(problem)
     print(f"{ok_count} ok, {changed} synced, "
