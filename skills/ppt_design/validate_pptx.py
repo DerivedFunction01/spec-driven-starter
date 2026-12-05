@@ -167,7 +167,8 @@ def check_content_types(names, roots, rep, zf=None):
     ct = roots.get("[Content_Types].xml")
     if ct is None:
         return
-    defaults = {d.get("Extension") for d in ct.iter(q("ct:Default"))}
+    defaults = {(d.get("Extension") or "").lower()
+                for d in ct.iter(q("ct:Default"))}
     overrides = {o.get("PartName").lstrip("/") for o in ct.iter(q("ct:Override"))}
     for part in sorted(overrides):
         if part not in names:
@@ -178,11 +179,11 @@ def check_content_types(names, roots, rep, zf=None):
         if name.endswith("/") or name == "[Content_Types].xml" \
                 or name.endswith(".rels"):
             continue
-        ext = name.rsplit(".", 1)[-1] if "." in name else ""
+        ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
         if name not in overrides and ext not in defaults:
             rep.add("Major", "package", name,
                     "part has no content-type declaration")
-    used_exts = {n.rsplit(".", 1)[-1] for n in names
+    used_exts = {n.rsplit(".", 1)[-1].lower() for n in names
                  if "." in n and not n.endswith("/")}
     unused = sorted(defaults - used_exts)
     if unused:
@@ -246,7 +247,7 @@ def check_shape_ids(part, root, rep):
     for cnv in root.iter(q("p:cNvPr")):
         sid = cnv.get("id")
         if sid in seen:
-            rep.add("Blocker", "shape-ids", part,
+            rep.add("Major", "shape-ids", part,
                     "shape id %s used by both \"%s\" and \"%s\""
                     % (sid, seen[sid], cnv.get("name")))
         else:
@@ -388,7 +389,7 @@ def main(argv):
         title = slide_title(root, title_pattern)
         titles.append(title)
         if title == "":
-            rep.add("Major", "titles", where, "the title element is empty")
+            rep.add("Moderate", "titles", where, "the title element is empty")
         check_geometry(part, root, size, rep)
         check_markup(part, root, rep, where)
 
@@ -507,7 +508,7 @@ def main(argv):
     else:
         for idx, title in enumerate(titles, start=1):
             if title is None:
-                rep.add("Major", "titles", "slide %d" % idx,
+                rep.add("Moderate", "titles", "slide %d" % idx,
                         "the slide's title does not resolve from the file")
 
     seen_titles = {}

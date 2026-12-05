@@ -372,6 +372,26 @@
 
 - Forbid untreated color photographs, more than two image treatments in a deck, text blocks longer than two lines, and any palette color outside the two tones plus white.
 
+### Meta Clean
+
+- Suits consumer technology product briefings for partner and internal audiences who need friendly clarity at platform scale. Added for the Meta AI partner briefing smoke test, trialled on a three-slide test deck before real use.
+
+- Set the background to white FFFFFF, the surface to F0F2F5, the ink to 1C1E21, muted text to 65676B, the divider tone to CED0D4, and the single primary accent to Meta blue 0064D1. Add a blue tint surface E7F3FF for the one focal area that needs it. Reserve three app identity colors for app identification only, always paired with the app name in text: Facebook blue 1877F2, WhatsApp teal green 128C7E, and Instagram magenta C13584.
+
+- Set headlines and body text in Optimistic, falling back to Helvetica Neue, then to Arial for PPTX. Use one family only, with weight and size carrying the hierarchy.
+
+- Build the type scale on a 1.25 ratio from a 16 pt or 26 px base. Let headlines run 32 to 44 pt in PPTX and 60 to 88 px in HTML.
+
+- Divide zones with one full-width hairline rule at 1 pt in the divider tone between the header zone and the body. Use whitespace elsewhere. Never use a short rule under a title.
+
+- Style charts as flat bars or lines in Meta blue and the gray ramp of ink, muted, divider, and surface only, with no gridlines except a single baseline, direct labels on the marks, values shown on the marks, and every bar chart starting at zero.
+
+- Treat images as natural-color photography of people using the product, set in straight-edged rectangles with no overlay, no scrim, and no gradient. Use at most one image per slide.
+
+- Forbid gradient fills of any kind, including the Meta AI gradient ring rendered as a gradient, dark slides sandwiched into the light deck, app identity colors used as decoration or as body text, rounded-corner card stacks, icon rows or icon grids, and any second primary accent beyond Meta blue.
+
+- Assign the standard density profile, with no tightening of the shared limits.
+
 ## Adding a style to the roster
 
 - Add a style only as a complete entry. An entry that cannot be specified concretely stays out of the roster until it can.
