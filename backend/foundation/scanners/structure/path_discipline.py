@@ -66,6 +66,24 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "kind": "standalone spec-sync entry: derives its repo "
         "root before any spine is importable",
     },
+    {
+        "path": "skills/svg_graphics/tools/compare_render.py",
+        "kind": "standalone skill tool: derives its skill root "
+        "to locate the sibling references/themes.json; a skill "
+        "carried across repos has no spine to import",
+    },
+    {
+        "path": "skills/svg_graphics/tools/compile_theme.py",
+        "kind": "standalone skill tool: derives its skill root "
+        "to locate the sibling references/themes.json; a skill "
+        "carried across repos has no spine to import",
+    },
+    {
+        "path": "skills/svg_graphics/tools/render_ladder.py",
+        "kind": "standalone skill tool: derives its skill root "
+        "to locate the sibling references/themes.json; a skill "
+        "carried across repos has no spine to import",
+    },
 )
 
 

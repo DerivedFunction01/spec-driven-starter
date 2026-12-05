@@ -1,0 +1,362 @@
+{
+ "admission_law": "README.md in this folder — criteria (a) licence PD/CC0 with source recorded, (b) proven published form OR our build passing the full gate stack with zero S1 flags, (c) measured analysis on file. All three, evidenced.",
+ "entries": [
+  {
+   "anchor_notes": "Top of the pictogram N band (5.2–6.8); walking shoulder width with arms in swing (band 3.6–4.1 hl). Whole-leg taper is foot-contaminated — anchors the taper caveat, never a shin measure.",
+   "anchors": {
+    "head_count_N": 6.82,
+    "head_width_hl": 1.0,
+    "mass_shares": {
+     "head": 0.076,
+     "lower": 0.7,
+     "torso": 0.224
+    },
+    "shoulder_width_hl": 3.58,
+    "whole_leg_taper": 1.448
+   },
+   "attribution": "",
+   "corpus_file": "signs/MUTCD_W11-2.svg",
+   "family": "walking",
+   "file": "walking_pictogram_mutcd-w11-2.svg",
+   "grounds": "(a) PD, US federal sign standard. (b) Sign standard — MUTCD W11-2, proven in public use. (c) Measured row on file.",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:MUTCD W11-2.svg (US MUTCD pedestrian crossing sign)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:MUTCD_W11-2.svg"
+  },
+  {
+   "anchor_notes": "Median pictogram N (≈6.0 — the §1 worked canon's measured support); lower-body ink share 0.749, near the top of the proven upright band (0.46–0.75).",
+   "anchors": {
+    "head_count_N": 6.03,
+    "head_width_hl": 1.01,
+    "mass_shares": {
+     "head": 0.092,
+     "lower": 0.749,
+     "torso": 0.159
+    },
+    "shoulder_width_hl": 3.31,
+    "whole_leg_taper": 1.303
+   },
+   "attribution": "NPS Graphics, converted by User:ZyMOS",
+   "corpus_file": "signs/Pictograms-nps-misc-pedestrian_crossing-2.svg",
+   "family": "walking",
+   "file": "walking_pictogram_nps-pedestrian-crossing.svg",
+   "grounds": "(a) PD, US NPS pictogram set. (b) Sign standard — NPS pedestrian crossing pictogram. (c) Measured row on file.",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:Pictograms-nps-misc-pedestrian crossing-2.svg (US National Park Service pictogram set)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Pictograms-nps-misc-pedestrian_crossing-2.svg"
+  },
+  {
+   "anchor_notes": "Anchors the arms-down shoulder-band width (2.4–2.6 hl = §1 shoulder points plus arm mass) and the pictogram circle head at 1.00 hl.",
+   "anchors": {
+    "head_count_N": 6.12,
+    "head_width_hl": 1.0,
+    "mass_shares": {
+     "head": 0.088,
+     "lower": 0.644,
+     "torso": 0.268
+    },
+    "shoulder_width_hl": 2.61
+   },
+   "attribution": "NPS Graphics, converted by User:ZyMOS",
+   "corpus_file": "signs/Pictograms-nps-accommodations-mens-restroom.svg",
+   "family": "standing",
+   "file": "standing_pictogram_nps-restroom-man.svg",
+   "grounds": "(a) PD, US NPS pictogram set. (b) Sign standard — NPS restroom pictogram. (c) Measured row on file.",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:Pictograms-nps-accommodations-mens-restroom.svg (US National Park Service pictogram set)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Pictograms-nps-accommodations-mens-restroom.svg"
+  },
+  {
+   "anchor_notes": "Illustrated-register N anchor: measured 8.98 is pinch-sensitive (true ≈ 7.5–8); with the PSF ax man it sets the illustrated band 7.7–9.0 behind §1's declared N 7.5–8.5. Second anchor of the arms-down shoulder band (2.48 hl).",
+   "anchors": {
+    "head_count_N": 8.98,
+    "head_width_hl": 0.93,
+    "mass_shares": {
+     "head": 0.054,
+     "lower": 0.624,
+     "torso": 0.322
+    },
+    "shoulder_width_hl": 2.48
+   },
+   "attribution": "pitr",
+   "corpus_file": "clipart/Man_standing_silhouette.svg",
+   "family": "standing",
+   "file": "standing_illustrated_cc0-man-silhouette.svg",
+   "grounds": "(a) CC0 dedication on the source page. (b) Clipart of record — Openclipart-lineage published silhouette. (c) Measured row on file.",
+   "license": "CC0",
+   "register": "illustrated",
+   "source": "Wikimedia Commons — File:Man standing silhouette.svg (Openclipart lineage)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Man_standing_silhouette.svg"
+  },
+  {
+   "anchor_notes": "Low end of the illustrated head-width band (0.63 hl — the egg form) and of illustrated N (7.67). Line art: measured on ink extent (ink share 0.083), so width-derived numbers are softer than the silhouette entries'.",
+   "anchors": {
+    "head_count_N": 7.67,
+    "head_width_hl": 0.63,
+    "mass_shares": {
+     "head": 0.1,
+     "lower": 0.575,
+     "torso": 0.325
+    },
+    "shoulder_width_hl": 2.41,
+    "whole_leg_taper": 0.988
+   },
+   "attribution": "Pearson Scott Foresman",
+   "corpus_file": "clipart/Man_with_ax_(PSF).png",
+   "family": "standing-working",
+   "file": "standing-working_illustrated_psf-ax-man.png",
+   "grounds": "(a) PD, publisher-donated clipart collection. (b) Clipart of record — the PSF donation is a published reference collection. (c) Measured row on file (line-art basis).",
+   "license": "Public domain",
+   "register": "illustrated",
+   "source": "Wikimedia Commons — File:Man with ax (PSF).png (Pearson Scott Foresman donated clipart)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Man_with_ax_(PSF).png"
+  },
+  {
+   "anchor_notes": "The capsule pole of proven leg form: whole-leg taper 0.889, the lowest in the corpus — pictogram legs are near-capsules, which is why the taper floor is an editorial-register rule (§1, G5), not a readability law.",
+   "anchors": {
+    "head_count_N": 5.87,
+    "head_width_hl": 1.01,
+    "mass_shares": {
+     "head": 0.096,
+     "lower": 0.689,
+     "torso": 0.215
+    },
+    "shoulder_width_hl": 3.45,
+    "whole_leg_taper": 0.889
+   },
+   "attribution": "US National Park Service pictogram set",
+   "corpus_file": "signs/Pictograms-nps-land-climbing.svg",
+   "family": "standing-reaching",
+   "file": "standing-reaching_pictogram_nps-climber.svg",
+   "grounds": "(a) PD, US NPS pictogram set. (b) Sign standard — NPS recreation pictogram. (c) Measured row on file.",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:Pictograms-nps-land-climbing.svg (US National Park Service pictogram set)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Pictograms-nps-land-climbing.svg"
+  },
+  {
+   "anchor_notes": "Sole running-family reference; low end of the pictogram N band (5.24) and top of the arms-out shoulder band (4.11 hl).",
+   "anchors": {
+    "head_count_N": 5.24,
+    "head_width_hl": 0.99,
+    "mass_shares": {
+     "head": 0.097,
+     "lower": 0.712,
+     "torso": 0.191
+    },
+    "shoulder_width_hl": 4.11,
+    "whole_leg_taper": 1.214
+   },
+   "attribution": "Unknown author",
+   "corpus_file": "signs/92_58_EEC_Style_exit_sign_-_ISO_7010_Style_running_man_1.svg",
+   "family": "running",
+   "file": "running_pictogram_iso7010-exit-man.svg",
+   "grounds": "(a) PD, ISO 7010-style sign artwork. (b) Sign standard — the ISO 7010 running man, the most widely deployed human pictogram in the world. (c) Measured row on file.",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:92 58 EEC Style exit sign - ISO 7010 Style running man 1.svg",
+   "source_page": "https://commons.wikimedia.org/wiki/File:92_58_EEC_Style_exit_sign_-_ISO_7010_Style_running_man_1.svg"
+  },
+  {
+   "anchor_notes": "The seated-chair sitting-height evidence: crown→seat split at 0.479 H against people.md §4's 0.53–0.58 band — n=1, a slumped photographic silhouette in a low office chair; recorded in §4's family as a tension to resolve with more seated references, not a refutation.",
+   "anchors": {
+    "crotch_from_crown_H": 0.479,
+    "head_count_N": 6.59,
+    "head_width_hl": 0.85,
+    "mass_shares": {
+     "head": 0.067,
+     "lower": 0.557,
+     "torso": 0.376
+    }
+   },
+   "attribution": "Madeleine Price Ball",
+   "corpus_file": "clipart/Silhouette_of_man_on_chair.svg",
+   "family": "seated-chair",
+   "file": "seated-chair_illustrated_cc0-man-on-chair.svg",
+   "grounds": "(a) CC0 dedication on the source page. (b) Clipart of record — Openclipart-lineage published silhouette. (c) Measured row on file.",
+   "license": "CC0",
+   "register": "illustrated",
+   "source": "Wikimedia Commons — File:Silhouette of man on chair.svg (Openclipart lineage)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Silhouette_of_man_on_chair.svg"
+  },
+  {
+   "anchor_notes": "The seated variant of record: figure-plus-chair read as one seated mass; lower share includes the chair and is not comparable to chair-free seated figures.",
+   "anchors": {
+    "head_count_N": 5.67,
+    "head_width_hl": 1.0,
+    "mass_shares": {
+     "head": 0.098,
+     "lower": 0.745,
+     "torso": 0.157
+    }
+   },
+   "attribution": "NPS Graphics, converted by User:ZyMOS",
+   "corpus_file": "signs/Pictograms-nps-accessibility-wheelchair-accessible.svg",
+   "family": "seated-wheelchair",
+   "file": "seated-wheelchair_pictogram_nps.svg",
+   "grounds": "(a) PD, US NPS pictogram set. (b) Sign standard — the accessibility pictogram lineage. (c) Measured row on file.",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:Pictograms-nps-accessibility-wheelchair-accessible.svg (US National Park Service pictogram set)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Pictograms-nps-accessibility-wheelchair-accessible.svg"
+  },
+  {
+   "anchor_notes": "Bent working pose adjacent to crouch. N is a fallback estimate (H/7 by construction) and is excluded from every N band; head width is hat-contaminated. Anchors the top of the upright lower-mass band (0.783).",
+   "anchors": {
+    "head_count_N": null,
+    "head_width_hl": 1.61,
+    "mass_shares": {
+     "head": 0.048,
+     "lower": 0.783,
+     "torso": 0.169
+    },
+    "shoulder_width_hl": 3.04
+   },
+   "attribution": "nach den historischen Vorgaben digital umgesetzt durch Mediatus",
+   "corpus_file": "signs/Zeichen_123_-_Baustelle,_StVO_1970.svg",
+   "family": "worker-bent",
+   "file": "worker-bent_pictogram_stvo1970-baustelle.svg",
+   "grounds": "(a) PD, German federal sign standard. (b) Sign standard — StVO Zeichen 123 (1970), a historical form of record. (c) Measured row on file.",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:Zeichen 123 - Baustelle, StVO 1970.svg (German StVO 1970 sign 123)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Zeichen_123_-_Baustelle,_StVO_1970.svg"
+  },
+  {
+   "anchor_notes": "Crouch-lean adjacent form. The head is lateral in a prone diagonal figure, so head-from-top does not apply: this entry anchors mass distribution and aspect for the crouched-lean family only, never head measures.",
+   "anchors": {
+    "aspect_W_over_H": 1.052,
+    "head_count_N": null,
+    "mass_shares": {
+     "head": 0.132,
+     "lower": 0.485,
+     "torso": 0.383
+    }
+   },
+   "attribution": "NPS Graphics, converted by User:ZyMOS",
+   "corpus_file": "signs/Pictograms-nps-downhill_skiing.svg",
+   "family": "crouch-lean",
+   "file": "crouch-lean_pictogram_nps-skier.svg",
+   "grounds": "(a) PD, US NPS pictogram set. (b) Sign standard — NPS recreation pictogram. (c) Measured row on file (mass/aspect measures only).",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:Pictograms-nps-downhill skiing.svg (US National Park Service pictogram set)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Pictograms-nps-downhill_skiing.svg"
+  },
+  {
+   "anchor_notes": "Separation-class pair anchor: torso valley 0.081 — proven hand-hold pairs keep a near-total background valley (band 0.00–0.08), the evidence behind §8.3 P5's G8 scoping.",
+   "anchors": {
+    "head_count_N": 6.66,
+    "head_width_hl": 0.99,
+    "mass_shares": {
+     "head": 0.057,
+     "lower": 0.745,
+     "torso": 0.198
+    },
+    "pair_head_centres_x": [
+     0.25,
+     0.65
+    ],
+    "pair_valley_min_col_ink": 0.081
+   },
+   "attribution": "",
+   "corpus_file": "signs/MUTCD_S1-1_(old).svg",
+   "family": "pair-walking (hand-hold, separation class)",
+   "file": "pair-walking_pictogram_mutcd-s1-1.svg",
+   "grounds": "(a) PD, US federal sign standard. (b) Sign standard — MUTCD S1-1, two children holding hands. (c) Measured row on file.",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:MUTCD S1-1 (old).svg (US MUTCD school crossing sign)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:MUTCD_S1-1_(old).svg"
+  },
+  {
+   "anchor_notes": "The valley floor itself: 0.000 — two walking figures at pair distance with a total background valley between the torsos.",
+   "anchors": {
+    "head_count_N": 6.25,
+    "head_width_hl": 1.0,
+    "mass_shares": {
+     "head": 0.107,
+     "lower": 0.711,
+     "torso": 0.182
+    },
+    "pair_head_centres_x": [
+     0.28,
+     0.71
+    ],
+    "pair_valley_min_col_ink": 0.0
+   },
+   "attribution": "SVG version by Bouwe Brouwer",
+   "corpus_file": "signs/Sinnbild_Wanderer.svg",
+   "family": "pair-walking (side-by-side, separation class)",
+   "file": "pair-walking_pictogram_sinnbild-wanderer.svg",
+   "grounds": "(a) PD, German trail-sign symbol of record. (b) Sign standard — the Wanderer Sinnbild, in public use for decades. (c) Measured row on file.",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:Sinnbild Wanderer.svg (German hiking-trail symbol)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Sinnbild_Wanderer.svg"
+  },
+  {
+   "anchor_notes": "Merge-class pole: torsos fully merged in one ink, the pair reading on separated heads and legs — half of the evidence (with Tango) for §8.3 P5's merge-class scoping.",
+   "anchors": {
+    "head_count_N": 6.51,
+    "head_width_hl": 0.92,
+    "mass_shares": {
+     "head": 0.09,
+     "lower": 0.757,
+     "torso": 0.153
+    }
+   },
+   "attribution": "Davidgothberg",
+   "corpus_file": "clipart/Ballroom.svg",
+   "family": "pair-dance (merge class)",
+   "file": "pair-dance_pictogram_ballroom.svg",
+   "grounds": "(a) PD as published on the source page. (b) Clipart of record — published flat-silhouette dance pair. (c) Measured row on file.",
+   "license": "Public domain",
+   "register": "pictogram",
+   "source": "Wikimedia Commons — File:Ballroom.svg",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Ballroom.svg"
+  },
+  {
+   "anchor_notes": "Merge-class in line art: one merged mass with two head blobs. N is a fallback estimate, excluded from N bands; line-art measures are softer than the silhouette entries'.",
+   "anchors": {
+    "crotch_from_crown_H": 0.453,
+    "head_count_N": null,
+    "head_width_hl": 1.31,
+    "mass_shares": {
+     "head": 0.066,
+     "lower": 0.612,
+     "torso": 0.322
+    }
+   },
+   "attribution": "Bleff",
+   "corpus_file": "clipart/Tango.png",
+   "family": "pair-dance (merge class)",
+   "file": "pair-dance_illustrated_tango.png",
+   "grounds": "(a) PD as published on the source page. (b) Clipart of record — published dance-pair illustration. (c) Measured row on file (line-art basis).",
+   "license": "Public domain",
+   "register": "illustrated",
+   "source": "Wikimedia Commons — File:Tango.png",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Tango.png"
+  },
+  {
+   "anchor_notes": "The proven form of the contact point itself: two tapered forearm masses meeting at an angle, fingers interleaved, cuffs as the garment boundary — the reference for §8.1e/§8.2 construction 1's contact element. Excluded from all figure aggregates; its figure-level measures are meaningless and are not quoted.",
+   "anchors": {
+    "detail_only": true
+   },
+   "attribution": "Work2survive",
+   "corpus_file": "clipart/Handshake_hands.svg",
+   "family": "pair-contact (detail — hands only, not a figure)",
+   "file": "pair-contact-detail_illustrated_handshake-hands.svg",
+   "grounds": "(a) CC0 dedication on the source page. (b) Clipart of record — admitted as a contact-point reference only. (c) Measured row on file (detail_only).",
+   "license": "CC0",
+   "register": "illustrated",
+   "source": "Wikimedia Commons — File:Handshake hands.svg (Openclipart lineage)",
+   "source_page": "https://commons.wikimedia.org/wiki/File:Handshake_hands.svg"
+  }
+ ],
+ "evidence_of_record": "Project rework records, held outside the skill folder: the seed corpus manifest and measurements (register: seed_corpus.md) and the library curation record (reference_library_record.md).",
+ "library": "svg_graphics people reference library"
+}

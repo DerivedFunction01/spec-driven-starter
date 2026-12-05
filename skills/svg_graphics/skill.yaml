@@ -1,0 +1,5 @@
+name: "svg_graphics"
+title: "SVG Graphics for Slide Decks"
+description: "Design stylized SVG pictorial graphics (people, animals, buildings, vehicles, objects) as stock-photo substitutes for slide decks, and port existing binary graphics to SVG with measured fidelity: reference/seed image first, Python analysis of the reference, hand authoring over it under a per-tier detail budget, semantic theme tokens compiled to static hex, and code-based verification (lint, silhouette IoU/MAD, palette, rendered size ladder)."
+category: "Work and knowledge"
+include_in_prompt: true

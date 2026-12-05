@@ -1,10 +1,8 @@
 # Chart type catalogue — ppt_design
 
-The recorded inventory of chart forms available to the exhibit rules in `SKILL.md`. When the form test in Choosing the exhibit selects a chart, the comparison classification names the data relationship, and the group below for that relationship is the menu the form is chosen from. A form outside this catalogue is a new catalogue entry first, added with the same fields as the entries here, never an improvisation at build time.
+The inventory of chart forms available to the exhibit rules in `SKILL.md`. When the form test in Choosing the exhibit selects a chart, the comparison classification names the data relationship, and the group below for that relationship is the menu the form is chosen from. A form outside this catalogue is a new catalogue entry first, added with the same fields as the entries here, never an improvisation at build time.
 
-Entries are grouped by the data relationship the slide answers. Groups map to the skill's five comparison classes where they reach (component, item, time series, frequency distribution, correlation) and to the FT Visual Vocabulary relationships for the rest (deviation, distribution, spatial, flow, magnitude). Each entry names the data shape it serves, the relationship it answers, the condition under which it beats a table or the plainer form, and its standing caution where the literature names one. Library names are noted where they differ from the canonical name or where a library lacks the form and approximates it.
-
-Provenance. The inventory is deduplicated from three library enumerations: the MS Office chart type list (seventeen families with their subtypes), the matplotlib plot types gallery (basic, statistical, gridded, unstructured, and 3D forms), and the recharts component set. Coverage was cross-checked against the FT Visual Vocabulary's nine data relationships, Zelazny's five comparison classes as carried in `SKILL.md`, and Few's taxonomy. A canonical form that exists in the taxonomies but in none of the three libraries is included with its approximation noted. A library form that is a cosmetic variant of a canonical type is folded into that type's entry as a variant, not given its own entry.
+Entries are grouped by the data relationship the slide answers. Groups map to the skill's five comparison classes where they reach (component, item, time series, frequency distribution, correlation) and to the FT Visual Vocabulary relationships for the rest (deviation, distribution, spatial, flow, magnitude). Each entry names the data shape it serves, the relationship it answers, the condition under which it beats a table or the plainer form, and its standing caution. Library names are noted where they differ from the canonical name or where a library lacks the form and approximates it; a cosmetic variant of a canonical type is carried in that type's entry as a variant, not as its own entry. Library notes refer to MS Office, matplotlib, and recharts.
 
 ## Change over time
 
@@ -317,7 +315,7 @@ Provenance. The inventory is deduplicated from three library enumerations: the M
 - Data: a third quantitative variable over a two-variable grid, read as lines or bands of equal value.
 - Answers: correlation across a field (FT correlation, spatial).
 - Beats a table when the claim is the shape of the surface, its peaks, ridges, and gradients, over the grid.
-- Libraries: matplotlib `contour` and filled `contourf`, with the tricontour variant serving the same form over irregularly spaced observations. Office Surface is the 3D relative, recorded under Fields, surfaces, and profiles. recharts has no native form.
+- Libraries: matplotlib `contour` and filled `contourf`, with the tricontour variant serving the same form over irregularly spaced observations. Office Surface is the 3D relative, entered under Fields, surfaces, and profiles. recharts has no native form.
 - Caution: interpolation between grid points is a model, not data. Where observations are sparse, show them on the plot or the bands assert knowledge the grid does not have.
 
 ### Heatmap
@@ -423,7 +421,7 @@ Provenance. The inventory is deduplicated from three library enumerations: the M
 ### Network graph
 
 - Data: entities as nodes and relationships as edges, with no quantitative axis.
-- Answers: flow and structure (FT flow). Recorded here because builders reach for it among chart forms, and under the skill it is a diagram, and the Diagrams section governs its layout.
+- Answers: flow and structure (FT flow). Under this skill it is a diagram, and the Diagrams section governs its layout.
 - Beats a table when the structure itself, clusters, bridges, and isolates, is the claim, because an adjacency table cannot be seen as a structure.
 - Libraries: no native chart form in any of the three. matplotlib draws it through the networkx extension. PowerPoint has no native form, and the skill's workflow renders it as an image.
 - Caution: node position in a force layout is an artifact of the layout algorithm, not data. Never let a reader infer importance from a position the algorithm chose.
@@ -494,7 +492,7 @@ Provenance. The inventory is deduplicated from three library enumerations: the M
 
 - Data: two series families of different chart forms sharing one category or time axis, such as columns for volume with a line for rate.
 - Answers: two comparisons read together (the classes of its parts).
-- Beats two separate exhibits when the relationship between the two families at each point of the shared axis is the claim, because separating them forces the reader to align the axes mentally. Recorded as composition, not as a chart type of its own: the parts are chosen from this catalogue first, and the composition is justified after.
+- Beats two separate exhibits when the relationship between the two families at each point of the shared axis is the claim, because separating them forces the reader to align the axes mentally. Choose the parts from this catalogue first; compose only after both parts are chosen.
 - Libraries: Office Combo, recharts ComposedChart, matplotlib by layering forms on shared axes.
 - Caution: the composed forms must share a comparable scale story. If the two families need unrelated scales to be readable, the composition is two exhibits wearing one frame, and the slide splits.
 
@@ -504,15 +502,15 @@ Provenance. The inventory is deduplicated from three library enumerations: the M
 - Answers: correlation between series of unlike units, in exploratory use.
 - Beats a table in analytical and exploratory work, where an analyst who knows both series tests whether they move together before committing to a claim.
 - Libraries: Office as a combo chart with a secondary axis, recharts ComposedChart with a second Y axis, matplotlib `twinx`.
-- Caution: recorded with its condition. Independent axis scaling can manufacture or erase an apparent correlation at will, so the form is barred from explanatory slides: the skill's standing layout rule gives a slide chart no secondary axis, and that rule is not amended by this entry. Where two unlike series must appear on an explanatory slide, the forms are small multiples or two exhibits, or the series are indexed to a shared base and drawn on one axis with the indexing stated.
+- Caution: Independent axis scaling can manufacture or erase an apparent correlation at will, so the form is barred from explanatory slides: the skill's standing layout rule gives a slide chart no secondary axis, and that rule is not amended by this entry. Where two unlike series must appear on an explanatory slide, the forms are small multiples or two exhibits, or the series are indexed to a shared base and drawn on one axis with the indexing stated.
 
 ### Small multiples
 
 - Data: one chart form repeated across the slices of a category, every panel in identical format and scale.
 - Answers: whichever comparison its panels carry, across slices (FT change over time, magnitude, distribution).
 - Beats a multi-series chart when series count passes what one plot can hold legibly, and beats a table when the per-slice pattern must be compared, not just the per-slice values.
-- Libraries: every library builds it by repetition, and matplotlib's subplot grids are the native mechanism. Recorded here because builders scan the catalogue for it, and its discipline is a standing rule of the skill, identical format and identical scale, with panels over incommensurable categories barred because they manufacture a comparison.
-- Caution: the identical scale is the form. The moment one panel rescales, the multiples become separate charts making separate claims.
+- Libraries: every library builds it by repetition, and matplotlib's subplot grids are the native mechanism.
+- Caution: the identical scale is the form. The moment one panel rescales, the multiples become separate charts making separate claims. Panels over incommensurable categories manufacture a comparison and are barred.
 
 ### Gauge chart
 
@@ -526,10 +524,10 @@ Provenance. The inventory is deduplicated from three library enumerations: the M
 
 - Data: any of the bar, column, pie, line, area, or surface shapes above, rendered with a depth axis that carries no variable.
 - Answers: the same comparison as the flat form it decorates.
-- Beats a table never on evidence grounds. Recorded because all three libraries offer the variants (Office 3-D subtypes across most families, matplotlib mplot3d, recharts has none), and a catalogue that omits them leaves the builder to meet them unrecorded in a chart menu.
-- Libraries: as above.
+- Beats a table: never. Do not use on an explanatory slide; choose the flat form.
+- Libraries: Office offers 3-D subtypes across most families; matplotlib offers them through mplot3d; recharts offers none.
 - Caution: the standing caution applies in full. Depth that carries no variable distorts the variables that do: front slices and bars read larger, far values hide, and position on a common scale, the most accurate channel, is destroyed. The skill's exhibit rules treat 3D chart effects as a defect subset on explanatory slides, and reference graphics in a dense-profile appendix are the only place a studied 3D form, such as a true surface, is entertained. Choose the flat form.
 
-## Residual
+## Not in this catalogue
 
-Named honestly, as the register discipline requires. The three libraries do not exhaust chart practice. Forms carried by other libraries and the wider taxonomy literature but absent from all three, and therefore entered above only where an approximation exists or excluded here: the chord diagram and parallel coordinates stand in the catalogue on taxonomy authority with their build routes outside the three libraries. Excluded entirely: the ridgeline plot (stacked density curves per group), because all three libraries reach it only as repeated manual construction with no named form, the horizon chart for the same reason, circle packing and Voronoi treemaps, hierarchy forms carried by other web libraries (Nivo, D3) that the three reach only as treemap approximations, and the bar chart race and other animated forms, because a slide in this skill is a static exhibit and animation is a property of a build, not a form a slide chooses. Library inventories also move: recharts has added forms across versions (a native box plot has appeared in wrappers and later versions), and Office adds families rarely but does add them. The catalogue is refreshed by re-running the enumeration when a build reaches for a form it cannot find here.
+Do not use these forms: the ridgeline plot (stacked density curves per group), the horizon chart, circle packing, Voronoi treemaps, and the bar chart race and other animated forms — a slide is a static exhibit. A form not listed anywhere in this catalogue is added as a new entry first, with the same fields as the entries here, never improvised at build time.
