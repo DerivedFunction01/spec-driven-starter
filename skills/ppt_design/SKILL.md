@@ -18,7 +18,7 @@
 
 - Keep counts, provenance, caveats, and exceptions out of titles. A count belongs in the subheader or in the exhibit's caption, provenance belongs in the source line, and a caveat or an exception belongs in the caption, the body, or the notes. Basis: owner preference and external evidence.
 
-- Set titles and subheaders in title case on the Chicago pattern. Capitalize the first word and the last word, the first word of a subheader, and every noun, pronoun, verb, adjective, and adverb. Lowercase the articles a, an, and the, the coordinating conjunctions, the word as, the to of an infinitive, and prepositions of four letters or fewer, unless one of them opens or closes the title. Capitalize prepositions of five letters or more. Basis: owner preference, with the style guides' prescription behind it for headings and a recorded conflict with deck practice for sentence titles.
+- Set titles and subheaders in title case on the Chicago pattern. Capitalize the first word and the last word, the first word of a subheader, and every noun, pronoun, verb, adjective, and adverb. Lowercase the articles a, an, and the, the coordinating conjunctions, the word as, the to of an infinitive, and prepositions of four letters or fewer, unless one of them opens or closes the title. Capitalize prepositions of five letters or more. Where the deck is built as a named brand's own and the brand's house style cases its headlines otherwise, the house casing governs and is committed at brand intake. Basis: owner preference, with the style guides' prescription behind it for headings and a recorded conflict with deck practice for sentence titles.
 
 - In a hyphenated compound, capitalize the first element and each later element that is a major word. Keep an element lowercase when it is an article, a preposition, or a coordinating conjunction, and keep the element after a prefix such as anti or pre lowercase unless it is a proper noun. Capitalize both parts of a hyphenated spelled out number. Basis: external prescription.
 
@@ -42,6 +42,8 @@
 
 - Put supporting detail in speaker notes. Notes carry the narration, the slide carries the evidence.
 
+- Record the production environment at the planning stage, beside the style pick and the notes mode. Name the connectivity the build runs under (web available or not), where imagery comes from (supplied, hunted, drawn, or none), the identity the deck carries (a named brand, an organisation's house system, or generic consistency), the renderer and machine the deck is delivered on, how the deck is distributed afterward, the sensitivity of its material, and how long it must live. Each answer keys rules later in this skill, and a build that never asked the questions discovers the answers as defects. Basis: external evidence and owner preference.
+
 ## Pick one aesthetic and commit
 
 - Choose exactly one style from the roster in this skill before building any slide. The roster is a starting set, not a closed set, and the adding procedure later in this skill governs how it grows.
@@ -55,6 +57,24 @@
 - Permit only the variants a style entry itself defines, such as a dark title slide inside a light deck. Treat any other variant as palette drift and fail it in QA.
 
 - Let a style tighten the shared limits in this skill, such as a higher whitespace floor. Never let a style loosen them.
+
+## Brand identity, when the deck is a brand's own
+
+- When the brief names a brand and the deck is to read as that brand's own production, run brand intake before the style pick. Extract the brand's tokens from its own published material and commit them in the same single source the style pick is recorded in: the palette with its roles, the typefaces, the marks and their placement, the voice, and the house casing. A build that skips intake and approximates the brand from a roster entry's tokens produces a deck about the brand, not the brand's deck.
+
+- Let brand tokens outrank roster tokens wherever the two conflict. The roster supplies the discipline (density, whitespace, exhibit choice, the ban law) and a starting register. It does not supply the identity. Where no roster entry fits the brand's tokens, add an entry under the adding procedure rather than forcing the brand into a near entry whose tokens then forbid the brand's own.
+
+- Treat the committed brand tokens as the palette law for the deck. A brand with two primary colors carries two primaries, and substituting the brand's signature hue for a style entry's accent at intake is the intake doing its work, not drift. Drift is deviation from the committed brand tokens, and QA judges against them.
+
+- Treat the brand's own identity assets as content, not decoration. Its marks, its logotype treatments, and a product's signature visual treatment are exempt from the decoration and gradient bans the way standardized symbols are. The bans bind everything else.
+
+- Commit the deck's ground at intake. Where the brand's canonical surface is dark, a dark deck is the brand's form, recorded at intake, not a variant smuggled past the style entry. Where it is light, the same.
+
+- Place the brand's mark as the brand's own rules place it, on the layout, where a real asset exists. Where no asset exists, set a text lockup in the brand's face on the layout and record the absence in the build record. Never draw an approximation of a logo and present it as the mark.
+
+- Record the type honestly. Where the brand's face is proprietary or uninstallable, record the intended face and the face actually written in the build record, choose the written face for closeness of character rather than convenience, and carry the substitution as a named limitation. The contract the validator reads names the written faces, so the file gate judges what the file carries.
+
+- Carry the brand's voice in the copy. Titles still obey the action title rule, and their casing follows the house casing committed at intake. Tone, diction, and claim calibration follow the brand's own published register, and a deck whose words could belong to any company in its sector has failed intake even when its colors are right.
 
 ## Density limits that bind every style
 
@@ -169,6 +189,16 @@
 - Convert a set of labelled items into a drawn, labelled diagram only when the diagram-earning test passes: the information the reader must use together is indexed by location, because the items bear spatial, part-whole, containment, adjacency, or connection relations, and the reader's inferences require finding several facts about one element and its neighbours at one place. In the diagram, group all information used together at one location. If a list loses nothing, keep the list. A diagram whose positions are arbitrary asserts proximity, containment, or connection the content does not have, and that false assertion is a defect.
 
 - Reproduce standardized symbols exactly. When a slide displays a symbol from a standardized system, such as ISO 7010 safety signs, GHS or HazCom pictograms, or ANSI Z535 safety labels, reproduce the registered original, shape, color, and artwork, scaled and never redrawn, restyled, or recolored to the deck palette. A standardized symbol is content, not decoration: it is exempt from this skill's palette and icon rules, and substituting a generic icon for one is a content error, failed at the content gate.
+
+## Sourcing photographs: the image pass
+
+- When a deck needs photographs it does not have and the build runs with web access, run an image pass before building. Hunt per subject, preferring in order the subject's own published imagery, openly licensed sources, and licensed stock whose tier covers the deck's distribution. Record every placed image's source and license in the build record, carry an attribution line wherever a license requires one, and reject watermarked previews and any image whose license does not cover the deck's distribution state.
+
+- Show a product as itself. A deck that launches, sells, or teaches a physical product or a software surface carries that product's own photography, renders, or screens ahead of generic category stock, and a deck about a product that never shows the product is a defect of the pass. Where the real thing cannot be had lawfully, record the absence and its cause in the build record rather than letting generic stock impersonate it.
+
+- Where no lawful photograph exists (no web access, no covering license, a confidential or embargoed subject), route the visual to drawn graphics under the svg_graphics skill instead of placing an unlawful, watermarked, or placeholder image. A slide left typographic is lawful. A slide carrying an image the deck has no right to use is not.
+
+- Treat hunted images under the style entry's image treatment, crop them to the exhibit zone they fill, and never let a hunted image's own branding, packaging, or marks stand in for the subject's where the subject is the point.
 
 - Adding an exhibit never raises a slide's word caps. An exhibit-led slide is expected to land below the caps, and a slide at its cap with an exhibit is a density suspect.
 
@@ -418,7 +448,9 @@
 
 ## Build workflow for PPTX
 
-- Build new decks as structured decks with PptxGenJS. Define the theme first, define one layout per slide frame, fill slides by placeholder name, and apply the theme after writing the file, so the deck restyles in one place and edits cleanly in PowerPoint.
+- Build new decks as structured decks with PptxGenJS. Define the theme first, define one layout per slide frame, fill slides by placeholder name, and apply the theme after writing the file, so the deck restyles in one place and edits cleanly in PowerPoint. Name title shapes with the library's objectName option so the written file carries resolvable titles: the library's documented name option is ignored, and a deck whose titles do not resolve leaves the validator's title legs unrun.
+
+- Hold the written package to the PowerPoint compatibility constraints. Lenient parsers accept forms PowerPoint's loader repairs, and a repair prompt on the delivery surface is a build defect, not a viewer quirk. The constraints: one theme part per master, so a slide master and a notes master never resolve to the same theme part. Content types declare only parts the package contains. In presentation.xml the master id lists precede the slide id list, in the schema's sequence. A text paragraph carries its properties element once, as its first child. Enumeration values are the schema's own, preset geometry names included. The package takes the corpus form: the content types part first, no directory entries, media parts stored and the rest deflated, no content-type default whose extension no part uses, and a thumbnail part present. Cure every violation in the generator as a post-write pass, never by hand-editing the packed output. Where a deck arrives from a generator that cannot cure at source, run the repair script bundled with this skill at repair_pptx.py, which cures the same class in Python and reports each cure it makes. The validator's file gate carries these checks as blockers.
 
 - Build the deck in fonts that travel. A face with a metric-compatible substitute (Arial by Liberation Sans, Calibri by Carlito, Cambria by Caladea, Times New Roman by Liberation Serif) keeps its line breaks in a renderer that lacks the true face, and a face with no metric-compatible substitute (Arial Black is the standing example) keeps its layout only where the true face is installed. Basis: external evidence.
 
@@ -474,7 +506,7 @@
 
 - Pass the density gate second. Count words per slide from the extracted text and compare each slide against the active profile caps, the bullet caps, and the size floors. Split or trim every slide that fails, then rebuild and recount.
 
-- Pass the file gate third for PPTX. Run validate_pptx.py against the deck's contract and clear every blocker and major it reports: package integrity, shape ids unique on every slide, theme fonts and colours as recorded on the slides, geometry inside the slide bounds, leftover markup, the notes form the plan declares, alt text and reading order on a distributed deck, the native chart defect subset, and coverage against the plan's title list. A check the contract gives no inputs for reports as not run, never as passed. When the deck came from a template, baseline the validation against the template so its pre-existing faults do not read as yours while real regressions still surface.
+- Pass the file gate third for PPTX. Run validate_pptx.py against the deck's contract and clear every blocker and major it reports: package integrity, the PowerPoint compatibility constraints, shape ids unique on every slide, theme fonts and colours as recorded on the slides, geometry inside the slide bounds, leftover markup, the notes form the plan declares, alt text and reading order on a distributed deck, the native chart defect subset, and coverage against the plan's title list. A check the contract gives no inputs for reports as not run, never as passed. When the deck came from a template, baseline the validation against the template so its pre-existing faults do not read as yours while real regressions still surface.
 
 - Pass the visual gate last, on every slide. Render the deck to images, as full-resolution PNG or JPEG renders from PDF for PPTX and as 1920 by 1080 screenshots per slide for HTML, and inspect every image, ideally with fresh eyes or a subagent that did not write the build.
 

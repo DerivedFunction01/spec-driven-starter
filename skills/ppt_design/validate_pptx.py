@@ -216,6 +216,51 @@ def check_rels(names, roots, rep):
                         % (rel.get("Id"), target))
 
 
+def check_repair_class(names, roots, rep):
+    seen_themes = {}
+    for name in sorted(names):
+        if "Master" not in name or not name.endswith(".xml"):
+            continue
+        if name not in roots:
+            continue
+        head, _, tail = name.rpartition("/")
+        rels = roots.get("%s/_rels/%s.rels" % (head, tail))
+        if rels is None:
+            continue
+        for rel in rels.iter(q("rel:Relationship")):
+            if "/theme" not in (rel.get("Type") or ""):
+                continue
+            target = resolve_target(name, rel.get("Target"))
+            if target in seen_themes:
+                rep.add("Blocker", "repair-class", name,
+                        "shares theme part %s with %s; PowerPoint binds "
+                        "one theme per master and repairs the file"
+                        % (target, seen_themes[target]))
+            else:
+                seen_themes[target] = name
+    pres = roots.get("ppt/presentation.xml")
+    if pres is not None:
+        kids = [el.tag.rsplit("}", 1)[-1] for el in pres]
+        if "sldIdLst" in kids:
+            at = kids.index("sldIdLst")
+            for tag in ("notesMasterIdLst", "handoutMasterIdLst"):
+                if tag in kids and kids.index(tag) > at:
+                    rep.add("Blocker", "repair-class",
+                            "ppt/presentation.xml",
+                            "%s follows sldIdLst, against the schema "
+                            "sequence" % tag)
+    for name, root in roots.items():
+        if not name.endswith(".xml"):
+            continue
+        for para in root.iter(q("a:p")):
+            props = [c for c in para if c.tag == q("a:pPr")]
+            if len(props) > 1:
+                rep.add("Blocker", "repair-class", name,
+                        "a paragraph carries %d pPr elements; the "
+                        "schema allows one, as first child" % len(props))
+                break
+
+
 def slide_order(names, roots, rep):
     pres = roots.get("ppt/presentation.xml")
     rels = roots.get("ppt/_rels/presentation.xml.rels")
@@ -367,6 +412,7 @@ def main(argv):
     zf, names, roots = pkg
     check_content_types(names, roots, rep, zf)
     check_rels(names, roots, rep)
+    check_repair_class(names, roots, rep)
     ordered, size = slide_order(names, roots, rep)
 
     if contract.get("slide_size_in"):
