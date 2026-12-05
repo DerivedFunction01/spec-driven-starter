@@ -420,7 +420,7 @@
 
 - Build custom diagrams as SVG, rasterize them at 256 px or larger on the long edge, and insert them as images with the full data URI prefix. Keep the SVG source beside the build script so the diagram stays editable.
 
-- Validate the written file before visual QA. Open it with python-pptx as a smoke test, and run a schema validation when one is available, fixing every fault in the generator rather than by hand-editing the packed XML.
+- Validate the written file before visual QA with the validator bundled with this skill at validate_pptx.py beside this file. It runs on the Python standard library alone, opens the deck as the zip of XML parts it is, and checks the rules the file itself decides, driven by a JSON contract that carries the deck's theme fonts, palette, size range, density profile, notes mode, and plan titles where the build has them. Fix every fault it reports in the generator rather than by hand-editing the packed XML. Its verdict covers the file legs only and never stands in for a fit judgement, which belongs to the rendered gates. Basis: external evidence.
 
 - Fill a supplied template by a different route. Render thumbnails of the template first, map each content section to a suitable layout, vary the layouts instead of forcing every section onto one title-and-bullets slide, and delete any unused template group whole, image and text together.
 
@@ -452,7 +452,7 @@
 
 - Pass the density gate second. Count words per slide from the extracted text and compare each slide against the active profile caps, the bullet caps, and the size floors. Split or trim every slide that fails, then rebuild and recount.
 
-- Pass the file gate third for PPTX. Confirm the file opens cleanly, and when the deck came from a template, baseline the validation against the template so its pre-existing faults do not read as yours while real regressions still surface.
+- Pass the file gate third for PPTX. Run validate_pptx.py against the deck's contract and clear every blocker and major it reports: package integrity, shape ids unique on every slide, theme fonts and colours as recorded on the slides, geometry inside the slide bounds, leftover markup, the notes form the plan declares, alt text and reading order on a distributed deck, the native chart defect subset, and coverage against the plan's title list. A check the contract gives no inputs for reports as not run, never as passed. When the deck came from a template, baseline the validation against the template so its pre-existing faults do not read as yours while real regressions still surface.
 
 - Pass the visual gate last, on every slide. Render the deck to images, as full-resolution PNG or JPEG renders from PDF for PPTX and as 1920 by 1080 screenshots per slide for HTML, and inspect every image, ideally with fresh eyes or a subagent that did not write the build.
 
