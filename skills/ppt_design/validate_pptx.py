@@ -43,7 +43,8 @@ the contract does not supply is reported as not run, never as passed:
                        title on decks built without title placeholders
     data_slides        slide numbers (1-based) that must carry a source line
     source_pattern     regex a source line's text must match
-    notes_mode         "full", "minimal", or "none"
+    notes_mode         "cue", "talk", "script", or "none" ("full" in a
+                       contract reads as "talk" and "minimal" as "cue")
     distributed        true enables the alt-text and reading-order legs
     available_fonts    typefaces installed in the rendering environment,
                        for the font census (misses are unjudged, not failed)
@@ -488,12 +489,13 @@ def main(argv):
                             "first text-bearing object is not the title")
 
         notes_mode = contract.get("notes_mode")
-        if notes_mode == "full":
+        if notes_mode in ("cue", "talk", "script", "full", "minimal"):
             npart = notes_part_for(part, roots)
             ntext = "".join(texts_of(roots[npart])).strip() if npart in roots else ""
             if not ntext:
                 rep.add("Moderate", "notes", where,
-                        "full notes mode but the slide carries no notes")
+                        "notes mode is %s but the slide carries no notes"
+                        % notes_mode)
         elif notes_mode == "none":
             if notes_part_for(part, roots) is not None:
                 rep.add("Moderate", "notes", where,
