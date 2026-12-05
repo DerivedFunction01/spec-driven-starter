@@ -234,7 +234,7 @@
 
 - Run the font census against the rendering environment, not the file: for every font the deck names, record the face the reference environment will actually lay out. An element whose font resolves to a substitute that is not metric-compatible with the named face is unjudged on that render, reported as unjudged in the run's cells, and a deck carrying unjudged elements cannot close above partial on that render alone. Basis: external evidence, with one measured instance: a display face resolving to a far narrower regular face in the QA environment.
 
-- Set an overflow headroom in the contract and pass a text element only when its rendered extent clears its box by that margin on every side. The margin's number is the contract's own determination, recorded with the contract: no field source prices it, and zero is a wrong value, because renderers diverge at matched advances. Basis: owner observation and external evidence.
+- Set the overflow headroom in the contract at 5 percent of the box on each side, and pass a text element only when its rendered extent clears its box by that margin on every side. The number is an owner determination, recorded as his: no field source prices a margin, and zero is a wrong value, because renderers diverge at matched advances. Basis: owner determination, on the recorded absence of a field price.
 
 - This extends the machine-naming rule: for a deck, the machine is the renderer. File geometry is Level D evidence for a deck — it catches off-slide shapes and box collisions and cannot enumerate wrapped text overflow — and font-metric estimation is never proof of overflow: the overflow leg exists solely on the rendered route.
 

@@ -456,7 +456,7 @@
 
 - Pass the visual gate last, on every slide. Render the deck to images, as full-resolution PNG or JPEG renders from PDF for PPTX and as 1920 by 1080 screenshots per slide for HTML, and inspect every image, ideally with fresh eyes or a subagent that did not write the build.
 
-- Judge text fit on the renderer the deck is delivered to. A render from any other surface is evidence about that surface: it clears the boxes whose fonts resolve to the true face or a metric-compatible substitute in that surface, under the headroom the contract sets, and it leaves every other box unjudged rather than passed. Basis: owner observation and external evidence.
+- Judge text fit on the renderer the deck is delivered to. A render from any other surface is evidence about that surface: it clears the boxes whose fonts resolve to the true face or a metric-compatible substitute in that surface, under the contract headroom of 5 percent of the box on each side, and it leaves every other box unjudged rather than passed. Basis: owner observation and external evidence, with the headroom number an owner determination.
 
 - Inspect each rendered slide against this checklist and record a pass or a fix for each item.
 
