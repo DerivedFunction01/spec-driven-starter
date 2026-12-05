@@ -1,0 +1,5 @@
+name: "skill_authoring"
+title: "Skill Authoring"
+description: "Author, revise, review, or compact a skill file to its finalized form: purpose and when-to-use, governing rules, procedure, verification, and anti-patterns — with no dates, changelogs, superseded rules, provenance tags, or trial narrative, updated in place and landed from the starter through the gate and the sync registry."
+category: "Work and knowledge"
+include_in_prompt: true

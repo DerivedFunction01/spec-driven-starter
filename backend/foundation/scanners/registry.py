@@ -23,6 +23,9 @@ from backend.foundation.scanners.content.prose_length import (
 from backend.foundation.scanners.content.restatement import (
     SCANNER as RESTATEMENT_SCANNER,
 )
+from backend.foundation.scanners.content.skill_form import (
+    SCANNER as SKILL_FORM_SCANNER,
+)
 from backend.foundation.scanners.content.tracking import SCANNER as TRACKING_SCANNER
 from backend.foundation.scanners.content.value_source import (
     SCANNER as VALUE_SOURCE_SCANNER,
@@ -89,6 +92,7 @@ ALL_SCANNERS: tuple[Scanner, ...] = (
     LITERAL_SCANNER,
     LIVING_DATES_SCANNER,
     ESTIMATES_SCANNER,
+    SKILL_FORM_SCANNER,
     LEGACY_SHIMS_SCANNER,
     PROSE_LENGTH_SCANNER,
     CLEAN_EXIT_SCANNER,

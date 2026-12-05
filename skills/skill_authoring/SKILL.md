@@ -1,0 +1,57 @@
+# Skill Authoring
+
+## 1. When to use this skill
+
+- Use when authoring a new skill, revising an existing one, reviewing a skill change packet, or compacting a skill that has accreted residue.
+- Do not use for the content a skill governs: this skill governs the skill file's form, never its subject.
+
+## 2. The finalized form
+
+A finished skill file contains exactly these components, in this order of reading:
+
+- **Purpose and when to use.** What the skill does and the conditions that call for it, including what it does not cover and which sibling skill takes that work instead — the next user decides from this section alone whether the skill applies.
+- **Governing rules.** The standing constraints the work obeys, each stated as a requirement. A rule carries its reason in one line where the reason is load-bearing — where dropping it would let a reader comply with the letter and miss the point.
+- **Procedure.** The steps in the order the work runs, each step naming its input, its act, and the output that proves it happened.
+- **Verification.** How the finished work is checked: the measure, the bar, and what a failure looks like. A skill whose result cannot be checked states what judgment substitutes and who carries it.
+- **Anti-patterns.** The named failure forms the work must not take, each in one line — the shapes experience has already convicted, stated so the next user recognizes them on sight.
+
+Every sentence in the file serves the skill's next user performing the work. Content whose reader is the author's past self does not belong, whatever its historical value.
+
+## 3. What never enters a skill
+
+- **Calendar dates.** A skill states the present rule; a date can only age it. Dates as data inside an example or a functional matching string are data, not narration, and stay.
+- **Changelogs and delta logs.** No section, appendix, or running note records what the file used to say or when it changed.
+- **Superseded rules kept beside their replacements.** The old text is deleted when the new text lands; a file that carries both teaches the reader to pick, and the pick will sometimes be wrong.
+- **Provenance tags.** No attribution marker rides on a rule — no Basis tag, no source label, no ruling credit. A rule stands on its statement; its evidence lives outside the file (§4).
+- **Trial and build narrative.** What was tried, what a specimen showed, and how a build went are the commissioning program's record, not the skill's content.
+- **Project- and specimen-specific content.** Named projects, decks, filings, and one-off specimens never appear as examples carrying rules. An example is generic or it is a pointer to the record that holds the specific case.
+- **Scaffolding.** Intake forms for a single build, one program's thresholds restated as universals, and instructions to a past process (a migration, a cleanup) all expire with their occasion and are removed with it.
+
+## 4. Update discipline
+
+- A skill is updated in place to state the present. A rule change replaces the old text in the same edit; a correction never appends.
+- When a revision removes a rule, the removal leaves no marker: no tombstone line, no note that something stood there.
+- Supporting research, evidence, and provenance live outside the skill, in the commissioning program's archive or records. The skill carries at most a pointer to that home, and only where the next user would need to consult it mid-work.
+- Compaction is a normal revision, not an event: when a file has accreted residue from the §3 list, strip the residue and keep every standing rule's operative text. A compaction that changes what a rule requires is a rule change and is reviewed as one.
+- A change packet proposing skill edits is judged against §§2–3 before its content is judged: residue in the packet is returned for stripping, not landed and cleaned later.
+
+## 5. Verification
+
+- The skill-form scanner in the gate is the mechanical leg: it flags dates, changelog headings, superseded-rule language, and provenance tags across the skills tree, and the tree passes clean.
+- The judgment leg is a read-through against §2: every component present, every rule stated as a requirement, no sentence whose reader is the author's past self.
+- A revision is verified against the tree it lands in, not its own file alone: a form defect in a sibling skill the revision touches is cured in the same pass or named as standing residue with its owner.
+
+## 6. Landing path
+
+- A skill's home is the starter: author and revise it there, never in a downstream repo or a local mirror first.
+- Land through the starter's gate, then carry the file to every repo the sync registry names for it by filtered sync; the mirror copies are byte-identical to the starter copy.
+- A new skill is registered for sync in the same landing that creates it: an unregistered skill exists in one tree only and drifts from the first downstream need.
+
+## 7. Anti-patterns
+
+- Appending a correction below the rule it corrects.
+- Keeping the old rule "for context" beside its replacement.
+- Tagging a rule with its evidence instead of filing the evidence.
+- Writing the build's story into the file the build produced.
+- Letting one program's specimen stand in the file as the general example.
+- Reviewing a change packet's content while its form defects ride through.
