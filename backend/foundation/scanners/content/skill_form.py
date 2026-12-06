@@ -1,8 +1,7 @@
 """Skill-form scanner: skill files state the present only.
 
-Flags dates, changelog headings, superseded-rule language, and
-provenance tags in skill prose. The bare words "superseded" and
-"provenance" are domain terms in standing skills, not patterns.
+Flags dates, changelog headings, superseded-rule language,
+provenance tags, and environment-binding shapes in skill prose.
 """
 
 from __future__ import annotations
@@ -65,6 +64,17 @@ SUPERSEDED_PHRASES: tuple[tuple[str, re.Pattern[str]], ...] = (
 PROVENANCE_TAG_RES: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bBasis\s*:"),
     re.compile(r"\(\s*Basis\s*:"),
+)
+
+# Environment-binding shapes: one environment's tool names
+# and platform-connector label. This leg reads raw lines,
+# not code-masked ones: the shapes live in code spans.
+BINDING_SHAPES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    ("tool-name", re.compile(r"\bmuse\.[a-z][a-z0-9_]*")),
+    (
+        "platform-connector label",
+        re.compile(r"\(\s*platform connector\s*\)", re.IGNORECASE),
+    ),
 )
 
 
@@ -140,7 +150,23 @@ def _mask_doc_lines(text: str) -> list[str]:
 def _scan_file(root: Path, path: Path, text: str) -> list[Finding]:
     relpath = rel(root, path)
     findings: list[Finding] = []
+    raw_lines = text.splitlines()
     for lineno, line in enumerate(_mask_doc_lines(text), start=1):
+        raw = raw_lines[lineno - 1] if lineno <= len(raw_lines) else ""
+        for _shape, pattern in BINDING_SHAPES:
+            if pattern.search(raw):
+                findings.append(
+                    Finding(
+                        scanner="skill_form",
+                        rule="skill-form/environment-binding",
+                        path=relpath,
+                        line=lineno,
+                        message=(
+                            "environment-binding shape in a skill (content withheld)"
+                        ),
+                    )
+                )
+                break
         for rule, pattern in DATE_RULES:
             if pattern.search(line):
                 findings.append(
@@ -213,7 +239,8 @@ SCANNER = Scanner(
     name="skill_form",
     description=(
         "skill files state the present only: no dates, changelog "
-        "headings, superseded-rule language, or provenance tags"
+        "headings, superseded-rule language, provenance tags, or "
+        "environment-binding shapes"
     ),
     run=scan,
 )

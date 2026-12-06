@@ -25,6 +25,7 @@ Every sentence in the file serves the skill's next user performing the work. Con
 - **Provenance tags.** No attribution marker rides on a rule — no Basis tag, no source label, no ruling credit. A rule stands on its statement; its evidence lives outside the file (§4).
 - **Trial and build narrative.** What was tried, what a specimen showed, and how a build went are the commissioning program's record, not the skill's content.
 - **Project- and specimen-specific content.** Named projects, decks, filings, and one-off specimens never appear as examples carrying rules. An example is generic or it is a pointer to the record that holds the specific case.
+- **Environment-specific bindings.** A skill names capabilities only: no connector, platform, or service named for one environment, no tool names of one harness, and no reference to any discovery mechanism. Where a skill speaks of connectors, the text states what the connector must do, in generic form; the binding to a concrete environment lives with that environment, never in the skill.
 - **Scaffolding.** Intake forms for a single build, one program's thresholds restated as universals, and instructions to a past process (a migration, a cleanup) all expire with their occasion and are removed with it.
 
 ## 4. Update discipline
@@ -37,7 +38,7 @@ Every sentence in the file serves the skill's next user performing the work. Con
 
 ## 5. Verification
 
-- The skill-form scanner in the gate is the mechanical leg: it flags dates, changelog headings, superseded-rule language, and provenance tags across the skills tree, and the tree passes clean.
+- The skill-form scanner in the gate is the mechanical leg: it flags dates, changelog headings, superseded-rule language, provenance tags, and environment-binding shapes — one environment's tool names and platform-connector labels — across the skills tree, and the tree passes clean.
 - The judgment leg is a read-through against §2: every component present, every rule stated as a requirement, no sentence whose reader is the author's past self.
 - A revision is verified against the tree it lands in, not its own file alone: a form defect in a sibling skill the revision touches is cured in the same pass or named as standing residue with its owner.
 

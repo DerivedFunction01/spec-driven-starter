@@ -58,14 +58,33 @@ class SkillFormScannerTests(unittest.TestCase):
         for text in specimens:
             with self.subTest(text=text):
                 findings = self.scan_tree({"skills/demo/SKILL.md": text})
-                self.assertEqual(
-                    rules(findings), ["skill-form/superseded-language"]
-                )
+                self.assertEqual(rules(findings), ["skill-form/superseded-language"])
 
     def test_provenance_tag_fails(self):
         text = "The gate runs before landing. Basis: external evidence.\n"
         findings = self.scan_tree({"skills/demo/SKILL.md": text})
         self.assertEqual(rules(findings), ["skill-form/provenance-tag"])
+
+    def test_tool_name_shape_fails(self):
+        text = "- Use `muse.connector_search` to find connectors.\n"
+        findings = self.scan_tree({"skills/demo/SKILL.md": text})
+        self.assertEqual(rules(findings), ["skill-form/environment-binding"])
+        self.assertEqual(findings[0].line, 1)
+
+    def test_platform_connector_label_fails(self):
+        text = "- Acme Slides (platform connector) imports a deck.\n"
+        findings = self.scan_tree({"skills/demo/SKILL.md": text})
+        self.assertEqual(rules(findings), ["skill-form/environment-binding"])
+
+    def test_generic_connector_template_passes(self):
+        text = (
+            "- A slides-delivery capability imports a finished "
+            "deck into a slides service.\n"
+            "- For anything else, set up a maintained API or MCP "
+            "server as a custom connector, or build one.\n"
+        )
+        findings = self.scan_tree({"skills/demo/SKILL.md": text})
+        self.assertEqual(findings, [])
 
     def test_clean_skill_passes(self):
         text = (

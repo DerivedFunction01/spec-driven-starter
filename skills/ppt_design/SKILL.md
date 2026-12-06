@@ -141,4 +141,4 @@ Both profiles:
 
 ## 14. Connectors
 
-- Google Slides (platform connector) delivers/imports a finished deck for Google Slides; Vercel (platform connector) hosts an HTML deck at a live URL. Use platform connector/skill discovery for others; if nothing fits, find a maintained API or MCP server on the web and set it up as a custom connector, or build one.
+- A slides-delivery capability delivers or imports a finished deck into a slides service; a hosting capability hosts an HTML deck at a live URL. For anything else, find a maintained API or MCP server and set it up as a custom connector, or build one.
