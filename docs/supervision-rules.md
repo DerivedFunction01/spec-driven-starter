@@ -852,6 +852,16 @@ disposition and self-verifies it inside the population it
 was charged over, and a charge proved against one scope
 discharges nothing outside it.
 
+The passage presumes the workhorse machinery — the
+trimmer, its cap, and the self-verifying discharge — and
+states two forms. Machinery-present: the enforcement
+sentences bind as stated. Machinery-absent, in an external
+environment that carries none of it: the enforcement
+sentences bind vacuously, and the grouping principle
+stands as the discipline's statement without an
+enforcement claim behind it. The same text is correct in
+both worlds.
+
 Prerequisites are data, not prose. Every step carries a
 machine-readable block declaring the todos it mints and
 the prerequisites those todos carry — todo ids anywhere
