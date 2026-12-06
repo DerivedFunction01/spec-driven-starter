@@ -14,7 +14,8 @@ package integrity, shape-id uniqueness, title presence and uniqueness,
 theme fonts and colours as recorded on the slides, geometry against the
 slide bounds, deck hygiene, leftover markup, notes form, alt text and
 reading order for distributed decks, the native-chart defect subset,
-density counts, and coverage against a plan's title list.
+SVG raster fallbacks, density counts, and coverage against a plan's
+title list.
 
 Boundary: this script carries the file legs only. It never judges text
 fit, overflow, contrast on a render, or legibility, because those are
@@ -56,6 +57,8 @@ import re
 import sys
 import zipfile
 from xml.etree import ElementTree as ET
+
+from svg_fallback import check_svg_fallbacks
 
 NS = {
     "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
@@ -425,6 +428,7 @@ def main(argv):
         if re.search(r"ppt/(slides|notesSlides|slideLayouts|slideMasters)/", part):
             check_shape_ids(part, roots[part], rep)
     check_charts(names, roots, rep)
+    check_svg_fallbacks(names, roots, rep, zf, q, resolve_target)
 
     titles = []
     text_hashes = {}
