@@ -2,12 +2,19 @@
 
 Plans live in the plans directory the repo's registration
 names, one file per plan, named with a date prefix and a slug. Copy
-this skeleton.
+this skeleton. A plan without its Formation declaration is
+unfinished, in the same form as the parallelization ruling
+(`../supervision-rules.md`, Plan shape and fan-out).
 
 ```text
 # <Title>
 
 Status: draft
+
+## Formation
+<The plan's formation groups by intent, the shared
+worktree each group builds in, and the branch and
+worktree population the plan will stand at.>
 
 ## Objective
 <One paragraph: the outcome, not the activity.>

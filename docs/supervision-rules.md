@@ -824,6 +824,34 @@ manufacture composition collisions at landing; a
 formation that outgrows its group's bound splits by
 file-set, not by row.
 
+**Branch and worktree populations.** The bound is a
+continuous condition, not only a formation-time decision:
+a repo's branch and worktree population stays small, so
+every branch standing can be named with its intent, its
+base, and its landing path, and work of one intent —
+features, probes, and edits of similar intent — shares
+one worktree and one branch. A population past that
+accountability is the harm the bound exists to end: with
+hundreds standing, no one can say which to merge, which
+to keep, or how to reconcile, and stale work rides the
+uncertainty to main, merged not on its merits but because
+an exception let it be kept past its expiry. The
+trimmer's cap is the enforcement of the bound, and its
+drops are by design, not a malfunction: a dropped branch
+that seemed important is the discipline working, and the
+defect in such an event is the population that made the
+branch unaccountable, never the drop. Preservation is by
+landing — merge to main, or the archive grace form for a
+named restore — never by lingering: a branch that was
+never landed has no preservation claim, because importance
+is proven by landing and lingering is not evidence. No
+exception holds a branch past its expiry. Enforcement
+acts within the scope its charge was proved against — the
+guarded-discharge form: the trimmer executes its
+disposition and self-verifies it inside the population it
+was charged over, and a charge proved against one scope
+discharges nothing outside it.
+
 Prerequisites are data, not prose. Every step carries a
 machine-readable block declaring the todos it mints and
 the prerequisites those todos carry — todo ids anywhere
