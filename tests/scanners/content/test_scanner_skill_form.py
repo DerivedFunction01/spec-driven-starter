@@ -76,6 +76,26 @@ class SkillFormScannerTests(unittest.TestCase):
         findings = self.scan_tree({"skills/demo/SKILL.md": text})
         self.assertEqual(rules(findings), ["skill-form/environment-binding"])
 
+    def test_platform_name_in_skill_fails(self):
+        text = "- The Claude agent runs the gate before landing.\n"
+        findings = self.scan_tree({"skills/demo/SKILL.md": text})
+        self.assertEqual(rules(findings), ["skill-form/environment-binding"])
+
+    def test_platform_name_in_docs_fails(self):
+        text = "Horizons measured on Gemini put the cap higher.\n"
+        findings = self.scan_tree({"docs/register.md": text})
+        self.assertEqual(rules(findings), ["skill-form/environment-binding"])
+
+    def test_binding_home_path_passes(self):
+        text = "# Bindings\n\n- Claude reads a file with this tool.\n"
+        findings = self.scan_tree({"docs/harness/bindings.md": text})
+        self.assertEqual(findings, [])
+
+    def test_generic_docs_pass(self):
+        text = "Horizons for frontier models run 50 to 110 minutes.\n"
+        findings = self.scan_tree({"docs/register.md": text})
+        self.assertEqual(findings, [])
+
     def test_generic_connector_template_passes(self):
         text = (
             "- A slides-delivery capability imports a finished "

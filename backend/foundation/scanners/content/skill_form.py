@@ -66,16 +66,23 @@ PROVENANCE_TAG_RES: tuple[re.Pattern[str], ...] = (
     re.compile(r"\(\s*Basis\s*:"),
 )
 
-# Environment-binding shapes: one environment's tool names
-# and platform-connector label. This leg reads raw lines,
-# not code-masked ones: the shapes live in code spans.
+# Environment-binding shapes: one environment's tool names,
+# platform-connector label, and platform/agent/vendor names.
+# This leg reads raw lines: the shapes live in code spans.
 BINDING_SHAPES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("tool-name", re.compile(r"\bmuse\.[a-z][a-z0-9_]*")),
     (
         "platform-connector label",
         re.compile(r"\(\s*platform connector\s*\)", re.IGNORECASE),
     ),
+    (
+        "platform name",
+        re.compile(r"\b(?:Claude|Cursor|Gemini|Codex|ChatGPT|Copilot|MiniMax)\b"),
+    ),
 )
+
+DOCS_DIR = "docs"
+BINDING_HOME_PART = "harness"
 
 
 # The population is skill prose only; code and config are out
@@ -87,6 +94,20 @@ def population(root: Path) -> list[Path]:
     if not base.is_dir():
         return []
     return walk_files(base, (DOC_SUFFIX,))
+
+
+def binding_population(root: Path) -> list[Path]:
+    """Skills and docs prose, binding homes excluded by path."""
+    files: list[Path] = []
+    for dirname in (SKILLS_DIR, DOCS_DIR):
+        base = root / dirname
+        if not base.is_dir():
+            continue
+        for path in walk_files(base, (DOC_SUFFIX,)):
+            if BINDING_HOME_PART in path.relative_to(root).parts:
+                continue
+            files.append(path)
+    return files
 
 
 def _find_span_close(line: str, start: int, run: int) -> int | None:
@@ -150,23 +171,7 @@ def _mask_doc_lines(text: str) -> list[str]:
 def _scan_file(root: Path, path: Path, text: str) -> list[Finding]:
     relpath = rel(root, path)
     findings: list[Finding] = []
-    raw_lines = text.splitlines()
     for lineno, line in enumerate(_mask_doc_lines(text), start=1):
-        raw = raw_lines[lineno - 1] if lineno <= len(raw_lines) else ""
-        for _shape, pattern in BINDING_SHAPES:
-            if pattern.search(raw):
-                findings.append(
-                    Finding(
-                        scanner="skill_form",
-                        rule="skill-form/environment-binding",
-                        path=relpath,
-                        line=lineno,
-                        message=(
-                            "environment-binding shape in a skill (content withheld)"
-                        ),
-                    )
-                )
-                break
         for rule, pattern in DATE_RULES:
             if pattern.search(line):
                 findings.append(
@@ -225,6 +230,25 @@ def _read_text(path: Path) -> str | None:
         return None
 
 
+def _scan_binding_file(root: Path, path: Path, text: str) -> list[Finding]:
+    relpath = rel(root, path)
+    findings: list[Finding] = []
+    for lineno, line in enumerate(text.splitlines(), start=1):
+        if any(pattern.search(line) for _shape, pattern in BINDING_SHAPES):
+            findings.append(
+                Finding(
+                    scanner="skill_form",
+                    rule="skill-form/environment-binding",
+                    path=relpath,
+                    line=lineno,
+                    message=(
+                        "environment-binding shape in a skill or doc (content withheld)"
+                    ),
+                )
+            )
+    return findings
+
+
 def scan(root: Path) -> list[Finding]:
     findings: list[Finding] = []
     for path in population(root):
@@ -232,6 +256,11 @@ def scan(root: Path) -> list[Finding]:
         if text is None:
             continue
         findings.extend(_scan_file(root, path, text))
+    for path in binding_population(root):
+        text = _read_text(path)
+        if text is None:
+            continue
+        findings.extend(_scan_binding_file(root, path, text))
     return findings
 
 
@@ -239,8 +268,8 @@ SCANNER = Scanner(
     name="skill_form",
     description=(
         "skill files state the present only: no dates, changelog "
-        "headings, superseded-rule language, provenance tags, or "
-        "environment-binding shapes"
+        "headings, superseded-rule language, or provenance tags; "
+        "skills and docs carry no environment-binding shapes"
     ),
     run=scan,
 )
