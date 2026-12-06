@@ -1,37 +1,8 @@
 """Root validation gate: ruff format, ruff lint, policy scanners, pytest.
 
-One command, the same for every harness (run from the repo root):
-
-  python3 check.py              # format check, lint, scanners, targeted pytest
-  python3 check.py --all        # same, but the full test suite
-  python3 check.py --fast       # format check, lint, scanners (skips tests)
-  python3 check.py --scan       # policy scanners only
-  python3 check.py --test       # pytest only (targeted; full with --all)
-  python3 check.py --fix        # apply ruff formatting + safe lint fixes
-  python3 check.py --workers 4  # pytest-xdist workers (default 2)
-  python3 check.py --explain    # print the test-targeting decisions
-  python3 check.py <path> ...   # explicit pytest path(s), full static legs
-
-The gate runs under the repo venv (var/venv). If invoked with any
-other interpreter it re-executes itself with the venv python; if the
-venv does not exist it prints the init_venv.py instruction and exits
-2. Build it with:  python3 init_venv.py
-
-Targeted pytest (default mode): changed Python files (git status,
-untracked included) map to their mirror tests under tests/ (flat,
-or grouped by subject under tests/served/ and tests/platform/);
-changes to the scanners/checks harness, check.py, init_venv.py, or
-pyproject.toml pull in the whole suite. When targeting is impossible
-(git unavailable), the gate runs the full suite; a clean tree runs
-no tests and exits 0.
-
-Contract-surface scoping: a change to API.md or anything under
-spec/ is a shared-contract change — the gate runs the whole suite
-and says so, because every surface consuming the contract is in
-scope even when only one file moved. Test-isolation proof: when
-tests run, the gate hashes the real state files under var/ (the
-venv excluded) before and after the suite; any difference fails
-the gate even when every test passes.
+One command, the same for every harness, run from the repo
+root; the gate re-executes itself under the repo venv.
+Modes and targeting are the flags in main() below.
 """
 
 from __future__ import annotations
@@ -50,14 +21,14 @@ DEFAULT_WORKERS = 2
 RUFF_TARGETS = ["backend", "check.py", "init_venv.py"]
 TESTS_ROOT = "tests"
 
-# Changes under any of these paths mean "the harness itself
-# changed": run the whole suite rather than mirror-mapping.
+# The mapper itself, the environment definition, and the gate
+# orchestration escalate to the whole suite. Verdict machinery
+# maps to its own subtree: the scan leg is always whole-tree.
 HARNESS_PREFIXES = (
-    "backend/foundation/scanners/",
-    "backend/foundation/checks/",
     "check.py",
     "init_venv.py",
     "pyproject.toml",
+    "backend/foundation/checks/runner.py",
 )
 
 # Changes under any of these paths change the shared contract:

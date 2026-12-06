@@ -44,9 +44,11 @@ class ProseLengthScannerTests(unittest.TestCase):
         text = "x = 1  # a\ny = 2  # b\nz = 3  # c\nw = 4  # d\n"
         self.assertEqual(scan_text(text), [])
 
-    def test_check_py_module_docstring_is_exempt(self):
+    def test_check_py_module_docstring_over_cap_is_a_finding(self):
         text = '"""One.\n\nTwo.\nThree.\nFour.\nFive.\nSix.\n"""\n'
-        self.assertEqual(scan_text(text, relpath="check.py"), [])
+        findings = scan_text(text, relpath="check.py")
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0].rule, "prose_length/module-docstring")
 
 
 class ProseLengthScriptTests(unittest.TestCase):

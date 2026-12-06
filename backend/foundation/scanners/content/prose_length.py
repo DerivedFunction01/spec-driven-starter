@@ -33,7 +33,6 @@ SCRIPT_EXCLUDED_TREES = ("flavors",)
 
 # path -> reason its module docstring is exempt from the cap.
 EXEMPT: dict[str, str] = {
-    "check.py": "module docstring is the gate's --help text",
     "tools/apply_flavor.py": "module docstring is the CLI usage text",
 }
 
