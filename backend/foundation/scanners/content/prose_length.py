@@ -36,11 +36,9 @@ EXEMPT: dict[str, str] = {
     "tools/apply_flavor.py": "module docstring is the CLI usage text",
 }
 
-TEST_PREFIX = "tests/"
-
 
 def _is_test(relpath: str) -> bool:
-    return relpath.startswith(TEST_PREFIX)
+    return "tests" in relpath.split("/")
 
 
 def _content_lines(source_lines: list[str], start: int, end: int) -> int:
