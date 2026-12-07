@@ -3,7 +3,11 @@
 The layout authority for the sample domain. A real project
 rewrites this file for its own domain, keeping the structure:
 organizing principle, the tree, the import rule, the seams, and
-the warrant for each rule.
+the warrant for each rule. A project with two tracks whose
+fundamentals are read independently may split the file per
+track — `fundamentals-<track>.md` beside it in `docs/`, each
+half keeping the structure — in place of the single file; the
+split is a named form, not a local invention.
 
 ## Organizing principle: group by intent
 
