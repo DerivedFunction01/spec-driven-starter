@@ -117,7 +117,7 @@ standing; with no list, it reports nothing.
 | path_discipline | climbs to a root, cwd-derived roots, and home-anchored literal roots occur only inside a paths module or under a declaration carried in the scanner's data; a declaration whose file lost the pattern fails as stale; a hardcoded PATH assignment literal in tracked shell is a finding — scripts source the tree's one environment anchor |
 | writer_uniqueness | writes that truncate a state-shaped target and hand-rolled stage-then-rename sequences occur only at the designated writer home or under a declared seam; a seam whose file lost the pattern fails as stale |
 | adapter_mirror | every class implementing the store protocol defines the protocol's whole method set, which the scanner reads from the protocol class itself; the population is every module in the adapter tier, derived from the tree — no module is declared; partial implementations need an allowlist entry, and an entry covering a class that now mirrors fully fails as stale |
-| folder_density | no folder over the direct-child file cap the scanner's constant sets — every folder and every tracked file of any kind counts by default, with no coverage register; the band below the cap lists on every run as a notice, and a band folder grown past its committed `HEAD` count is a finding. Compliance is achieved by grouping: a family that would push a folder over the cap gets its own grouped home along the module's real seams. The band is a warning state on the way to a grouping, never a steady state to park in; scattering a family's files across folders to stay under a count is the same workaround under another shape — a parked band folder and a scattered placement are both findings in substance, cured by grouping, not by placement |
+| folder_density | no folder over the direct-child file cap the scanner's constant sets — every folder and every tracked file counts by default, with no coverage register; the band below the cap lists on every run as a notice, and a band folder grown past its committed `HEAD` count is a finding. Compliance is by grouping along the module's real seams, never by scattering a family across folders or parking in the band — both are findings in substance |
 
 Portability exceptions: only files named in the scanner's
 `EXCEPTION_FILES` registry may carry a directive line naming
@@ -165,11 +165,10 @@ see:
   furniture is present (title, landmarks, status region), the
   viewport is declared, no fixed width overflows a 320 px
   viewport, and every declared text color meets the contrast
-  floor against the page background. A project with themes
-  runs the same contrast computation per theme over its token
-  pairs. This net is also the automated leg of the
-  accessibility rule — a regression net, never an
-  accessibility verdict (fundamentals, accessibility target).
+  floor against the page background; a project with themes
+  runs the same computation per theme over its token pairs.
+  The net is a regression net, never an accessibility
+  verdict (fundamentals, accessibility target).
 - **Route-coverage enrollment** — the `route_coverage`
   scanner above, exercised as a net: enrollment in
   `spec/route-coverage.md` names the check that exercises
@@ -200,17 +199,17 @@ not run.
   requires the port free before the run and again after it
   — a port still bound at the end is a teardown failure.
   With `--sha`, HEAD and the tracked tree must match the
-  named commit before a leg measures anything: a verdict
-  names the tree it was measured on. Families: `qa` (the
-  legs below) and `app` (the project's own surface specs).
+  named commit before a leg measures anything. Families:
+  `qa` (the legs below) and `app` (the project's own
+  surface specs).
 - **The census.** `tests/e2e/surface-routes.ts` enrolls
   every user-facing route — its pattern, the concrete
   seeded path the legs drive, whether it renders, and the
   navigation landmarks it carries. The legs iterate the
   census and nothing else. A route joins when it is built,
   not after it breaks; a route that cannot yet pass is
-  enrolled with its measured failure recorded beside it,
-  and the record carries the defect without excusing it.
+  enrolled with its measured failure recorded beside it —
+  the record carries the defect without excusing it.
 - **Axe leg** (`qa-axe.spec.ts`) — the rendered
   accessibility verdict above the static floor: axe-core
   under the WCAG 2.2 AA tag set over the census, at the
@@ -240,13 +239,9 @@ not run.
   between consecutive blocks against the surface's
   section-gap token, at the contract widths and in every
   appearance mode. A seam below the token is a failure,
-  reported per route and width, never pooled. The geometry
-  leg does not cover this space: a flush seam overflows,
-  obscures, and truncates nothing, so a page whose sections
-  sit directly against each other passes every other leg —
-  the ruler exists because a settings page shipped in
-  exactly that state and only an owner's screenshot caught
-  it.
+  reported per route and width, never pooled. No other leg
+  covers this space: a flush seam overflows, obscures, and
+  truncates nothing.
 - **Page-growth ruler** — for every covered control on a
   census route (editors, pickers, and filter/facet
   panels), the document height
@@ -262,11 +257,8 @@ not run.
   a page may extend the scrollable area and still pass,
   because its growth rides the overlay, not the flow.
   Reported per route, width, and control, never pooled.
-  The geometry and block-separation legs do not cover
-  this space: an inline fold overflows nothing, obscures
-  nothing, and keeps a lawful gap from its neighbours —
-  it only lengthens the page, which is the defect this
-  ruler exists to catch.
+  No other leg covers this space: an inline fold only
+  lengthens the page.
 - **Dead-click sweep** (`qa-dead-click.spec.ts`) — every
   visible, enabled control in each route's declared
   landmarks is clicked for real, and a click counts only on
@@ -325,15 +317,14 @@ is the first row, not a pass.
 
 Test fakes are built from real captured payloads, preserving
 production structure — labelled pairs, grouped and composite
-fields, empty and missing members. A simplifying fake that
-flattens that structure is rejected: it can pass while the
-real shape fails. Each parser, join, and serializer keeps at
-least one production-shaped specimen (the sample's is
-`tests/fixtures/model-payload.json`, captured from the model
-builder over the sample store; `tests/platform/test_fixtures.py` pins
-the builder's output to its shape). Refresh the capture when
-the real shape is learned to have changed, in the same change
-that learns it.
+fields, empty and missing members; a simplifying fake that
+flattens that structure is rejected, because it can pass
+while the real shape fails. Each parser, join, and
+serializer keeps at least one production-shaped specimen
+(the sample's is `tests/fixtures/model-payload.json`;
+`tests/platform/test_fixtures.py` pins the builder's output
+to its shape). Refresh the capture in the same change that
+learns the real shape changed.
 
 ### External asset preflight
 
@@ -354,53 +345,49 @@ literal per line (blank lines and `#` comments ignored).
 Resolution: the file named by `STARTER_DENYLIST_FILE` wins —
 set but unreadable resolves to no list and does **not** fall
 back; otherwise the default `var/config/denylist.txt`
-applies when present. The convention is one per repo: that
-single env var and that single default path are the whole
-provisioning surface. A subsystem or component env alias
-naming its own list copy is a divergence to collapse, not
-a second form — every consumer in the repo resolves the
-same one list. The lists split by ground. The platform
-list belongs to the platform ground — the spec and the
-platform trees it grounds — and is homed there for
-platform trees; it is not a content tree's list. A
-repo-specific layer is provisioned for that repo's own
-gates, minimal and named per repo. Which ground a
-literal lives on follows the trees it must convict in:
-instance-shaped content — an instance's names, its
-issued identifiers — belongs to that instance's layer;
-the personal-identifying class (the owner's name,
-mailboxes) is enforced on every ground, carried in the
-shared ground where a tree inherits it and as a layer's
-named minimal content where it does not. Most other
-coverage duplicates the scanners, and the denylist's
-residual role in the generic form is exactly the
-personal-identifying class the shape scanners do not
-cover. The end state is the layered form, not one flat
-list applied to every tree.
+applies when present. That single env var and single
+default path are the whole provisioning surface: a
+subsystem or component env alias naming its own list copy
+is a divergence to collapse, not a second form.
+
+The lists split by ground. The platform list belongs to
+the platform ground — the spec and the platform trees it
+grounds — and is homed there; it is not a content tree's
+list. A repo-specific layer is provisioned for that
+repo's own gates, minimal and named per repo. Which
+ground a literal lives on follows the trees it must
+convict in: instance-shaped content — an instance's
+names, its issued identifiers — belongs to that
+instance's layer; the personal-identifying class (the
+owner's name, mailboxes) is enforced on every ground,
+carried in the shared ground where a tree inherits it
+and as a layer's named minimal content where it does
+not. Most other coverage duplicates the scanners; the
+denylist's residual role in the generic form is exactly
+the personal-identifying class the shape scanners do
+not cover. The end state is the layered form, not one
+flat list applied to every tree.
 
 A layer resolves beside the ground it layers:
 `denylist.repo.txt` next to the resolved ground file,
-unioned with the ground on read when present.
-Ground-only provisioning stays legitimate — a tree
-with no layer enforces the ground alone — and the
+unioned with the ground on read when present; a tree
+with no layer enforces the ground alone, and the
 ground's resolution semantics are unchanged by a
-layer's presence. A literal moving between ground and
-layer is verified by set equality: the union before
-and after the move is the same set, so no literal is
-lost or duplicated by a layering. Collapsing divergent lists takes their union
-as the interim content basis: no literal is dropped by a
-collapse, and a literal leaves a list only by a deliberate
-removal, never by convergence. A repo's own layer may
-allow its own instance name — the ban binds generic and
-platform trees against instance literals, not the
-instance's own home. With a list provisioned, every hit is
-an error finding: rule, path, line — the literal and the
-line's content are never printed, and the list file itself
-is never scanned. With no list, the scanner reports nothing
-and the gate is exactly as it would be without one. In
-conversion mode the denylist is provisioned from the
-predecessor's personal literals at conversion time (see
-`docs/conversion.md`).
+layer's presence. Collapsing divergent lists takes
+their union: no literal is dropped by a collapse, and
+a literal leaves a list only by deliberate removal,
+never by convergence; a literal moving between ground
+and layer is verified by set equality of the union
+before and after. A repo's own layer may allow its own
+instance name — the ban binds generic and platform
+trees against instance literals, not the instance's own
+home. With a list provisioned, every hit is an error
+finding: rule, path, line — the literal and the line's
+content are never printed, and the list file itself is
+never scanned. With no list, the scanner reports
+nothing. In conversion mode the denylist is provisioned
+from the predecessor's personal literals at conversion
+time (see `docs/conversion.md`).
 
 ## Repository-set provisioning
 

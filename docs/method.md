@@ -33,8 +33,7 @@ store the project keeps — regenerable, local-durable, or
 shared-production — because the class, not the mere existence
 of a database, decides what migration and backup machinery
 the project carries. The **conditional questions** are asked
-only when their trigger is in play; each names the starter
-material its yes answer activates:
+only when their trigger is in play:
 
 | Question (asked when the trigger is in play) | A yes activates |
 | --- | --- |
@@ -64,22 +63,20 @@ Every answer is recorded in the project's spec (the intake
 record in `templates/spec-template.md`), with its scope. A yes
 creates exactly the conditional sections, templates, and
 primitives it names — in that project, not in the starter's
-defaults. A no leaves no trace: no section, no rule, no
-placeholder. The questions are asked once, here or at
-conversion intake; a feature that later crosses a trigger
-re-opens the one question it crosses, recorded the same way.
+defaults; a no leaves no trace. The questions are asked once,
+here or at conversion intake; a feature that later crosses a
+trigger re-opens the one question it crosses.
 
 The conversation ends by generating the project's starting
 files from the recorded answers rather than handing over blank
-templates: for each template the starter ships (spec files,
-fundamentals, plan, and the conditional templates its yes
-answers activated), the generation prompt is the same shape —
-*from the intake record, draft this file: carry over every
-recorded answer verbatim where the template asks for it, mark
-each claim the record does not settle as an open question in
-the file's own format, and invent nothing the record does not
-contain.* A generated draft the record cannot support is a
-finding about the conversation, not a detail to improvise.
+templates: for each template the starter ships, the generation
+prompt is the same shape — *from the intake record, draft this
+file: carry over every recorded answer verbatim where the
+template asks for it, mark each claim the record does not
+settle as an open question in the file's own format, and
+invent nothing the record does not contain.* A generated draft
+the record cannot support is a finding about the conversation,
+not a detail to improvise.
 
 Conversion projects run the counterpart intake in
 `docs/conversion.md`; the conditional questions and the
@@ -134,16 +131,18 @@ extracting a conversion's spec.
 
 The spec is many small files behind an index (`SPEC.md`) that
 carries no content of its own. No spec file grows past the
-gate's length cap; material that outgrows a file gets its own file and a
-row in the index map. Section numbering, once published, is
-stable: amendments keep numbering, date themselves, and cite the
-ruling or evidence behind them. A behavior change amends the spec
-in the same change that implements it. Tracked documents state
-the present: when a consolidation pass finds an amendment whose
-substance has been stable, it folds into the body it amends and
-its dated layer retires to the change history. The exception is
-named, not discovered — a versioned contract's amendment record
-keeps its layers, because there the layering is the discipline.
+gate's length cap; material that outgrows a file gets its own
+file and a row in the index map. Section numbering, once
+published, is stable: amendments keep numbering, date
+themselves, and cite the ruling or evidence behind them. A
+behavior change amends the spec in the same change that
+implements it. Tracked documents state the present (the rule's
+full form is in the fundamentals): when a consolidation pass
+finds an amendment whose substance has been stable, it folds
+into the body it amends and its dated layer retires to the
+change history. The exception is named, not discovered — a
+versioned contract's amendment record keeps its layers,
+because there the layering is the discipline.
 
 ## 2. Split tracks, join them at one seam
 
@@ -255,10 +254,9 @@ note in the portion's plan todo, with the deployed commit.
 exists, it runs a fake persona against fake served data, and
 every control on it is functional against the fake — it
 navigates, filters, saves, and refuses exactly as the real
-surface does, against the fake's data. An inert control on a
-demo is a defect of the demo, not a simplification: a demo
-that cannot be driven proves nothing about the surface it
-stands for.
+surface does. An inert control on a demo is a defect of the
+demo, not a simplification: a demo that cannot be driven
+proves nothing about the surface it stands for.
 
 ## Study pattern
 
@@ -316,13 +314,12 @@ typecheck and unit tests run in-tree, in the lane. Merges into
 the main branch stay serial, ancestry-checked, with the full
 gate per merge. Ship by SHA, and verify the ancestry first:
 before merging a batch, list the commits since the gated tip
-(`git log <gated-tip>..<merge-SHA>`) and read the list — a
-lane may have stacked a commit under the merge SHA, and
-merging by that SHA freezes the batch against later commits
-but does not exclude commits already stacked under it. Check
-the ancestry, then merge. Lanes never commit to the shared branch; the
-coordinating agent gates, commits, and verifies. Record: the
-bundle's todo files, one per lane step.
+(`git log <gated-tip>..<merge-SHA>`) and read the list —
+merging by SHA freezes the batch against later commits but
+does not exclude commits a lane already stacked under it.
+Check the ancestry, then merge. Lanes never commit to the
+shared branch; the coordinating agent gates, commits, and
+verifies. Record: the bundle's todo files, one per lane step.
 
 ## Parallel by default
 

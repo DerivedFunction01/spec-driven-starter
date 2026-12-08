@@ -77,13 +77,12 @@ abstract — starts at boot, restarts on failure,
 health-probed by the keeper — so a non-systemd host supplies
 its own renderer behind the same ladder semantics. A
 successful restore is routine and silent; only ladder
-failure surfaces to the operator.
-The ladder's verdict is supervision itself: an answering
-port alone never counts as recovered — the responder must
-be the supervised unit's own process, and a foreign process
-holding the port fails loud rather than being raced. The
-health probe bounds the whole read under a hard budget, so
-a wedged service (headers sent, body stalled) cannot hang
+failure surfaces to the operator. The ladder's verdict is
+supervision itself: an answering port alone never counts as
+recovered — the responder must be the supervised unit's own
+process, and a foreign process holding the port fails loud
+rather than being raced. The health probe bounds the whole
+read under a hard budget, so a wedged service cannot hang
 the watchdog itself. Repair shapes are distinct: unit-absent
 is installed and *started* on a long restore window (a fresh
 unit's first start may sweep before the port binds), a
@@ -188,13 +187,11 @@ answer; nothing there binds a project whose answer is no.
   carrying the starter UI kit (`ui-kit/`), the floors are
   mechanism, not prose: the kit's contrast gate
   (`ui-kit/tools/verify-contrast.mjs`) auto-enumerates the
-  pairs from the token file — text on surfaces, tints, and
-  solids; focus and control boundaries; component mix
-  states — and fails the check on any miss, and the rendered
-  legs (`docs/checks.md`) measure the built page over the
-  surface census. This paragraph states the principle; a
-  kit project's compliance claim cites the gate's pair
-  counts and the legs' verdicts, not the paragraph.
+  pairs from the token file and fails the check on any miss,
+  and the rendered legs (`docs/checks.md`) measure the built
+  page over the surface census; a kit project's compliance
+  claim cites the gate's pair counts and the legs' verdicts,
+  not this paragraph.
 
 ### Words and work
 
@@ -235,12 +232,10 @@ answer; nothing there binds a project whose answer is no.
   finished plans, run logs, dated logs, and audit and gate
   records keep their form and their dates, and stand
   outside this rule. Enforcement is a scanner in each
-  repo's gate, on by default, whose population is the
-  repo's tracked living documents and tracked code — prose,
-  comments and docstrings, and config-file comments —
-  derived from the tree itself; archive paths are excluded by
-  directory convention only, never by a register of exempt
-  files.
+  repo's gate, on by default, over the repo's tracked
+  living documents and code, derived from the tree itself;
+  archive paths are excluded by directory convention only,
+  never by a register of exempt files.
 - **Nothing builds from a wish.** A wish states an outcome
   without rules; a spec states the rules, constraints, edge
   cases, and failure paths, and names its decisions. A wish
@@ -271,12 +266,11 @@ answer; nothing there binds a project whose answer is no.
   SHA, and transport branches are deleted from origin
   when the work is done. Untracked provisioned material —
   keys, denylists, kit files — never rides a branch; it
-  moves on the upload and plant channel, as provisioned
-  material always does. Grouped changes share one
-  worktree, one branch, and its transport rather than an
-  archive per change, and every run record stamps the
-  transport kind used, so a bundle fallback is a counted
-  event, not a habit.
+  moves on the upload and plant channel. Grouped changes
+  share one worktree, one branch, and its transport
+  rather than an archive per change, and every run record
+  stamps the transport kind used, so a bundle fallback is
+  a counted event, not a habit.
 - **The cap is a backstop.** A file approaching its size
   cap is already a defect, not a file with room left: the
   cap exists to catch a decomposition that was missed, not
