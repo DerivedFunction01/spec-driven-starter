@@ -70,6 +70,17 @@ def _scan_file(root: Path, path: Path) -> list[Finding]:
     findings: list[Finding] = []
     for module, line in _imported_modules(tree, parts):
         mod_parts = module.split(".")
+        if mod_parts[0] == "tests":
+            findings.append(
+                Finding(
+                    scanner="layers",
+                    rule="layers/import-ranks",
+                    path=rel(root, path),
+                    line=line,
+                    message="production code must not import tests",
+                )
+            )
+            continue
         if mod_parts[0] != "backend" or len(mod_parts) < 2:
             continue  # stdlib / third-party: not the matrix's business
         target_tier = mod_parts[1]

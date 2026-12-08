@@ -36,6 +36,13 @@ class LayersScannerTests(unittest.TestCase):
             write(tmp, "backend/domain/rules.py", "from ..services import model\n")
             self.assertEqual(len(scan(Path(tmp))), 1)
 
+    def test_production_importing_tests_is_a_finding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, "backend/services/model.py", "import tests.fixtures.data\n")
+            findings = scan(Path(tmp))
+            self.assertEqual(len(findings), 1)
+            self.assertEqual(findings[0].rule, "layers/import-ranks")
+
     def test_stdlib_imports_are_ignored(self):
         with tempfile.TemporaryDirectory() as tmp:
             write(tmp, "backend/domain/rules.py", "import os\nimport json\n")
