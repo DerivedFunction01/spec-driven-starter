@@ -344,7 +344,10 @@ or a promise.
 - **Result-preserving performance work** — an improvement that
   preserves results needs no separate approval: identical
   output is its proof burden, and output that differs makes it
-  a behavior change, ruled as one. The work runs as a named
+  a behavior change, ruled as one. The proof is read on a drawn
+  sample sized to the claim; a byte-for-byte comparison over
+  the full output set runs only when the user stated it for
+  that work, never as a default. The work runs as a named
   pass (see `docs/method.md`, post-landing passes): profile
   first, one variable at a time, identical output and the
   measured gain proven in that order. An unmeasured speedup

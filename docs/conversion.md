@@ -128,9 +128,12 @@ dossier is the evidence the spec files cite.
 
 Each implementation step verifies result preservation against
 the golden fixtures: byte-identical, or every diff enumerated
-and explained. A deliberate behavior change lands only with its
-spec amendment in the same change, citing its change ruling
-from the extraction. In conversion mode the gate staying green
+and explained. The fixture set is the drawn sample for the
+claim; parity read over a whole corpus instead of the fixtures
+follows the same bound — a full-set run only when the user
+stated it for that work. A deliberate behavior change lands
+only with its spec amendment in the same change, citing its
+change ruling from the extraction. In conversion mode the gate staying green
 is necessary, not sufficient — a green gate with an unexplained
 fixture diff is a failed step.
 
