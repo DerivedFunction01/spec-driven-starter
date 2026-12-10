@@ -1092,6 +1092,160 @@ owning lane; dispatch holds at saturation; idle capacity
 is surfaced to staffing. Diagnosis is the runner's,
 automatic — no venue's state waits on a manual check.
 
+A job is schedulable only in its declared form — the
+job-form contract. Before dispatch the job's manifest
+declares its footprint in the countable terms above
+(workers × (the library base at its stamped caps + the
+per-connection pools at their stamped thread counts) +
+a controller and subprocess allowance), its memory and
+pid claims, its wall-time, its payload partitioning
+verdict, and its progress contract. A job with no
+declaration, or a declaration the venue cannot check,
+is refused at preflight; where a default exists the
+venue injects it at admission and stamps the record
+with the basis. A subprocess or job form carrying no
+timeout is not a form. Legacy forms that predate the
+contract are frozen in a closed allow-list that only
+shrinks; a new job takes no entry on it. No-venue: the
+declaration is the local job's own header, checked by
+the same preflight against the local machine's budget.
+
+A properly formed job runs at most 45–60 minutes. A job
+whose declared wall-time exceeds that ceiling
+decomposes into checkpointed steps of at most the
+ceiling each, resumable from the last committed step,
+or carries a named long-duration justification in its
+header. The progress contract binds at every duration:
+a heartbeat, a monotonic progress counter committed
+with the effects it counts, a terminal record, and the
+declared outputs pulled at cadence during the run, with
+progress checkpoints landing at least every supervision
+interval. Liveness alone is not progress: a heartbeat
+that advances while the counter stands still is a
+wedged run, and a stale record over an advancing
+counter is a collector defect, never a kill.
+
+A venue refuses a re-fire whose identity matches a
+convicted failure. A run's identity is its fingerprint:
+a hash over the job's name, its payload hash, its
+normalized arguments, its input-manifest hash, and its
+interpreter and environment hash — venue, caller,
+timestamps, and run identifiers excluded, so a change
+of venue is a condition change, never a code change.
+Near-identity counts in two tiers: a payload differing
+only in formatting, comments, or whitespace is the same
+run; a changed payload failing with the same failure
+signature (error class, failing identifiers, and the
+setup-versus-assertion class) counts toward the same
+conviction at a higher threshold. Only executed failures
+convict: a fire that died before execution — in
+transport, dispatch, or admission — carries no verdict
+against the code and counts toward the venue or channel
+breaker instead. Conviction thresholds are configuration
+values with defaults: two consecutive executed failures
+with the same failure signature, three executed failures
+in total for one fingerprint, or aggregate venue
+wall-time on one fingerprint reaching three times its
+declared single-run duration. A re-proof inside one
+fire is part of that fire and never counts as a re-fire.
+
+A refusal is a circuit breaker, not a ban, and it
+carries no long realization window. It unlocks
+immediately on evidence of material change: the
+fingerprint changes; the job's header names an
+inter-fire change addressing the failure signature; or
+one half-open probe fires under changed conditions — a
+new lease generation or session, a different venue, a
+fresh venue classification of advancing or idle after
+saturation has cleared, or a reduced-scope probe form.
+Where no change evidence exists, the pure time fallback
+is one hour, one job-length bound. An explicit override
+with a reason and an expiry is journaled and counted,
+never silent and never renewed without a new reason. On
+conviction the diagnosis obligation attaches: the
+refusing record names the failure signature as the
+code's defect, and the owning lane's next act is
+diagnosis and cure, not a re-fire request.
+
+An unknown run state is a state with a deadline, never
+a parking place. Detection starts a clock stamped on
+the record: one supervision interval of stamp-and-spare
+with an active re-probe (process alive, counter moved,
+output grown), then a decision on the best evidence
+standing — write off and re-fire under changed
+conditions, or extend once with a new explicit
+deadline. An item may spend at most two such windows
+unknown in its life; past that it is written off to a
+dead-letter list for review off the critical path, and
+no lane waits on the review.
+
+A timeout reaps. At expiry the runner allows a short
+grace, then kills the whole process tree, and the
+reaper — not the job — issues the verdict, with the
+last progress counter attached. A timeout with no
+verdict inside one supervision interval is a defect of
+the runner. Per-job pid caps, stamped from the venue's
+envelope with a system reserve held outside every
+program budget, make one tenant physically unable to
+starve the venue: a runaway fails its own calls at its
+cap instead of consuming its co-tenants' budget.
+
+Placement is never by habit or by pin. The placer
+samples two eligible sessions and places on the less
+loaded, with a soft per-tree spread cap; scanning every
+session for the global least load is a refused form,
+because placers reading the same view herd onto the
+same session. A pin is an expiring exception recorded
+on the job's header with its reason, never a default
+and never a queue: a bind refusal, a saturated session,
+or a queue on the named session fails over in the same
+movement to the next live session that validates.
+
+Proof is proportional to the change. Selection is
+change-aware first — the tests and checks a change
+transitively touches — and an unknown or unmappable
+change widens to the full selection, never narrows on a
+guess. Results are cached by content hash over declared
+inputs, so unchanged work is never re-executed; a smoke
+subset runs first and the wider selection expands only
+on failure or low confidence; corpus and equivalence
+claims verify on a drawn sample sized to the claim,
+with the confidence and tolerance pair stated in the
+proof record, and any sample failure escalates to full
+verification. The full run is a scheduled backstop off
+the critical path, not a gate.
+
+A transfer moves in parts sized under its channel's
+measured single-file ceiling, each part independently
+retryable and resumable, with a manifest and per-part
+checksums verified at assembly. Each attempt's bound is
+drawn from the operation's remaining budget; retries
+run at one layer only, under a capped exponential
+backoff with jitter and an operation-level retry
+budget; and a circuit breaker per channel stops
+attempts into a wedged channel — no blind retry, and no
+whole-payload restart where a part retry serves.
+
+Operational decisions at a venue carry the two-word
+vocabulary. A HARD STOP names an act on the hard-stop
+floor, the specific authority it requires, and why no
+reversible variant exists. Everything else is a SOFT
+PAUSE: the work proceeds on its reversible variant or
+on other lanes, and the paused item carries a decision
+deadline with a pre-authorized default that executes on
+silence — approval as a veto window, not a gate. The
+recurring operational classes are pre-authorized in the
+supervision registry, each with its deadline and its
+default: re-firing under changed conditions, reassigning
+a lane, expanding a proof, ordering a landing, writing
+off an unknown run at its deadline, and using a
+journaled override. A decision once registered is
+re-opened only on named new evidence or at its review
+date; supervision checks execution against decisions,
+it does not re-litigate them. Sequencing and landing
+order are SOFT by default and escalate only on a named
+per-item dependency.
+
 ## Status vocabulary
 
 A status report is grouped, never a bare code: it carries
