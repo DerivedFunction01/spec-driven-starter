@@ -173,16 +173,30 @@ shortfall.
 The fleet is capacity, priced for idleness: the staffing
 object serves every live session with its running-run
 count across all programs as a capacity read — it
-prices idle capacity and contention, and it never
-denominates staffing. A live session carrying no runs
-while any program is understaffed, or while runs queue
-on another session, is a fleet-level row of its own —
-contention and idleness coexisting is a defect, not a
-wash. Compute work spreads across every live session
-rather than queueing on one. One run per session while
-staffable families wait is a serial-staffing defect
-instance by definition: sessions filled one-deep is not
-a staffed program, whatever the run counts read.
+prices idle capacity, contention, and headroom, and it
+never denominates staffing. A live session carrying no
+runs while any program is understaffed, or while runs
+queue on another session, is a fleet-level row of its
+own — contention and idleness coexisting is a defect,
+not a wash. Compute work spreads across every live
+session rather than queueing on one, up to each
+session's measured headroom: a passing disk face with
+a create probe, a channel that answers, and live
+tenancy in single digits. A session at its headroom
+takes no new placement — work fails over to a session
+with headroom or queues; it never stacks. One live
+attempt per job per session: a successor attempt fires
+only on its predecessor's terminal face or verified
+absence, and re-fire stacking against a standing
+attempt is the saturation mechanism — a defect of the
+same standing as idleness, cured by thinning the
+standing population (wedged, duplicated, and
+superseded attempts terminalized), never by placing
+more. One run per session while staffable families
+wait and headroom stands open on that session is a
+serial-staffing defect instance by definition:
+sessions filled one-deep is not a staffed program,
+whatever the run counts read.
 No-venue: there is no fleet, and this rule binds
 vacuously.
 
