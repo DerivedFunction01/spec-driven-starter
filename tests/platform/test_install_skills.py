@@ -1,5 +1,6 @@
 """Drills for tools/install_skills.py: both skill formats and refusals."""
 
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,6 +38,37 @@ class InstallSkillsTest(unittest.TestCase):
             self.assertTrue(head.startswith('---\nname: "coding_plan"\ndescription: "'))
             self.assertEqual("# " + rest, body)
             self.assertFalse((Path(tmp) / SKILL / "skill.yaml").exists())
+
+    def test_harness_carried_skill_installs_with_frontmatter(self):
+        fixture = ROOT / "harness" / "grok-bot" / "skills" / "fixture_keeper_skill"
+        body = "# Fixture keeper skill\n\nBody of the fixture harness skill.\n"
+        fixture.mkdir(parents=True)
+        try:
+            (fixture / "SKILL.md").write_text(body, encoding="utf-8")
+            (fixture / "skill.yaml").write_text(
+                "name: fixture_keeper_skill\n"
+                "description: Fixture harness skill for installer drills.\n",
+                encoding="utf-8",
+            )
+            with tempfile.TemporaryDirectory() as tmp:
+                result = run("--harness", "grok-bot", "--dest", tmp)
+                self.assertEqual(result.returncode, 0, result.stdout)
+                installed = Path(tmp) / "fixture_keeper_skill" / "SKILL.md"
+                text = installed.read_text(encoding="utf-8")
+                head, _, rest = text.partition("---\n# ")
+                self.assertTrue(
+                    head.startswith(
+                        '---\nname: "fixture_keeper_skill"\ndescription: "'
+                    )
+                )
+                self.assertEqual("# " + rest, body)
+                self.assertFalse(
+                    (Path(tmp) / "fixture_keeper_skill" / "skill.yaml").exists()
+                )
+        finally:
+            shutil.rmtree(fixture, ignore_errors=True)
+            if fixture.parent.is_dir() and not any(fixture.parent.iterdir()):
+                fixture.parent.rmdir()
 
     def test_destination_inside_repo_is_refused(self):
         result = run("--harness", "grok-bot", "--dest", str(ROOT / "skills-out"))

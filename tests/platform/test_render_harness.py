@@ -34,6 +34,7 @@ Where a generic file names a capability, a Muse agent uses:
 | Offer tappable next actions | `muse.create_options` |
 | Find a connector | `muse.connector_search` |
 | Find a skill | `muse.skill_search` |
+| Run the keeper bootstrap | a hosted hook running the keeper poller every 120 s |
 """
 
 MUSE_BULLETS = """- The GitHub connector for reading and working with

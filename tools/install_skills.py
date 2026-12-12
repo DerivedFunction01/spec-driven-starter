@@ -3,6 +3,7 @@
 
 Usage: python3 tools/install_skills.py --harness <id> [--dest <dir>]
 Default destination: var/harness/<id>/skills; a repo path outside var/ is refused.
+Skills under harness/<id>/skills/ install alongside the repo's, in the same format.
 """
 
 from __future__ import annotations
@@ -112,7 +113,9 @@ def main(argv: list[str]) -> int:
         for problem in problems:
             print(f"invalid binding {harness}: {problem}")
         return 1
+    harness_skills_dir = REPO_ROOT / HARNESS_DIR / harness / "skills"
     skills = sorted(path.parent for path in SKILLS_DIR.glob("*/SKILL.md"))
+    skills += sorted(path.parent for path in harness_skills_dir.glob("*/SKILL.md"))
     for skill in skills:
         install_skill(skill, dest / skill.name, binding["skill_format"])
         print(f"installed {skill.name}")
