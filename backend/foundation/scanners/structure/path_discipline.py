@@ -62,6 +62,11 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "root before any spine is importable",
     },
     {
+        "path": "tools/install_skills.py",
+        "kind": "standalone skill-install entry: derives its repo "
+        "root to import the binding loader before any spine is importable",
+    },
+    {
         "path": "tools/render_harness.py",
         "kind": "standalone harness-render entry: derives its repo "
         "root to import the binding loader before any spine is importable",
