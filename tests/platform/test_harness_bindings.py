@@ -101,5 +101,12 @@ class HarnessBindingsTest(unittest.TestCase):
                 load_vocabulary(root)
 
 
+    def test_real_bindings_validate(self):
+        vocabulary = load_vocabulary(ROOT)
+        found = load_bindings(ROOT)
+        self.assertEqual({b["id"] for b in found} >= {"muse", "grok-bot"}, True)
+        for item in found:
+            self.assertEqual(validate_binding(item, vocabulary), [], item["id"])
+
 if __name__ == "__main__":
     unittest.main()
