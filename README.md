@@ -72,7 +72,9 @@ tools/             the flavor applier (scanners live in the
                    keeps the repos that carry copies of the
                    spec-form files byte-identical to this repo
                    per an untracked registry
-                   (var/config/spec-sync.json)
+                   (var/config/spec-sync.json); the harness
+                   renderer and the per-harness skill
+                   installer (harness/README.md)
 flavors/           per-shape overlays over the shared core:
                    service, tool, full-stack, webapp (TypeScript)
 ops/               the supervision kit: unit template, installer,
@@ -80,9 +82,11 @@ ops/               the supervision kit: unit template, installer,
                    and the stack-dump reference sketch
 connector/         the harness-connector client stub + caller
                    registration (harness/connector-setup.md)
-harness/           the harness-specific bindings (Muse tool
-                   names, connector discovery, the connector
-                   setup): everything agent-specific lives
+harness/           the harness bindings: the capability
+                   vocabulary, one binding per harness
+                   (harness/<id>/binding.json), the docs
+                   rendered from them, and the connector
+                   setup: everything agent-specific lives
                    here, so the spec, docs, and skills stay
                    readable by any agent harness
 skills/            tracked agent skills in the open SKILL.md

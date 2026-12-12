@@ -11,9 +11,9 @@ costs nothing — the next one resumes mid-stream.
 The tool contract is the asset; transports are adapters.
 This kit ships the CLI client (`connector/client.py`) for
 the HTTP transport. A venue whose agent speaks MCP gets the
-MCP facade over the same contract; a Muse-side consumer
-registers the same contract as a custom connector. Neither
-adapter changes the tools.
+MCP facade over the same contract; an agent platform's
+consumer registers the same contract through its own
+connector mechanism. Neither adapter changes the tools.
 
 ## The tool list (v1 skeleton)
 
