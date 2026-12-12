@@ -79,8 +79,10 @@ class HarnessBindingsTest(unittest.TestCase):
         patterns = token_patterns(
             [binding(flag_tokens=["Acme Agent"], tool_prefixes=["acme."])]
         )
+
         def hit(text):
             return any(p.search(text) for p in patterns)
+
         self.assertTrue(hit("The Acme Agent reads it."))
         self.assertTrue(hit("call acme.read now"))
         self.assertFalse(hit("read the file"))
@@ -91,15 +93,15 @@ class HarnessBindingsTest(unittest.TestCase):
             (root / "harness" / "good").mkdir(parents=True)
             (root / "harness" / "bad").mkdir(parents=True)
             (root / "harness" / "good" / "binding.json").write_text(
-                json.dumps(binding()), encoding="utf-8")
+                json.dumps(binding()), encoding="utf-8"
+            )
             (root / "harness" / "bad" / "binding.json").write_text(
-                "{", encoding="utf-8")
-            (root / "harness" / "capabilities.json").write_text(
-                "[]", encoding="utf-8")
+                "{", encoding="utf-8"
+            )
+            (root / "harness" / "capabilities.json").write_text("[]", encoding="utf-8")
             self.assertEqual([b["id"] for b in load_bindings(root)], ["demo"])
             with self.assertRaises(BindingError):
                 load_vocabulary(root)
-
 
     def test_real_bindings_validate(self):
         vocabulary = load_vocabulary(ROOT)
@@ -107,6 +109,7 @@ class HarnessBindingsTest(unittest.TestCase):
         self.assertEqual({b["id"] for b in found} >= {"muse", "grok-bot"}, True)
         for item in found:
             self.assertEqual(validate_binding(item, vocabulary), [], item["id"])
+
 
 if __name__ == "__main__":
     unittest.main()

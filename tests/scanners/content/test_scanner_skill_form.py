@@ -108,7 +108,10 @@ class SkillFormScannerTests(unittest.TestCase):
 
     def test_ordinary_word_tool_name_passes(self):
         binding = json.dumps(
-            {"id": "plain", "capabilities": {"file.read": {"form": "tool", "name": "read"}}}
+            {
+                "id": "plain",
+                "capabilities": {"file.read": {"form": "tool", "name": "read"}},
+            }
         )
         files = {
             "harness/plain/binding.json": binding,
