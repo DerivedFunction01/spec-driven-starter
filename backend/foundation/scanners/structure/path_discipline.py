@@ -84,6 +84,18 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "to locate the sibling references/themes.json; a skill "
         "carried across repos has no spine to import",
     },
+    {
+        "path": "skills/ppt_design/pptx_stdlib/wrapper/pptxstdlib.py",
+        "kind": "standalone skill entry: derives its package "
+        "root to import the package it launches; a skill carried "
+        "across repos has no spine to import",
+    },
+    {
+        "path": "skills/ppt_design/pptx_stdlib/wrapper/cli.py",
+        "kind": "standalone skill tool: derives its skill root "
+        "to locate the sibling validate_pptx.py / repair_pptx.py; "
+        "a skill carried across repos has no spine to import",
+    },
 )
 
 
