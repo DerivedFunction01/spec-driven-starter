@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+from backend.foundation.harness_bindings import load_bindings, token_patterns
 from backend.foundation.scanners.base import Finding, Scanner
 from backend.foundation.scanners.content.living_dates import DATE_LEGS
 from backend.foundation.scanners.files import rel, walk_files
@@ -66,9 +67,9 @@ PROVENANCE_TAG_RES: tuple[re.Pattern[str], ...] = (
     re.compile(r"\(\s*Basis\s*:"),
 )
 
-# Environment-binding shapes: one environment's tool names,
-# platform-connector label, and platform/agent/vendor names.
-# This leg reads raw lines: the shapes live in code spans.
+# Built-in environment-binding shapes; each harness binding
+# adds its declared tokens (binding_patterns). Raw lines are
+# read: the shapes live in code spans.
 BINDING_SHAPES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("tool-name", re.compile(r"\bmuse\.[a-z][a-z0-9_]*")),
     (
@@ -230,11 +231,19 @@ def _read_text(path: Path) -> str | None:
         return None
 
 
-def _scan_binding_file(root: Path, path: Path, text: str) -> list[Finding]:
+def binding_patterns(root: Path) -> list[re.Pattern[str]]:
+    """The built-in shapes plus every token the harness bindings declare."""
+    builtin = [pattern for _shape, pattern in BINDING_SHAPES]
+    return builtin + token_patterns(load_bindings(root))
+
+
+def _scan_binding_file(
+    root: Path, path: Path, text: str, patterns: list[re.Pattern[str]]
+) -> list[Finding]:
     relpath = rel(root, path)
     findings: list[Finding] = []
     for lineno, line in enumerate(text.splitlines(), start=1):
-        if any(pattern.search(line) for _shape, pattern in BINDING_SHAPES):
+        if any(pattern.search(line) for pattern in patterns):
             findings.append(
                 Finding(
                     scanner="skill_form",
@@ -256,11 +265,12 @@ def scan(root: Path) -> list[Finding]:
         if text is None:
             continue
         findings.extend(_scan_file(root, path, text))
+    patterns = binding_patterns(root)
     for path in binding_population(root):
         text = _read_text(path)
         if text is None:
             continue
-        findings.extend(_scan_binding_file(root, path, text))
+        findings.extend(_scan_binding_file(root, path, text, patterns))
     return findings
 
 

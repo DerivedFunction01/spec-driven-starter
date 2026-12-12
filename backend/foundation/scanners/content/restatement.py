@@ -30,8 +30,6 @@ EXCEPTIONS = {
     "if nothing here fits look on the web for a maintained api or mcp server "
     "and set it up with the harnesss customconnector setup skill or build a "
     "custom connector": "shared routing preamble of the coding skills",
-    "use museconnectorsearch to find other connectors and museskillsearch "
-    "to find related skills": "shared routing preamble of the coding skills",
     "external services external services such as github are reached "
     "through your harnesss connectors and integrations in whatever form "
     "that harness exposes them": ("shared external-services tail of the coding skills"),

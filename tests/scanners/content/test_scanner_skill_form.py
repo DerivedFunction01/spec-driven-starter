@@ -1,3 +1,4 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -90,6 +91,30 @@ class SkillFormScannerTests(unittest.TestCase):
         text = "# Bindings\n\n- Claude reads a file with this tool.\n"
         findings = self.scan_tree({"docs/harness/bindings.md": text})
         self.assertEqual(findings, [])
+
+    def test_declared_binding_token_fails_outside_harness(self):
+        binding = json.dumps(
+            {"id": "acme", "flag_tokens": ["Acme Agent"], "tool_prefixes": ["acme."]}
+        )
+        line = "- The Acme Agent runs `acme.exec` here.\n"
+        files = {
+            "harness/acme/binding.json": binding,
+            "skills/demo/SKILL.md": line,
+            "docs/harness/acme.md": line,
+        }
+        findings = self.scan_tree(files)
+        self.assertEqual(rules(findings), ["skill-form/environment-binding"])
+        self.assertEqual([f.path for f in findings], ["skills/demo/SKILL.md"])
+
+    def test_ordinary_word_tool_name_passes(self):
+        binding = json.dumps(
+            {"id": "plain", "capabilities": {"file.read": {"form": "tool", "name": "read"}}}
+        )
+        files = {
+            "harness/plain/binding.json": binding,
+            "skills/demo/SKILL.md": "- Read the file, then run the gate.\n",
+        }
+        self.assertEqual(self.scan_tree(files), [])
 
     def test_generic_docs_pass(self):
         text = "Horizons for frontier models run 50 to 110 minutes.\n"
