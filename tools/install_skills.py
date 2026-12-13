@@ -2,33 +2,66 @@
 """Install the repo's skills in one harness's skill format.
 
 Usage: python3 tools/install_skills.py --harness <id> [--dest <dir>]
-Default destination: var/harness/<id>/skills; a repo path outside var/ is refused.
+Default destination: <var home>/harness/<id>/skills; a repo path outside the var home is refused.
 Skills under harness/<id>/skills/ install alongside the repo's, in the same format.
 """
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import shutil
 import sys
 from pathlib import Path
+from types import ModuleType
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(REPO_ROOT))
 
-from backend.foundation.harness_bindings import (  # noqa: E402
-    BINDING_FILE,
-    HARNESS_DIR,
-    BindingError,
-    load_binding,
-    load_vocabulary,
-    validate_binding,
-)
+
+def _load_bindings() -> ModuleType:
+    """The harness-bindings module, from its declared home: the
+    spec repo's backend/foundation source, or the spec-synced
+    copy beside this tool where no backend tree is carried."""
+    homes = (
+        REPO_ROOT / "backend" / "foundation" / "harness_bindings.py",
+        Path(__file__).resolve().parent / "harness_bindings.py",
+    )
+    for home in homes:
+        if home.is_file():
+            spec = importlib.util.spec_from_file_location(
+                "harness_bindings", home)
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            return module
+    raise SystemExit(
+        "harness_bindings module found in no declared home: "
+        + ", ".join(str(home) for home in homes))
+
+
+_BINDINGS = _load_bindings()
+BINDING_FILE = _BINDINGS.BINDING_FILE
+HARNESS_DIR = _BINDINGS.HARNESS_DIR
+BindingError = _BINDINGS.BindingError
+load_binding = _BINDINGS.load_binding
+load_vocabulary = _BINDINGS.load_vocabulary
+validate_binding = _BINDINGS.validate_binding
 
 SKILLS_DIR = REPO_ROOT / "skills"
-UNTRACKED_DIR = REPO_ROOT / "var"
 SKIP_PARTS = {"__pycache__"}
 FRONTMATTER_KEYS = ("name", "description")
+
+
+def _var_home(root: Path) -> Path:
+    """The repo's untracked runtime home: pipeline/platform/var
+    in a repo carrying the platform tree, var/ otherwise — the
+    tracked layout decides, fresh clone or lived-in alike."""
+    platform = root / "pipeline" / "platform"
+    if platform.is_dir():
+        return platform / "var"
+    return root / "var"
+
+
+UNTRACKED_DIR = _var_home(REPO_ROOT)
 
 
 def parse_manifest(text: str) -> dict[str, str]:
@@ -102,7 +135,8 @@ def main(argv: list[str]) -> int:
         return 2
     harness, dest = parsed
     if _refused(dest):
-        print(f"refused: {dest} is inside the repo outside var/")
+        home = UNTRACKED_DIR.relative_to(REPO_ROOT).as_posix()
+        print(f"refused: {dest} is inside the repo outside {home}/")
         return 2
     try:
         binding = load_binding(REPO_ROOT / HARNESS_DIR / harness / BINDING_FILE)
