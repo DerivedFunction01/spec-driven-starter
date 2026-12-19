@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sync spec-form files from this repo (canonical) to repos
-carrying copies, per var/config/spec-sync.json. Default
-reports drift; --apply copies files and marked fragments.
-Both modes report imports a target neither syncs nor carries."""
+carrying copies, per var/config/spec-sync.json: a target
+syncs its explicit files plus its selected skills from
+the registry's catalog. Default reports drift; --apply copies."""
 
 from __future__ import annotations
 
@@ -25,9 +25,49 @@ def load_registry(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def expand_targets(registry: dict):
+    """Effective per-target file lists: explicit files plus
+    each selected skill's catalog files, destined under
+    the target's skill root or per-skill override."""
+    catalog = registry.get("skill_catalog", {})
+    targets = []
+    problems = []
+    for target in registry["targets"]:
+        files = [dict(entry) for entry in target.get("files", [])]
+        seen = {(e["source"], e["dest"]) for e in files}
+        root = target.get("skill_root", "")
+        overrides = target.get("skill_dest_overrides", {})
+        for name in target.get("skills", []):
+            if name not in catalog:
+                problems.append(
+                    f"unknown-skill {target['name']}:{name}")
+                continue
+            if name not in overrides and not root:
+                problems.append(
+                    f"missing-skill-root {target['name']}:{name}")
+                continue
+            dest_dir = overrides.get(name, f"{root}/{name}")
+            prefix = f"skills/{name}/"
+            for source in catalog[name]:
+                if not source.startswith(prefix):
+                    problems.append(
+                        f"catalog-path {target['name']}:{source}")
+                    continue
+                dest = f"{dest_dir}/{source[len(prefix):]}"
+                if (source, dest) in seen:
+                    problems.append(
+                        f"duplicate-entry {target['name']}:{dest}")
+                    continue
+                seen.add((source, dest))
+                files.append({"source": source, "dest": dest})
+        targets.append({**target, "files": files})
+    return targets, problems
+
+
 def pairs(registry: dict):
     canonical = Path(registry["canonical_root"])
-    for target in registry["targets"]:
+    targets, _ = expand_targets(registry)
+    for target in targets:
         repo = Path(target["repo"])
         for entry in target["files"]:
             yield (target["name"], canonical / entry["source"],
@@ -79,7 +119,8 @@ def import_gaps(registry: dict) -> list[str]:
     canonical = Path(registry["canonical_root"])
     modules = canonical_modules(canonical)
     gaps = []
-    for target in registry["targets"]:
+    targets, _ = expand_targets(registry)
+    for target in targets:
         repo = Path(target["repo"])
         synced = {entry["source"] for entry in target["files"]}
         dests = {entry["source"]: entry["dest"]
@@ -144,7 +185,7 @@ def main(argv: list[str]) -> int:
     if "--registry" in argv:
         registry_path = Path(argv[argv.index("--registry") + 1])
     registry = load_registry(registry_path)
-    problems = []
+    _, problems = expand_targets(registry)
     ok_count = 0
     changed = 0
     for name, source, dest, dest_rel, entry in pairs(registry):

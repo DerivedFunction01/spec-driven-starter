@@ -130,6 +130,77 @@ class SyncSpecFilesTest(unittest.TestCase):
             result = run("--registry", str(registry))
             self.assertEqual(result.returncode, 0, result.stdout)
 
+    def build_skill_tree(self, root: Path,
+                         skills: list) -> Path:
+        canonical = root / "canonical"
+        for skill in ("alpha", "beta"):
+            folder = canonical / "skills" / skill
+            folder.mkdir(parents=True)
+            (folder / "SKILL.md").write_text(
+                f"{skill}\n", encoding="utf-8")
+            (folder / "skill.yaml").write_text(
+                "---\n", encoding="utf-8")
+        repo = root / "consumer"
+        repo.mkdir(parents=True)
+        registry = {
+            "canonical_root": str(canonical),
+            "skill_catalog": {
+                "alpha": ["skills/alpha/SKILL.md",
+                          "skills/alpha/skill.yaml"],
+                "beta": ["skills/beta/SKILL.md",
+                         "skills/beta/skill.yaml"],
+            },
+            "targets": [{
+                "name": "consumer",
+                "repo": str(repo),
+                "skill_root": "docs/skills",
+                "skills": skills,
+                "files": [],
+            }],
+        }
+        registry_path = root / "registry.json"
+        registry_path.write_text(json.dumps(registry),
+                                 encoding="utf-8")
+        return registry_path
+
+    def test_only_selected_skills_sync(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_skill_tree(Path(tmp), ["alpha"])
+            result = run("--registry", str(registry), "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            repo = Path(tmp) / "consumer"
+            landed = repo / "docs" / "skills" / "alpha" / \
+                "SKILL.md"
+            self.assertEqual(landed.read_text(encoding="utf-8"),
+                             "alpha\n")
+            self.assertFalse(
+                (repo / "docs" / "skills" / "beta").exists())
+            result = run("--registry", str(registry))
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("2 ok", result.stdout)
+
+    def test_unknown_skill_is_a_problem(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_skill_tree(Path(tmp), ["gamma"])
+            result = run("--registry", str(registry))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("unknown-skill consumer:gamma",
+                          result.stdout)
+
+    def test_skill_dest_override_is_honored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_skill_tree(Path(tmp), ["alpha"])
+            data = json.loads(registry.read_text(encoding="utf-8"))
+            data["targets"][0]["skill_dest_overrides"] = \
+                {"alpha": "docs/qa/alpha"}
+            registry.write_text(json.dumps(data), encoding="utf-8")
+            result = run("--registry", str(registry), "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            landed = Path(tmp) / "consumer" / "docs" / "qa" / \
+                "alpha" / "SKILL.md"
+            self.assertEqual(landed.read_text(encoding="utf-8"),
+                             "alpha\n")
+
     def test_missing_registry_refuses(self):
         result = run("--registry", "/nonexistent/spec-sync.json")
         self.assertEqual(result.returncode, 2)
