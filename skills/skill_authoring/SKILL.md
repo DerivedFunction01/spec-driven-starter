@@ -15,6 +15,8 @@ A finished skill file contains exactly these components, in this order of readin
 - **Verification.** How the finished work is checked: the measure, the bar, and what a failure looks like. A skill whose result cannot be checked states what judgment substitutes and who carries it.
 - **Anti-patterns.** The named failure forms the work must not take, each in one line — the shapes experience has already convicted, stated so the next user recognizes them on sight.
 
+The components are the form; their headings are the skill's own. A heading names its component in the skill's terms — the form binds the components and their reading order, never the heading text.
+
 Every sentence in the file serves the skill's next user performing the work. Content whose reader is the author's past self does not belong, whatever its historical value.
 
 ## 3. What never enters a skill
