@@ -81,6 +81,14 @@ Each row names the app, the surface class it anchors, and the families from `doc
 | Flighty | Flight tracking: live status as the whole product | Component-role fidelity (status), data realism |
 | Uber | Request-and-track flow: one act, live state | Content discipline, shell singularity |
 
+## Platform, suites, and browsers
+
+| App | Anchors | Families |
+| --- | --- | --- |
+| Microsoft Office (Word, Excel, PowerPoint, Outlook) | The ribbon and Backstage: commands grouped by task, file operations behind one surface, task panes inside one shell per app | Chrome membership (the ribbon is the priced exception: task commands in chrome because the document is the work), shell singularity, component-role fidelity |
+| Microsoft Excel | The workbook itself: grid, sheets as tabs inside one context, formulas as served truth | Shell singularity (sheet tabs are the in-context form), provenance of displayed strings, data realism under stress |
+| Google Chrome | The browser shell: tab strip, omnibox, near-zero persistent chrome, settings behind one surface | Chrome membership (the minimal bound at platform scale), navigation architecture, shell singularity |
+
 ## Keeping the register
 
 - A category earns rows when work in that class recurs; a row earns its place when a run or a design pass has actually used the specimen as its reference, not on reputation alone.
