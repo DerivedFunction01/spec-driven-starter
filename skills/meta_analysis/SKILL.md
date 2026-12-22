@@ -3,7 +3,7 @@
 ## Purpose and when to use
 
 - Use when the work to be judged is a programme's account of itself: its claims that a line is exhausted, that nothing remains to do, that returns are diminishing, that its quality stands at some level, or that its grading can be trusted. The deliverable is a claim register over those self-claims — each enumerated, tested, and recorded as standing, convicted, or untested, with the owed act named for every convicted claim.
-- The scope is any programme shape: an experiment series, a generation loop, a client delivery, a build programme. The claims differ by shape; the tests do not. No operative text in this skill depends on one programme's vocabulary; a programme's binding instantiation lives in its own docs.
+- The scope is any programme shape: an experiment series, a generation loop, a client delivery, a build programme. The claims differ by shape; the tests do not, and the skill's text is written to be carried by any programme as it stands.
 - This is a distinct act from a retrospective. A retrospective appraises a finished series' procedure backward from its registers and belongs to `retrospective_analysis`; research that generates hypotheses forward belongs to `deep_research` and its kin. A question about what a programme now claims about its own state — and whether that claim survives — belongs here.
 - The procedure family is the audit: independence standards from assurance practice, saturation and stopping-rule practice from systematic search, meta-evaluation — the evaluation of evaluations — and the measurement discipline of performance and test-effectiveness work. No established field accepts a programme's self-declaration of exhaustion, unbiasedness, or quality; this skill applies that consensus.
 
@@ -44,8 +44,8 @@
 
 ## Procedure
 
-- Take the intake and state it back: the programme, the period, its standing self-claims as enumerated, its grading map — every grading path that produced the grades the claims rest on — and the registers that carry its open work.
-- Set the stop condition before reading: every enumerated claim tested or recorded untested with its reason, the grading census complete, the auditors' leg run. Carry the scope and the stop condition into the deliverable unchanged.
+- Open by stating the intake back: the programme, the period, its standing self-claims as enumerated, its grading map — every grading path that produced the grades the claims rest on — and the registers that carry its open work.
+- Set the stop condition before reading: every enumerated claim tested or recorded untested with its reason, the grading census complete, the auditors' leg run. The deliverable carries the intake scope and the stop condition word for word.
 - Test each claim on its own battery: exhaustion and nothing-to-do claims against the three legs and the register reconciliation; diminishing claims against the discriminators; quality claims under their class's evidence; any claim resting on grades, against the grading census first — a claim whose grades fail the census is convicted at the root, not re-litigated at the leaf.
 - Run the auditors' leg: the grading systems' drift, agreement, calibration, and inspection sample, over the same period.
 - Re-verify this pass's own instruments in the pass, and record this pass's own grading position — who ran it, on which side, in what context — on the register's face. A meta analysis that exempts itself from its own census fails its own criterion.
@@ -53,9 +53,9 @@
 
 ## Verification of the pass
 
-- Every number in the register traces to a re-derivation from the artifact in this pass; a number carried from the programme's own account without re-derivation fails the pass.
-- Coverage is complete by the stop condition's own terms: every enumerated claim appears as standing, convicted, or untested with its reason, and every grading path in the census is named.
-- The pass fails its own criterion when its conclusions are narrative rather than register entries, when an exhaustion claim stands without a priced remainder, or when its own grading position is unrecorded.
+- Derivation follows the governing rule above: a number carried from the programme's own account, unre-derived in this pass, fails it.
+- Coverage is judged on the stop condition's terms: each enumerated claim appears as standing, convicted, or untested with its reason, and each grading path in the census is named.
+- The pass convicts itself when its conclusions run as narrative instead of register entries, when an exhaustion claim stands without a priced remainder, or when its own grading position goes unrecorded.
 
 ## Anti-patterns
 
