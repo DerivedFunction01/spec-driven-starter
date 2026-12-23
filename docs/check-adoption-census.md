@@ -122,3 +122,21 @@ declarations through `pipeline/gate/runner.py`; a red leg is fatal.
 - Adapt: 21 — `adapter-mirror`, `check.mjs` runner form, `contrast-pairs`, `e2e-shard`, `rule-ownership`, `surface-vocabulary`, `contrast.test.ts`, `contrast-classic`, `contrast-button-roles`, composition/anatomy pins, `qa-*` guard pins, `cr2-kit-conformance`, `screenshots`, `scripts/e2e.mjs`, repository contract real-server leg, `tools/smoke.mjs`, `importisolation`, AST targeting pattern, `frontends.json` served-by form, `verify-log-payload`, `venvbuild`
 - Decline: 11 — `catalog-drift`, `employee-data`, `file-input-chrome`, `platform-branching`, `table-classes`, `transfer-primitives`, `contrast-band-followups`, `platform.test.ts`, `kit_drift`, `parity-check`, package command legs
 - Already present: 11 — `asset-registration`, `file-length`, `port-boundary`, `tokens.test.ts`, `route-coverage` e2e form, `scripts/verify.mjs` isolation hash, `linecap`, `portability`, ruff legs, `scanners` leg, `isolation-unittest`
+
+## Closure record: the Step 9 non-landing
+
+The Step 9 verdicts above (the rendered e2e family: qa-axe,
+qa-geometry, qa-truncation, qa-dead-click, the guard pins, the
+screenshots parity leg, the e2e-shard entry form) stood adopted
+and unlanded in any form until the gate and setup overhaul's
+step 4 (starter 1a3ef7c). The discipline those
+verdicts named is now carried: the rendered snapshot family in
+`tools/gate/` — a capture contract, the snapshot schema as data,
+seven fail-closed consumers (axe, block-separation, dead-click,
+geometry, page-growth, parity, truncation), and a working
+reference capture. The instrument differs from the form the
+rows envisioned: the gate consumes captured evidence snapshots
+rather than running Playwright specs, so the verdicts are
+discharged in substance, not in their original file forms. The
+non-landing itself is recorded here as the defect it was: an
+adoption without a landing is a plan entry, not a gate.
