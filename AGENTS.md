@@ -29,5 +29,5 @@ Hard rules:
   `harness/connector-setup.md`). Calls are caller-attributed
   or refused, and no authority crosses the connector — it
   never approves a permission.
-- Gate before landing: `python3 check.py` green (ruff format+lint, policy scanners, tests). Never invent a command for this file.
+- Gate before landing: `python3 check.py` green (ruff format+lint, policy scanners, tests); on a project whose flavor carries the Node gate, `node tools/gate/check.mjs` green as well. Never invent a command for this file.
 - Living docs stay current in the same act: a landing that changes a fact a doc in `docs/doc-register.md` states updates that doc before it lands.

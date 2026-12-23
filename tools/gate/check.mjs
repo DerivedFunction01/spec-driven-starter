@@ -1,17 +1,7 @@
 #!/usr/bin/env node
-// The Node gate: one entry, one verdict.
-//
-// Pre-flight, a parse guard parse-checks every module and data
-// file in this gate's own tree; a file that does not parse is a
-// defect in the gate itself, so the gate refuses up front and
-// no leg runs. The legs then run aggregate-then-verdict: every
-// scanner discovered under scanners/ runs against the target,
-// plus the runner's own zero-byte leg, and the exit code is the
-// conjunction. Each run records a JSON verdict face (default
-// <target>/var/gate-verdict.json; --json-out names another).
-//
-//   node tools/gate/check.mjs [--target <dir>] [--json-out <path>]
-//   node tools/gate/check.mjs --self-check   (every scanner's self-test)
+// The Node gate: one entry, one verdict. A parse guard refuses
+// the run up front if any gate file does not parse; the legs then
+// run aggregate-then-verdict and record a JSON verdict face.
 import { spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
@@ -61,8 +51,7 @@ function runCmd(cmd, args, cwd) {
 
 // The parse guard, per file kind: modules by the interpreter's
 // own parser, JSON data by parsing it, Python by compiling it
-// (the guard covers both languages' gate files; compile() is
-// used rather than py_compile so no bytecode is written).
+// (compile(), not py_compile, so no bytecode is written).
 function parseCheck(file) {
   if (file.endsWith(".mjs") || file.endsWith(".js")) {
     const r = runCmd(process.execPath, ["--check", file], GATE_DIR);

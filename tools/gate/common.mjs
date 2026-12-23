@@ -135,13 +135,9 @@ export function writeFile(root, rel, content) {
   return full;
 }
 
-// The scanner registration form. A scanner module's entry point
-// calls this with its name, its scan function, and its
-// self-test; the runner drives the same module with
-// --self-check, so a module without a self-test fails that leg
-// rather than skipping it. The self-test builds synthetic
-// fixture trees (withTempDir/writeFile) and proves the scan can
-// both pass and convict; it returns true, false, or a result.
+// The scanner registration form: name, scan function, self-test.
+// A module without a self-test fails its self-check leg rather
+// than skipping it.
 export function runScannerCli(moduleMeta, scanFn, selfTestFn) {
   const args = process.argv.slice(2);
   if (args.includes("--self-check") || args.includes("--self-test")) {
