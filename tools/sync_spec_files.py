@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Sync spec-form files from this repo (canonical) to repos
-carrying copies, per var/config/spec-sync.json: a target
-syncs its explicit files plus its selected skills from
-the registry's catalog. Default reports drift; --apply copies."""
+"""Sync spec-form files from this repo (canonical) to repos carrying
+copies, per var/config/spec-sync.json: a target syncs its explicit
+files, its selected skills, and the gate family when it declares
+it; the default reports drift, --apply copies."""
 
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ def expand_targets(registry: dict):
     each selected skill's catalog files, destined under
     the target's skill root or per-skill override."""
     catalog = registry.get("skill_catalog", {})
+    gate_catalog = registry.get("gate_catalog", [])
     targets = []
     problems = []
     for target in registry["targets"]:
@@ -60,6 +61,25 @@ def expand_targets(registry: dict):
                     continue
                 seen.add((source, dest))
                 files.append({"source": source, "dest": dest})
+        if target.get("gate"):
+            # The gate family lands at its canonical paths; the
+            # tool refuses tools/gate/data/ as catalog content, so
+            # target-local data can never propagate by registry edit.
+            for source in gate_catalog:
+                if not source.startswith("tools/gate/"):
+                    problems.append(
+                        f"gate-catalog-path {target['name']}:{source}")
+                    continue
+                if source.startswith("tools/gate/data/"):
+                    problems.append(
+                        f"gate-catalog-data {target['name']}:{source}")
+                    continue
+                if (source, source) in seen:
+                    problems.append(
+                        f"duplicate-entry {target['name']}:{source}")
+                    continue
+                seen.add((source, source))
+                files.append({"source": source, "dest": source})
         targets.append({**target, "files": files})
     return targets, problems
 

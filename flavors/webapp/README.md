@@ -34,7 +34,11 @@ starts with them instead of growing each piece repo-side.
   check gates it through the kit legs below instead.
 - `tools/check.mjs` — the composed check (below), with a
   `.prettierignore` that keeps build output out of the format
-  leg.
+  leg. The check composes the carried Node gate
+  (`tools/gate/check.mjs`) as its first leg: the gate is
+  starter-core machinery the core carries (and the sync
+  registry carries to Node-side carriers), never a copy the
+  flavor seeds.
 
 ## The check
 
@@ -46,14 +50,21 @@ pnpm check        # node tools/check.mjs
 Aggregate-then-verdict: a pre-flight parse guard
 (`node --check` over the check's own modules and data
 files — a file that does not parse is a leg that silently
-never ran) runs first; then every leg runs — typecheck +
-build (`tsc -b`), format (prettier), the no-`any` rule,
-the surface checks (raw elements, value slots, dead
-classes, allowlist data in `tools/check-data.mjs`), the
-kit legs, and the tests (`node --test` over the built
-output — unit tests plus HTTP smoke tests against the real
-server, the seed of the e2e suite) — and the verdict falls
-at the end, naming every failed leg. The kit legs run when
+never ran) runs first; then every leg runs — the carried
+Node gate (`node tools/gate/check.mjs`: the core's scanner
+registry over the whole tree, the rendered snapshot
+family, and the registry-port rules), typecheck + build
+(`tsc -b`), format (prettier), the no-`any` rule, the
+surface checks (raw elements, value slots, dead classes,
+allowlist data in `tools/check-data.mjs`), the kit legs,
+and the tests (`node --test` over the built output — unit
+tests plus HTTP smoke tests against the real server, the
+seed of the e2e suite) — and the verdict falls at the end,
+naming every failed leg. The gate also runs standalone
+(`node tools/gate/check.mjs`); the flavor carries no
+private copy of it, so a gate change lands in the core
+once and reaches every webapp instance through the core
+or the sync, not through flavor edits. The kit legs run when
 the project carries `packages/ui-kit`, in served-by form:
 token regeneration must be byte-identical to the checked-in
 themes, the kit's contrast gate must pass, and the kit's

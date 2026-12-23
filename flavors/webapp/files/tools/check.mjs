@@ -1,20 +1,15 @@
-// The webapp flavor's composed check: typecheck + build,
-// format, the no-any rule, the surface checks (raw elements,
-// value slots, dead classes — their allowlist data lives in
-// check-data.mjs), the kit legs (when the project carries
-// packages/ui-kit: token-regeneration byte-identity, the
-// contrast gate, and the kit's own typecheck served by its
-// package), and the tests. One command, aggregate-then-
-// verdict: every leg runs, every failure is reported, and
-// the verdict falls at the end — a red first leg no longer
-// hides the state of the rest. Before any leg, a pre-flight
-// parse guard runs `node --check` over this file, its data
-// file, and the e2e shard entry: a module or data file that
-// does not parse is a gate that silently never ran, so the
-// guard is pre-flight, not a leg. Run it from the repo
-// root:  node tools/check.mjs   (or: pnpm check)
-// Self-test:  node tools/check.mjs --self-test  runs the
-// surface checks against synthetic fixture trees and exits.
+// The webapp flavor's composed check: the carried Node gate
+// (tools/gate/check.mjs, composed as the first leg, never
+// copied into the flavor), typecheck + build, format, the
+// no-any rule, the surface checks (raw elements, value slots,
+// dead classes — allowlist data in check-data.mjs), the kit
+// legs (when the project carries packages/ui-kit), and the
+// tests. Aggregate-then-verdict: every leg runs and reports;
+// the verdict falls at the end. Before any leg, a pre-flight
+// parse guard runs `node --check` over the check's own files:
+// a file that does not parse is a leg that silently never ran.
+// Run from the repo root:  node tools/check.mjs  (or: pnpm check)
+// Self-test:  node tools/check.mjs --self-test
 import { spawnSync } from "node:child_process";
 import {
   cpSync,
@@ -43,13 +38,9 @@ function run(label, command, args) {
 }
 
 // ---------------------------------------------------------------------------
-// Pre-flight parse guard. `node --check` over the composed
-// check's own modules and data files, resolved beside this
-// file (never from the caller's cwd): check.mjs itself,
-// check-data.mjs (the ruled data the legs import), and
-// e2e-shard.mjs (the rendered legs' entry, a sibling tool
-// no import reaches). A parse failure here means a leg
-// would silently never run; the guard fails before any leg.
+// Pre-flight parse guard: `node --check` over the composed check's own
+// files (check.mjs, check-data.mjs, e2e-shard.mjs), resolved beside this
+// file, never from the caller's cwd. The guard fails before any leg.
 // ---------------------------------------------------------------------------
 
 const GUARDED_FILES = ["check.mjs", "check-data.mjs", "e2e-shard.mjs"];
@@ -516,12 +507,9 @@ function surfaceChecks(root) {
 }
 
 // ---------------------------------------------------------------------------
-// Kit legs. A project carrying the seeded UI kit at
-// packages/ui-kit is gated on the kit's own discipline,
-// in served-by form: the legs read the kit's declared
-// shape (its generator, its gate, its package scripts)
-// rather than restating it here. Absent kit, no legs —
-// the seed is the enrollment.
+// Kit legs: a project carrying the seeded kit at packages/ui-kit is
+// gated on the kit's declared shape, read served-by (its generator,
+// its gate, its package scripts). Absent kit, no legs.
 // ---------------------------------------------------------------------------
 
 function kitByteIdentity(kitRoot) {
@@ -730,6 +718,12 @@ if (process.argv.includes("--self-test")) {
   }
   const root = process.cwd();
   const legs = [];
+  legs.push([
+    "node gate (tools/gate/check.mjs)",
+    run("node gate (tools/gate/check.mjs)", "node", [
+      join(root, "tools", "gate", "check.mjs"),
+    ]),
+  ]);
   legs.push([
     "typecheck + build (tsc -b)",
     run("typecheck + build (tsc -b)", "pnpm", ["exec", "tsc", "-b"]),
