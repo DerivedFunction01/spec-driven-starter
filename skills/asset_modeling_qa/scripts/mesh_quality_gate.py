@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Zero-dependency OBJ geometry quality and anti-slop validator.
 
-Checks .obj files against class sanity floors, optional asset spec JSON
-contracts, metric dimensions, degenerate faces, manifoldness, ground-plane
-seating, floating islands, sibling overlap, and topology cloning.
+Checks sanity floors, spec contracts, dimensions, degenerate faces,
+manifoldness, seating, islands, overlap, and topology cloning.
 Exit codes: 0 clean, 1 one or more P0/P1 findings, 2 usage or parse error.
 """
 
