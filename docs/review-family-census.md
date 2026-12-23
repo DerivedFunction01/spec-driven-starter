@@ -44,5 +44,6 @@ Owner key: `critic` = harsh_ui_critic (core, mode files, census modules); `code 
 | 36 | Configuration, IaC, and CI review | instruments | mechanical | config scanners |
 | 37 | Migration and data-loss review | code review | judgment | rollback and irreversibility leg |
 | 38 | Safety (harm, fail-safe behaviour) | unowned | judgment | disposition: ISO 25010:2023's ninth characteristic; applicability is programme-declared, and the cell stands named so a programme that needs it finds the gap priced, not hidden |
+| 39 | Claim-enumeration completeness — the audit's own coverage of the claims it judges | meta_analysis (core, open-claims rule) | judgment | the family's self-referential row: an enumeration bounded by the surfaces it searched, with unreachable classes recorded as enumeration gaps on the register's face |
 
 Maintenance: a landing that changes a row's owner updates this census in the same act. A new duty class discovered by any run is added as a row — owned or unowned — in the act that reports it.
