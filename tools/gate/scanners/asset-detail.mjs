@@ -1,61 +1,6 @@
-/**
- * Scanner: asset-detail
- * Rule: ASSET-DETAIL
- *
- * Mechanism: a measured asset must carry the detail its declared
- * class promises, must declare the basis it stands on, and must not
- * be a primitive wearing an asset's name. The scanner measures
- * Wavefront OBJ assets (the text mesh form a stdlib parser can
- * measure exactly): vertex, face, and group counts, byte size,
- * bounding-box ratios, and `# key: value` header metadata.
- *
- *   - Stub ban: an asset of 8 vertices and at most 12 faces is a
- *     bare box primitive; it fails closed at every class and level.
- *   - Class floors: the target's data declares classes — a name, a
- *     path pattern, and floors {minVertices, minFaces, minGroups,
- *     minBytes}. An asset below its class floor fails. Floors are
- *     determinations and live in data, never in this module.
- *   - Basis honesty: an asset declares its basis in its header
- *     (default key `basis`) from a declared vocabulary (default:
- *     proxy, held, documented, nominal, unverified). A missing
- *     basis is a notice; an unrecognized one is an error.
- *   - Template collapse: two assets of distinct identity (file name
- *     with iteration/version suffixes stripped) sharing an identical
- *     topology fingerprint or signature are one template wearing
- *     several names, and fail.
- *
- * Data (target-supplied, tools/gate/data/asset-detail.json):
- *   { "assetRoots": ["."], "extensions": [".obj"], "exempt": [],
- *     "classes": [{ "name": "...", "match": "regex on the path",
- *       "floors": { "minVertices": 0, "minFaces": 0,
- *                   "minGroups": 0, "minBytes": 0 } }],
- *     "basisKey": "basis",
- *     "basisValues": ["proxy", "held", "documented", "nominal",
- *                     "unverified"],
- *     "lodScales": { "2": 0.55, "3": 0.35 } }
- * An asset's level is read from a `lod[-_]?N` path marker or the
- * header's lod value; scales apply only when lodScales is declared.
- * Exempt paths are stated in data (drill fixtures are the standing
- * example: they exist to be convicted by their own drills).
- *
- * Adaptation (from the tracker gate's asset-detail-gate):
- * Keeps: OBJ measurement, the bare-cube ban, per-class quantitative
- * floors with level scaling, the basis vocabulary check, and the
- * fingerprint/topology template-collapse census.
- * Drops, each because it is the tracker's domain, not a mechanism:
- * the filename-keyword classifier (its vehicle/equipment/tool
- * vocabulary and model names) — classes are declared in data and
- * matched by path pattern instead; the hardcoded floor table —
- * floors are determinations, and the census records the tracker's
- * set and the asset_modeling_qa skill's set already disagreeing,
- * which is exactly why no floor ships in code; the named-asset
- * contract checks (one model's wheel count, one trailer family's
- * cab rule) and the named-part ban — single-programme asset
- * contracts; the pack discovery and external manifest indexing —
- * the collection layout is the target's; and the built-output
- * mirror check — mirror freshness is the release-freshness
- * mechanism's ground, not this leg's.
- */
+// Scanner: asset-detail (rule ASSET-DETAIL). Measures OBJ assets
+// against their declared class floors and basis; full mechanism,
+// data contract, and adaptation in tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";

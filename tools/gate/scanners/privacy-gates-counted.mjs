@@ -1,35 +1,6 @@
-/**
- * Scanner: privacy-gates-counted
- * Rule: PRIVACY-GATES-COUNTED
- *
- * Mechanism: every collection manifest in the tree declares its
- * privacy exclusions in counted form, and no asset carried beside a
- * manifest is a zero-byte file. A declaration is counted when it is
- * a list (its length is the count) or an object {count, items} whose
- * count equals the length of items; any other shape is a declaration
- * that cannot be counted and fails. A manifest with no declaration,
- * or an empty one, is a notice: the absence is on the record, never
- * silent. An asset file of zero bytes beside a manifest is an error:
- * an empty asset is a stand-in wearing an asset's name.
- *
- * Data (target-supplied, tools/gate/data/privacy-gates-counted.json):
- *   { "manifestName": "manifest.json", "field": "privacy_exclusions",
- *     "assetDirs": ["assets"] }
- * Defaults are as shown; a data file overrides any subset.
- *
- * Adaptation (from the tracker gate's privacy-gate-counted):
- * Keeps: the counted-declaration check, the missing/empty
- * declaration as a notice, and the zero-byte asset as an error.
- * Drops: pack discovery (the tracker's packs/<pack>/manifest.json
- * layout) — collection layout is the target's, so the generic form
- * finds manifests by name anywhere in the tree; the field name
- * privacy_exclusions_enforced — the tracker's manifest vocabulary,
- * now data with a generic default; and the MAKING-PLAN provenance
- * citation, which is the tracker's programme record, not a rule.
- * Adds: the {count, items} declaration shape with count verified
- * against items — the declared-count-matches-enumerated-count
- * kernel the tracker family carries in its register-drift leg.
- */
+// Scanner: privacy-gates-counted (rule PRIVACY-GATES-COUNTED).
+// Manifests declare privacy exclusions in counted form; full
+// mechanism and adaptation in tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";

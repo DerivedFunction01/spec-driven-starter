@@ -1,45 +1,6 @@
-/**
- * Scanner: release-freshness
- * Rule: RELEASE-FRESHNESS
- *
- * Mechanism: a release manifest is a claim about built artifacts,
- * and the claim is checked against the artifacts themselves. The
- * manifest declares an artifacts map — each entry a path, a byte
- * count, and a sha256 — and every entry must name a file that
- * exists with exactly those bytes and that hash. A stale manifest
- * (an artifact rebuilt, a hash unrefreshed) fails closed: the
- * release face is wrong until the manifest is regenerated.
- *
- * Data (target-supplied, tools/gate/data/release-freshness.json):
- *   { "manifests": ["RELEASE-MANIFEST.json"],
- *     "requiredFields": [] }
- * With no data file, a manifest standing at a default path is
- * checked (a tree carrying one claims the discipline); with a data
- * file, every manifest it names must stand and be fresh — an armed
- * leg whose manifest is missing fails. requiredFields names the
- * scalar fields each manifest must carry as non-empty strings;
- * the field list is the project's release vocabulary, so the
- * default is empty and the artifacts contract is the mechanism.
- *
- * Adaptation (from the tracker gate's release-manifest-freshness):
- * Keeps: the artifacts contract (path, bytes, sha256 per entry),
- * hash-and-bytes freshness against the tree, and the fail-closed
- * posture.
- * Drops: the hardcoded scalar field list (release_id, version,
- * generated_at, built_at, base_candidate) — release vocabulary,
- * now data; the single fixed manifest filename — a project may
- * carry several release faces, named in data; and the tracker's
- * bespoke CLI and JSON output form — the generic leg rides the
- * gate's one registration and result form.
- *
- * Seam: the overhaul plan's step 3 names a "manifest-freshness"
- * lift and step 5 names this release-manifest form; on inspection
- * of the tracker gate they are one mechanism — the tracker carries
- * exactly one freshness scanner, this one's source. This module is
- * that mechanism's generic form; a second module built from the
- * same source would be a duplicate, and the seam is named here so
- * the two steps land one scanner between them.
- */
+// Scanner: release-freshness (rule RELEASE-FRESHNESS). A release
+// manifest's artifact claims checked against the artifacts; full
+// mechanism and adaptation in tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
