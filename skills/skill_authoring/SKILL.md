@@ -38,19 +38,25 @@ Every sentence in the file serves the skill's next user performing the work. Con
 - Compaction is a normal revision, not an event: when a file has accreted residue from the §3 list, strip the residue and keep every standing rule's operative text. A compaction that changes what a rule requires is a rule change and is reviewed as one.
 - A change packet proposing skill edits is judged against §§2–3 before its content is judged: residue in the packet is returned for stripping, not landed and cleaned later.
 
-## 5. Verification
+## 5. One act, one home — the split rule
+
+- A duty with its own trigger, deliverable, and verdict becomes its own skill, routed to by pointer from its neighbours; a duty folds into an existing skill only when it is the same act — same trigger, same bound, same deliverable. Size alone never splits a skill, and kinship of topic never merges two acts.
+- Where a skill's duties share one act but divide by evidence instrument or defect family, the split runs inside the skill: module files under the one skill, indexed from its core, each carrying its family — never separate skills carrying fragments of one verdict.
+- A split by reviewer persona or role costume is not a split: units that differ only in the persona their reader is told to adopt are one unit with theatre added, and are merged back on detection.
+
+## 6. Verification
 
 - The skill-form scanner in the gate is the mechanical leg: it flags dates, changelog headings, superseded-rule language, and provenance tags across the skills tree, and environment-binding shapes — one environment's tool names, platform-connector labels, and platform, agent, and vendor names — across the skills and docs trees, with binding-home paths outside the population, and the trees pass clean.
 - The judgment leg is a read-through against §2: every component present, every rule stated as a requirement, no sentence whose reader is the author's past self.
 - A revision is verified against the tree it lands in, not its own file alone: a form defect in a sibling skill the revision touches is cured in the same pass or named as standing residue with its owner.
 
-## 6. Landing path
+## 7. Landing path
 
 - A skill's home is the starter: author and revise it there, never in a downstream repo or a local mirror first.
 - Land through the starter's gate, then carry the file to every repo the sync registry names for it by filtered sync; the mirror copies are byte-identical to the starter copy.
 - A new skill is registered for sync in the same landing that creates it: an unregistered skill exists in one tree only and drifts from the first downstream need.
 
-## 7. Anti-patterns
+## 8. Anti-patterns
 
 - Appending a correction below the rule it corrects.
 - Keeping the old rule "for context" beside its replacement.
