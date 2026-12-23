@@ -1,14 +1,14 @@
 // The composed check's ruled DATA tables. The scanning
-// engines live in check.mjs, beside this file; they import
-// the tables exported here. Argue a new exception here, in
-// the open, or remove the code that needs it.
+// engines live in tools/check/, beside this file; they
+// import the tables exported here. Argue a new exception
+// here, in the open, or remove the code that needs it.
 //
 // Raw-element entries: every entry names its file, its
 // element (a tag, or an input kind refined by its type
 // attribute), why no designed component can serve it, and
 // a machine-checkable claim the check re-proves every run.
 // Claim types (a closed set — a new type is a change to
-// check.mjs, argued in the open):
+// tools/check/raw-elements.mjs, argued in the open):
 // - { type: "dress", cite: [{ stylesheet, selector }] }:
 //   every cited stylesheet exists and carries every cited
 //   selector.
@@ -38,3 +38,18 @@ export const DEAD_CLASS_ALLOWLIST = {};
 // the check, and so does an entry whose slot no longer
 // carries either clipping pattern.
 export const VALUE_SLOT_ALLOWLIST = [];
+
+// Format-leg population: the targets the format leg checks
+// and the trees it excludes, each exclusion with its ground.
+// tools/gate is excluded: the carried gate is synced
+// machinery whose format discipline is enforced at the
+// starter, not in an instance.
+export const FORMAT_TARGETS = [
+  "apps",
+  "packages",
+  "tools",
+  "package.json",
+  "tsconfig.json",
+  "tsconfig.base.json",
+];
+export const FORMAT_EXCLUDED_TREES = ["tools/gate"];
