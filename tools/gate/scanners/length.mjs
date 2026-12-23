@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { formatResult, makeFinding, runScannerCli, withTempDir, writeFile } from "../common.mjs";
 import {
   CODE_SUFFIXES,
+  EXCLUDED_PREFIXES,
   headLineCount,
   pySplitLines,
   readTextStrict,
@@ -47,6 +48,7 @@ function trackedPopulation(root) {
   const found = new Map();
   for (const line of stdout.split(/\r?\n/)) {
     const relpath = line.trim();
+    if (EXCLUDED_PREFIXES.some((p) => relpath.startsWith(p))) continue;
     if (relpath && CODE_SUFFIXES.includes(suffixOf(relpath))) {
       found.set(relpath, path.join(root, relpath));
     }

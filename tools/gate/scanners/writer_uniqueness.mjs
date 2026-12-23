@@ -1,9 +1,6 @@
-// Writer-uniqueness scanner (Node twin of the Python
-// registry's writer_uniqueness scanner): one homed
-// stage+rename writer. Shape-based scan in the Python
-// form's discipline: truncate-writes to state-shaped
-// paths and re-implemented stage+rename protocols
-// outside the writer home are findings.
+// Scanner: writer_uniqueness. One homed stage+rename
+// writer; re-implemented protocols outside the home are
+// findings. Full mechanism in tools/gate/scanners.md.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatResult, makeFinding, runScannerCli, withTempDir, writeFile } from "../common.mjs";

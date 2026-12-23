@@ -1,13 +1,6 @@
-// A small structural reader for Python source, shared by
-// the Node twins of the AST-shaped registry scanners
-// (time_ownership, writer_uniqueness) and by the comment
-// and docstring surfaces of living_dates. It tokenizes,
-// groups logical lines, builds the def/class block tree,
-// and extracts call sites and statement shapes. It is a
-// shape reader, not a Python interpreter: f-string
-// interiors are opaque string content, and decorator
-// expressions ride their def's header, as documented in
-// the fixtures README.
+// A structural reader for Python source, shared by the
+// Node twins of the AST-shaped registry scanners. Full
+// notes in tools/gate/scanners.md (base modules).
 
 const NAME_START = /[\p{L}_]/u;
 const NAME_PART = /[\p{L}\p{N}_]/u;
@@ -158,10 +151,9 @@ export function lexPython(text) {
   return { tokens, comments };
 }
 
-// Group tokens into logical lines: a newline ends a
-// logical line only at bracket depth zero. Each logical
-// line carries its indent (tabs expanded by eights) and
-// its first token's physical line.
+// Group tokens into logical lines: a newline ends one
+// only at bracket depth zero; each carries its indent
+// (tabs by eights) and its first token's physical line.
 export function logicalLines(text, lexed) {
   const rawLines = text.split("\n");
   const indentOf = (physLine) => {
@@ -230,8 +222,7 @@ function headerSplit(tokens) {
 
 // Build the block tree. Node: {kind, name, line, stmts,
 // children}; a stmt is {tokens, line}. Only def/class open
-// a scope; every other deeper-indented line rides the
-// enclosing scope, as the Python AST walk does.
+// a scope; deeper lines ride the enclosing scope.
 export function parseBlocks(lines) {
   const root = { kind: "module", name: "", line: 0, stmts: [], children: [] };
   function parseInto(node, start, parentIndent) {
@@ -401,9 +392,8 @@ export function collectCalls(tokens) {
 }
 
 // Token spans of lambda bodies within a token array, for
-// scope-call exclusion: a lambda's body runs to the end
-// of its expression (a top-level comma, an enclosing
-// closer, or the span's end).
+// scope-call exclusion: a body runs to its expression's
+// end (top-level comma, enclosing closer, or span end).
 export function lambdaSpans(tokens) {
   const spans = [];
   for (let i = 0; i < tokens.length; i += 1) {
@@ -460,8 +450,7 @@ export function exprFacts(tokens) {
 
 // A canonical serialization of an expression span, the
 // stand-in for the Python form's ast.dump identity:
-// token texts joined, string constants by decoded value,
-// redundant outer parentheses stripped.
+// token texts joined, strings by decoded value.
 export function serializeExpr(tokens) {
   let toks = tokens.slice();
   while (

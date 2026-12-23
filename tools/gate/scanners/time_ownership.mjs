@@ -1,9 +1,6 @@
-// Time-ownership scanner (Node twin of the Python
-// registry's time_ownership scanner): one home owns
-// date/time derivation. Shape-based scan in the Python
-// form's discipline: a thin wrapper performing one
-// family's intent is a private copy. The family map is
-// data; extend it, not the rules.
+// Scanner: time_ownership. One home owns date/time
+// derivation; a private copy of a family's intent is a
+// finding. Full mechanism in tools/gate/scanners.md.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatResult, makeFinding, runScannerCli, withTempDir, writeFile } from "../common.mjs";

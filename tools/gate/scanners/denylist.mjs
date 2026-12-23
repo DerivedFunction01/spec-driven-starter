@@ -1,10 +1,6 @@
-// Denylist scanner (Node twin of the Python registry's
-// denylist scanner): personal literals from an untracked
-// file. STARTER_DENYLIST_FILE wins, never falling back;
-// else the default under var/config/ applies when present.
-// No list, no findings; matching is the shared semantics:
-// a line matches when it contains a provisioned literal in
-// any case variant of either side.
+// Scanner: denylist. Provisioned personal literals matched
+// case-insensitively over tracked text; full mechanism in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -37,8 +33,7 @@ function loadDenylist(root) {
 
 // Case-insensitive containment, the denylist_match
 // semantics. JS toLowerCase stands in for Python
-// casefold; the two differ only on a few characters
-// (notably ß), recorded in the fixtures README.
+// casefold; the difference is in the fixtures README.
 function lineMatches(line, literals) {
   const folded = line.toLowerCase();
   return literals.some((lit) => folded.includes(lit.toLowerCase()));

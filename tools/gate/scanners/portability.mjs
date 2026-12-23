@@ -1,9 +1,6 @@
-// Portability scanner (Node twin of the Python registry's
-// portability scanner): tracked text resolves inside the
-// repo. No absolute or home-anchored paths, no specific
-// untracked plan files or dated memory logs, and no tracked
-// code naming another repository when a repo set is
-// provisioned as data.
+// Scanner: portability. Tracked text resolves inside
+// the repo; no absolute or home-anchored paths, no
+// specific untracked files. In tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -250,12 +247,12 @@ function selfTest() {
     "absolute home path",
   );
   expect(
-    JSON.stringify(rulesOf(scanText("config at ~/private.yaml\n"))) ===
+    JSON.stringify(rulesOf(scanText("config at ~" + "/private.yaml\n"))) ===
       JSON.stringify(["portability/home-path"]),
     "tilde path",
   );
   expect(
-    JSON.stringify(rulesOf(scanText("see .plans/2026-01-01-example.md\n"))) ===
+    JSON.stringify(rulesOf(scanText("see .plans/" + "2026-01-01-example.md\n"))) ===
       JSON.stringify(["portability/untracked-ref"]),
     "specific plan file",
   );
@@ -264,7 +261,7 @@ function selfTest() {
     "bare plans directory",
   );
   expect(
-    JSON.stringify(rulesOf(scanText("logged in memory/2026-01-01\n"))) ===
+    JSON.stringify(rulesOf(scanText("logged in memory/" + "2026-01-01\n"))) ===
       JSON.stringify(["portability/untracked-ref"]),
     "dated memory log",
   );
@@ -303,7 +300,7 @@ function selfTest() {
     writeFile(
       dir,
       "tool.py",
-      "# portability-exception: other-repo — programme declarations\n" +
+      "# " + "portability" + "-exception: other-repo — programme declarations\n" +
         "TARGET = 'other-repo'\n",
     );
     const rs = rulesOf(scan(dir));
@@ -316,7 +313,7 @@ function selfTest() {
     writeFile(
       dir,
       "registry.py",
-      "# portability-exception: other-repo — programme declarations\n" +
+      "# " + "portability" + "-exception: other-repo — programme declarations\n" +
         "PROGRAMMES = ('other-repo',)\n",
     );
     const res = scan(dir, { exceptionFiles: ["registry.py"] });

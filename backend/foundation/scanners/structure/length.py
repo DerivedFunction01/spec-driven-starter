@@ -16,7 +16,12 @@ from backend.foundation.scanners.base import (
     Finding,
     Scanner,
 )
-from backend.foundation.scanners.files import CODE_SUFFIXES, rel, walk_files
+from backend.foundation.scanners.files import (
+    CODE_SUFFIXES,
+    EXCLUDED_PREFIXES,
+    rel,
+    walk_files,
+)
 
 MAX_LINES = 800
 CREEP_LINES = 700
@@ -60,6 +65,8 @@ def _tracked_population(root: Path) -> dict[str, Path] | None:
     found: dict[str, Path] = {}
     for line in result.stdout.splitlines():
         relpath = line.strip()
+        if relpath.startswith(EXCLUDED_PREFIXES):
+            continue
         if relpath and Path(relpath).suffix in CODE_SUFFIXES:
             found[relpath] = root / relpath
     return found

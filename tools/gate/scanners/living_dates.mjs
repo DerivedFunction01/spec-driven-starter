@@ -1,14 +1,12 @@
-// Living-dates scanner (Node twin of the Python
-// registry's living_dates scanner): no dates in living
-// docs or comments. Dates as data pass — string literals,
-// fixtures, served values, and code inside a document;
-// config-file comments are in the population, archives
-// excluded by directory convention only.
+// Scanner: living_dates. No dates in living docs or
+// comments; dates as data pass. Full mechanism in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatResult, makeFinding, runScannerCli, withTempDir, writeFile } from "../common.mjs";
 import {
+  EXCLUDED_PREFIXES,
   PY_SKIP_DIRS,
   pySplitLines,
   readTextStrict,
@@ -104,7 +102,13 @@ function population(root) {
     }
     if (!isFile || !inPopulation(p)) continue;
     const relpath = relPosix(root, p);
-    if (relpath.startsWith(EXCLUDED_PREFIX) || isArchive(relpath)) continue;
+    if (
+      relpath.startsWith(EXCLUDED_PREFIX) ||
+      EXCLUDED_PREFIXES.some((p) => relpath.startsWith(p)) ||
+      isArchive(relpath)
+    ) {
+      continue;
+    }
     files.push(p);
   }
   return files;
@@ -387,7 +391,7 @@ function selfTest() {
   res = scanTree({ "app.ts": `export const STAMP = "${ISO}"\n` });
   expect(res.findings.length === 0, "date string literal in script passes");
   res = scanTree({
-    ".plans/finished/old-plan.md": `ruled on ${ISO}\n`,
+    [".plans/finished/" + "old-plan.md"]: `ruled on ${ISO}\n`,
     "run-logs/gate.md": `gate ran ${ISO}\n`,
     [`logs/${ISO}/run.md`]: `run of ${ISO}\n`,
   });

@@ -333,3 +333,73 @@ are project data:
   { "scopes": ["src/shell", "src/surfaces"] }
 
 Defaults: src/shell, src/surfaces, src/components.
+
+## denylist
+
+Denylist scanner (Node twin of the Python registry's
+denylist scanner): personal literals from an untracked
+file. STARTER_DENYLIST_FILE wins, never falling back;
+else the default under var/config/ applies when present.
+No list, no findings; matching is the shared semantics:
+a line matches when it contains a provisioned literal in
+any case variant of either side.
+
+## living_dates
+
+Living-dates scanner (Node twin of the Python
+registry's living_dates scanner): no dates in living
+docs or comments. Dates as data pass — string literals,
+fixtures, served values, and code inside a document;
+config-file comments are in the population, archives
+excluded by directory convention only.
+
+## path_discipline
+
+Path-discipline scanner (Node twin of the Python
+registry's path_discipline scanner): path derivation
+has one spine. Text-level scan in the Python form's
+discipline: root climbs, cwd roots, hardcoded home
+roots, and hardcoded PATH literals in shell outside
+the paths spine are findings.
+
+## portability
+
+Portability scanner (Node twin of the Python registry's
+portability scanner): tracked text resolves inside the
+repo. No absolute or home-anchored paths, no specific
+untracked plan files or dated memory logs, and no tracked
+code naming another repository when a repo set is
+provisioned as data.
+
+## time_ownership
+
+Time-ownership scanner (Node twin of the Python
+registry's time_ownership scanner): one home owns
+date/time derivation. Shape-based scan in the Python
+form's discipline: a thin wrapper performing one
+family's intent is a private copy. The family map is
+data; extend it, not the rules.
+
+## writer_uniqueness
+
+Writer-uniqueness scanner (Node twin of the Python
+registry's writer_uniqueness scanner): one homed
+stage+rename writer. Shape-based scan in the Python
+form's discipline: truncate-writes to state-shaped
+paths and re-implemented stage+rename protocols
+outside the writer home are findings.
+
+# Gate base modules
+
+## pyast
+
+A small structural reader for Python source, shared by
+the Node twins of the AST-shaped registry scanners
+(time_ownership, writer_uniqueness) and by the comment
+and docstring surfaces of living_dates. It tokenizes,
+groups logical lines, builds the def/class block tree,
+and extracts call sites and statement shapes. It is a
+shape reader, not a Python interpreter: f-string
+interiors are opaque string content, and decorator
+expressions ride their def's header, as documented in
+the fixtures README.

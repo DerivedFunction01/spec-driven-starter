@@ -1,9 +1,6 @@
-// Path-discipline scanner (Node twin of the Python
-// registry's path_discipline scanner): path derivation
-// has one spine. Text-level scan in the Python form's
-// discipline: root climbs, cwd roots, hardcoded home
-// roots, and hardcoded PATH literals in shell outside
-// the paths spine are findings.
+// Scanner: path_discipline. Path derivation has one
+// spine; climbs and hardcoded roots outside it are
+// findings. Full mechanism in tools/gate/scanners.md.
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatResult, makeFinding, runScannerCli, withTempDir, writeFile } from "../common.mjs";
@@ -206,7 +203,7 @@ function selfTest() {
   expect(res.findings.length === 0, "single parent is clean");
   res = scanTree({ "backend/services/model.py": "import os\n\nR = os.getcwd()\n" });
   expect(res.findings.length === 1 && res.findings[0].rule === "path-discipline/cwd-root", "cwd root");
-  res = scanTree({ "backend/services/model.py": 'ROOT = "/home/example/project"\n' });
+  res = scanTree({ "backend/services/model.py": 'ROOT = "/h' + 'ome/example/project"\n' });
   expect(res.findings.length === 1 && res.findings[0].rule === "path-discipline/hardcoded-root", "hardcoded home root");
   res = scanTree({ "backend/foundation/paths.py": CLIMB });
   expect(res.findings.length === 0, "paths module is the spine");

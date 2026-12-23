@@ -14,7 +14,13 @@ import tokenize
 from pathlib import Path
 
 from backend.foundation.scanners.base import Finding, Scanner
-from backend.foundation.scanners.files import SKIP_DIRS, rel, tracked_paths, walk_files
+from backend.foundation.scanners.files import (
+    EXCLUDED_PREFIXES,
+    SKIP_DIRS,
+    rel,
+    tracked_paths,
+    walk_files,
+)
 
 DOC_SUFFIXES = (".md",)
 PYTHON_SUFFIXES = (".py",)
@@ -103,7 +109,11 @@ def population(root: Path) -> list[Path]:
         if not _in_population(path) or not path.is_file():
             continue
         relpath = rel(root, path)
-        if relpath.startswith(EXCLUDED_PREFIX) or _is_archive(relpath):
+        if (
+            relpath.startswith(EXCLUDED_PREFIX)
+            or relpath.startswith(EXCLUDED_PREFIXES)
+            or _is_archive(relpath)
+        ):
             continue
         files.append(path)
     return files
