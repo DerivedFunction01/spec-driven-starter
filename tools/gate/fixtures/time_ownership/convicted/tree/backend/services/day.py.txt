@@ -1,0 +1,2 @@
+def day_of(dt):
+    return dt.isoformat()[:10]

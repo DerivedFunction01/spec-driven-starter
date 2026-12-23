@@ -1,0 +1,2 @@
+def save(data):
+    open('state/store.json', 'w').write(data)

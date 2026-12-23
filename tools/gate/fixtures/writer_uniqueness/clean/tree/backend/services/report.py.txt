@@ -1,0 +1,5 @@
+from pathlib import Path
+
+
+def save(data):
+    Path('out.txt').write_text(data)

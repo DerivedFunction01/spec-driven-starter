@@ -1,0 +1,7 @@
+import os
+
+
+def save(path, data):
+    tmp = path.with_suffix('.tmp')
+    tmp.write_text(data)
+    os.replace(tmp, path)

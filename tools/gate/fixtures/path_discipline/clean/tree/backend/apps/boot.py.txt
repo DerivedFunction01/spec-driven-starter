@@ -1,0 +1,4 @@
+import importlib.util
+
+SPEC = importlib.util.spec_from_file_location('p', 'paths.py')
+ROOT = Path(__file__).parents[2]
