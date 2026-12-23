@@ -123,17 +123,23 @@ for (const file of onDisk) {
 }
 for (const file of claimed.keys()) {
   if (!onDisk.includes(file)) {
-    fail(`partition: ${file} is claimed by ${claimed.get(file)} but not on disk`, 65);
+    fail(
+      `partition: ${file} is claimed by ${claimed.get(file)} but not on disk`,
+      65,
+    );
   }
 }
 
 let specs = FAMILIES[shard].map((file) => join("tests", "e2e", file));
 if (only !== null) {
   specs = specs.filter((path) => path.includes(only));
-  if (specs.length === 0) fail(`--only ${only} matches no file in shard ${shard}`, 64);
+  if (specs.length === 0)
+    fail(`--only ${only} matches no file in shard ${shard}`, 64);
 }
 if (specs.length === 0) {
-  console.log(`e2e-shard ${shard}: family carries no specs yet — nothing to run`);
+  console.log(
+    `e2e-shard ${shard}: family carries no specs yet — nothing to run`,
+  );
   process.exit(0);
 }
 
@@ -143,13 +149,20 @@ if (sha !== null) {
     cwd: repoRoot,
     encoding: "utf8",
   });
-  const dirty = spawnSync("git", ["status", "--porcelain", "--untracked-files=no"], {
-    cwd: repoRoot,
-    encoding: "utf8",
-  });
+  const dirty = spawnSync(
+    "git",
+    ["status", "--porcelain", "--untracked-files=no"],
+    {
+      cwd: repoRoot,
+      encoding: "utf8",
+    },
+  );
   const actual = (head.stdout ?? "").trim();
   if (head.status !== 0 || actual !== sha) {
-    fail(`tree assertion: HEAD is ${actual || "(unreadable)"}, expected ${sha}`, 66);
+    fail(
+      `tree assertion: HEAD is ${actual || "(unreadable)"}, expected ${sha}`,
+      66,
+    );
   }
   if ((dirty.stdout ?? "").trim() !== "") {
     fail("tree assertion: tracked tree is dirty", 66);
@@ -168,14 +181,21 @@ function portFree(candidate) {
 }
 
 if (!(await portFree(port))) {
-  fail(`port ${port} is busy before the run — another suite owns it; pass --port`, 69);
+  fail(
+    `port ${port} is busy before the run — another suite owns it; pass --port`,
+    69,
+  );
 }
 
 // The browser binary, ensured the canonical way (idempotent).
-const install = spawnSync("pnpm", ["exec", "playwright", "install", "chromium"], {
-  cwd: repoRoot,
-  stdio: "inherit",
-});
+const install = spawnSync(
+  "pnpm",
+  ["exec", "playwright", "install", "chromium"],
+  {
+    cwd: repoRoot,
+    stdio: "inherit",
+  },
+);
 if (install.status !== 0) {
   fail("playwright install chromium failed", install.status ?? 1);
 }
@@ -184,11 +204,15 @@ const scratch = mkdtempSync(join(tmpdir(), `starter-e2e-shard-${shard}-`));
 console.log(
   `e2e-shard ${shard}: ${specs.length} spec file(s), port ${port}, workers ${workers}, scratch ${scratch}`,
 );
-const child = spawn("pnpm", ["exec", "playwright", "test", ...specs, "--workers", workers], {
-  cwd: repoRoot,
-  stdio: "inherit",
-  env: { ...process.env, E2E_PORT: port, E2E_SCRATCH: scratch },
-});
+const child = spawn(
+  "pnpm",
+  ["exec", "playwright", "test", ...specs, "--workers", workers],
+  {
+    cwd: repoRoot,
+    stdio: "inherit",
+    env: { ...process.env, E2E_PORT: port, E2E_SCRATCH: scratch },
+  },
+);
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => {
     child.kill(signal);
@@ -200,7 +224,9 @@ const status = await new Promise((resolve) => {
 
 // The final leg: the port must be free again (teardown).
 if (!(await portFree(port))) {
-  console.error(`e2e-shard ${shard}: TEARDOWN_FAIL — port ${port} still bound after the run`);
+  console.error(
+    `e2e-shard ${shard}: TEARDOWN_FAIL — port ${port} still bound after the run`,
+  );
   process.exit(status === 0 ? 97 : status);
 }
 console.log(`e2e-shard ${shard}: port ${port} free after the run`);
