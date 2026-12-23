@@ -15,6 +15,11 @@ SKIP_DIRS = frozenset(
     {".git", ".plans", "__pycache__", "node_modules", "var", "workbench", ".venv"}
 )
 
+# Repo-relative prefixes never in a whole-tree population: the
+# Node gate's fixture corpus, whose convicted trees exist to be
+# convicted when staged as a scan target, not as tree content.
+EXCLUDED_PREFIXES: tuple[str, ...] = ("tools/gate/fixtures/",)
+
 # The tracked-code population: the suffixes whose files are
 # authored code, counted by the length scanner and scanned
 # as code by the content scanners. One home for the set.
@@ -29,6 +34,8 @@ def walk_files(root: Path, suffixes: tuple[str, ...]) -> list[Path]:
             continue
         rel_parts = path.relative_to(root).parts
         if any(part in SKIP_DIRS for part in rel_parts[:-1]):
+            continue
+        if path.relative_to(root).as_posix().startswith(EXCLUDED_PREFIXES):
             continue
         found.append(path)
     return found

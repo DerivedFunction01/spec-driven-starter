@@ -41,10 +41,10 @@ EXTRA_FILES = (".gitignore",)
 # in fixture trees; their own source is not content under scan.
 EXCLUDED_PREFIX = "tests/scanners/"
 
-# Files that may declare portability-exception directives.
-# Empty today: the tree needs none. Add a path here only
-# together with the directive it relies on, in that file.
-EXCEPTION_FILES: tuple[str, ...] = ()
+# Files that may declare portability-exception directives;
+# add a path only with the directive it relies on, in that
+# file (capture-rendered.mjs: browser discovery candidates).
+EXCEPTION_FILES: tuple[str, ...] = ("tools/gate/capture-rendered.mjs",)
 
 _MARKER = "portability" + "-exception:"
 EXCEPTION_DIRECTIVE_RE = re.compile(re.escape(_MARKER) + r"\s*(\S+)\s+—\s*(\S.*)$")

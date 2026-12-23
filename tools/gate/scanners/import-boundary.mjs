@@ -1,30 +1,7 @@
 #!/usr/bin/env node
-// Scanner: import-boundary
-// Rule: IMPORT-BOUNDARY.
-//
-// Whole-tree unidirectional layer boundaries for TypeScript and
-// JavaScript trees: the tree is divided into zones (directory
-// subtrees), and each zone declares the zones it may not import.
-// Relative import specifiers are resolved against the tree and
-// judged zone to zone; bare package specifiers are out of scope,
-// and path aliases are not resolved (a tree that routes imports
-// through aliases declares its zones over the aliased layout or
-// accepts the blind spot). The zone map is project data, supplied
-// by the target tree:
-//
-//   tools/gate/data/import-boundary.json
-//   { "zones": [
-//       { "name": "models", "dir": "src/models",
-//         "mayNotImport": ["*"] },
-//       { "name": "core", "dir": "src/core",
-//         "mayNotImport": ["shell", "adapters"] }
-//     ],
-//     "extensions": [".ts", ".tsx"] }
-//
-// A zone whose directory is missing or holds no source files is
-// a fail-closed error: a declared boundary over nothing is a
-// defect in the declaration. With no data file the leg runs
-// unconfigured and records a notice; it convicts nothing.
+// Scanner: import-boundary (rule IMPORT-BOUNDARY).
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";

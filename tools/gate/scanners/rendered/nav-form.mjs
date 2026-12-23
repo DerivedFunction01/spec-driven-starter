@@ -1,20 +1,7 @@
 #!/usr/bin/env node
-// Scanner: nav-form
-// Rule: NAV-FORM.
-//
-// A <nav> landmark without an accessible name (aria-label or
-// aria-labelledby) is flagged (notice): with more than one
-// navigation landmark in a shell, an unnamed one cannot be
-// told from the others. Part of the TSX accessibility set,
-// with component-roles and duplicate-labels; the same intent
-// as the Python registry's a11y_static leg, over TSX source
-// rather than served HTML. The component directories scanned
-// are project data:
-//
-//   tools/gate/data/nav-form.json
-//   { "scopes": ["src/shell", "src/surfaces"] }
-//
-// Defaults: src/shell, src/surfaces, src/components.
+// Scanner: nav-form (rule NAV-FORM).
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";

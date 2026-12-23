@@ -95,3 +95,19 @@ with the programme, not in the snapshot.
 | `page-growth` | Height growth and overflow as the viewport narrows | capture records at two or more viewports: height, overflow |
 | `parity` | The same surface under its declared states (widths, themes) presenting the same content: no state drops what another carries, and any declared expected background holds | one state record per state: body text length, computed background |
 | `truncation` | Visible text clipped against its full text | elements checked, clipped count |
+
+## The reference capture
+
+`tools/gate/capture-rendered.mjs` is the reference capture: it renders
+the declared artifact in a headless Chromium over the DevTools
+protocol (system Node only, no dependencies) and writes one evidence
+snapshot per family under `evidence/`.
+
+    node tools/gate/capture-rendered.mjs [--target <dir>]
+      [--config <capture.json>] [--out-dir <dir>]
+
+Browser discovery, in order: the CHROMIUM_PATH binary when named, the
+Playwright cache's headless shells, full Chromium builds, and the
+system install paths. The system paths are the discovery mechanism;
+each is declared in the file as a portability exception, per exact
+string, under the portability scanner's registry.

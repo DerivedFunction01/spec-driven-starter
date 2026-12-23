@@ -1,18 +1,7 @@
 #!/usr/bin/env node
-// Scanner: header-actions
-// Rule: HEADER-ACTIONS.
-//
-// A header block carrying more inline actions than the cap is
-// flagged (notice): past a handful of actions, a header stops
-// reading as a header and the actions belong in an overflow or
-// a toolbar. The cap and the component directories scanned
-// are project data:
-//
-//   tools/gate/data/header-actions.json
-//   { "scopes": ["src/shell"], "maxActions": 6 }
-//
-// Defaults: scopes src/shell, src/surfaces, src/components;
-// cap 6.
+// Scanner: header-actions (rule HEADER-ACTIONS).
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";

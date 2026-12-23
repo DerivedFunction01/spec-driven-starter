@@ -1,17 +1,7 @@
 #!/usr/bin/env node
-// Scanner: chrome-membership
-// Rule: CHROME-MEMBERSHIP.
-//
-// One home per surface, and retired homes stay retired. Which
-// homes are required and which are retired is project data:
-//
-//   tools/gate/data/chrome-membership.json
-//   { "required": ["src/shell"],
-//     "retired": ["src/app/App.tsx", "src/themes"] }
-//
-// A required home that does not stand is an error; a retired
-// home that stands again is an error. With no data file the
-// leg runs unconfigured and records a notice.
+// Scanner: chrome-membership (rule CHROME-MEMBERSHIP).
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";

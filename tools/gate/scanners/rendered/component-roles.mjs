@@ -1,17 +1,7 @@
 #!/usr/bin/env node
-// Scanner: component-roles
-// Rule: COMPONENT-ROLES.
-//
-// A clickable element that is not a button must say what it is:
-// a <div> or <span> carrying onClick without an explicit role
-// attribute is flagged (notice). Part of the TSX accessibility
-// set, with duplicate-labels and nav-form. The component
-// directories scanned are project data:
-//
-//   tools/gate/data/component-roles.json
-//   { "scopes": ["src/shell", "src/surfaces"] }
-//
-// Defaults: src/shell, src/surfaces, src/components.
+// Scanner: component-roles (rule COMPONENT-ROLES).
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";

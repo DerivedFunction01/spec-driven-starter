@@ -1,26 +1,7 @@
 #!/usr/bin/env node
-// Scanner: adapter-sniff
-// Rule: AMBIENT-STATE.
-//
-// The adapter layer receives its inputs explicitly; it never
-// sniffs ambient runtime state. The generic form of the rule
-// bans reads of ambient location and URL state inside the
-// adapter layer's directories. The scope directories and the
-// banned-pattern list are project data:
-//
-//   tools/gate/data/adapter-sniff.json
-//   { "scopes": ["src/adapters"],
-//     "banned": [{ "id": "AMBIENT-HISTORY",
-//                  "pattern": "\\bhistory\\s*\\.\\s*state\\b" }] }
-//
-// Defaults: scope src/adapters, and the ambient-URL set
-// (window.location, document.location, location.search,
-// location.hash, URLSearchParams). Comments are stripped
-// before matching, with offsets preserved, so a mention in a
-// comment is not a read. A scope directory that stands but
-// holds no source files is a fail-closed error; a tree with
-// no adapter scope at all records a notice and convicts
-// nothing.
+// Scanner: adapter-sniff (rule AMBIENT-STATE).
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";

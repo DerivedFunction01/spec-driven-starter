@@ -1,26 +1,7 @@
 #!/usr/bin/env node
-// Scanner: typographic-separators
-// Rules: SEP-000 (fail-closed), SEP-001 (separator characters),
-// SEP-002 (separator glyph encodings).
-//
-// Separation between items is structural, never a character:
-// em/en dashes, middots, and bullets -- as literal characters,
-// HTML entities, or JS/CSS escapes -- never serve as item
-// separation in rendered text, and a spaced pipe never joins
-// items in UI strings. The scan population is the target's
-// rendered-text roots (directories that carry UI text), named
-// in the scanner's data file when the defaults do not fit:
-//
-//   tools/gate/data/typographic-separators.json
-//   { "roots": ["src", "public"],
-//     "extensions": [".tsx", ".css", ".html"],
-//     "ignoreFiles": ["src/io/userPaste.ts"],
-//     "bundleDirs": ["dist-hosted"] }
-//
-// Defaults: roots src, app, components, ui, public, frontend,
-// web, shell, surfaces, dist-hosted, plus top-level files with a
-// scanned extension. bundleDirs name built-output directories
-// whose files get the one exact-match exemption below.
+// Scanner: typographic-separators.
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
@@ -102,11 +83,9 @@ const IGNORE_PIPE_PATTERNS = [
   /^\s*(?:readonly\s+)?\w+\??:\s*["'\./\w<>\[\]-]+\s*\|\s*["'\./\w<>\[\]-]+/,
 ];
 
-// Exact fragment of a widely shipped framework bundle's XML
-// attribute-name regex (minified React DOM): its middot escape
-// is a character class, not a separator. The exemption is this
-// exact string, in bundled HTML only; a partial or relocated
-// copy earns no exemption.
+// Exact fragment of a framework bundle's attribute-name regex:
+// its middot escape is a character class, not a separator. The
+// exemption is this exact string, in bundled HTML only.
 const BUNDLE_ATTR_REGEX_SNIPPET =
   "\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
 

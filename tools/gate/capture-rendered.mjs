@@ -1,12 +1,7 @@
 #!/usr/bin/env node
-// Reference capture for the rendered snapshot family: renders
-// the declared artifact in a headless Chromium over the
-// DevTools protocol (system Node only, no dependencies) and
-// writes one evidence snapshot per family under evidence/.
-// The contract it satisfies is rendered-contract.md.
-//
-//   node tools/gate/capture-rendered.mjs [--target <dir>]
-//     [--config <capture.json>] [--out-dir <dir>]
+// Reference capture for the rendered snapshot family, under
+// the contract in rendered-contract.md (see its capture
+// section for the invocation and the discovery order).
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
@@ -16,10 +11,9 @@ import { sha256Hex } from "./common.mjs";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// Candidate browsers in preference order: an explicitly named
-// binary first, then the headless shells (built for this use),
-// then full Chromium builds and system paths. Launch tries each
-// candidate until one announces a DevTools socket.
+// Candidate browsers in preference order: a named binary, the
+// headless shells, then full builds and system paths. Launch
+// tries each until one announces a DevTools socket.
 function findBrowsers() {
   const candidates = [];
   for (const env of ["CHROMIUM_PATH", "CHROME_PATH"]) {
@@ -35,7 +29,12 @@ function findBrowsers() {
       candidates.push(path.join(cache, d, "chrome-linux", "chrome"));
     }
   }
-  candidates.push("/opt/meta-chromium/chrome", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome");
+  candidates.push(
+    "/opt/meta-chromium/chrome", // portability-exception: /opt/meta-chromium/chrome — a browser discovery candidate; system install locations are the mechanism
+    "/usr/bin/chromium", // portability-exception: /usr/bin/chromium — a browser discovery candidate; system install locations are the mechanism
+    "/usr/bin/chromium-browser", // portability-exception: /usr/bin/chromium-browser — a browser discovery candidate; system install locations are the mechanism
+    "/usr/bin/google-chrome", // portability-exception: /usr/bin/google-chrome — a browser discovery candidate; system install locations are the mechanism
+  );
   return [...new Set(candidates)].filter((p) => fs.existsSync(p));
 }
 
@@ -286,7 +285,7 @@ async function main() {
 
   const candidates = findBrowsers();
   if (candidates.length === 0) {
-    console.error("capture-rendered: no Chromium executable found (CHROMIUM_PATH, the Playwright cache, /opt/meta-chromium, /usr/bin searched); capture is the consuming programme's act with its own instrument");
+    console.error("capture-rendered: no Chromium executable found (CHROMIUM_PATH, the Playwright cache, /opt/meta-chromium and the system browser paths searched); capture is the consuming programme's act with its own instrument"); // portability-exception: /opt/meta-chromium — a discovery root named in the no-browser message
     process.exit(1);
   }
   const { proc, cdp } = await launchBrowser(candidates);
@@ -384,10 +383,9 @@ async function main() {
         growthViolations.push(`Height growth ratio ${ratio.toFixed(2)} exceeds the declared bar ${config.growth_max_ratio}`);
       }
     }
-    // Parity grades agreement across the declared states: the
-    // same content present in every state, and any background
-    // the configuration declares. A state that drops content
-    // the fullest state carries is the parity defect.
+    // Parity grades agreement across the declared states; a
+    // state that drops content the fullest state carries is
+    // the parity defect.
     const parityViolations = [];
     const fullest = Math.max(...parityStates.map((s) => s.body_text_length));
     const band = config.parity_text_band ?? 0.5;

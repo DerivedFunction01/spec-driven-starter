@@ -170,3 +170,166 @@ pack manifests) — the census's ruling is that the pack-manifest
 scope does not cross; the generic form scans the roots the
 target declares, defaulting to src/. The PROV-STAND-IN rule id
 and its provenance citation are the tracker's programme record.
+
+## adapter-sniff
+
+Scanner: adapter-sniff
+Rule: AMBIENT-STATE.
+
+The adapter layer receives its inputs explicitly; it never
+sniffs ambient runtime state. The generic form of the rule
+bans reads of ambient location and URL state inside the
+adapter layer's directories. The scope directories and the
+banned-pattern list are project data:
+
+  tools/gate/data/adapter-sniff.json
+  { "scopes": ["src/adapters"],
+    "banned": [{ "id": "AMBIENT-HISTORY",
+                 "pattern": "\\bhistory\\s*\\.\\s*state\\b" }] }
+
+Defaults: scope src/adapters, and the ambient-URL set
+(window.location, document.location, location.search,
+location.hash, URLSearchParams). Comments are stripped
+before matching, with offsets preserved, so a mention in a
+comment is not a read. A scope directory that stands but
+holds no source files is a fail-closed error; a tree with
+no adapter scope at all records a notice and convicts
+nothing.
+
+## import-boundary
+
+Scanner: import-boundary
+Rule: IMPORT-BOUNDARY.
+
+Whole-tree unidirectional layer boundaries for TypeScript and
+JavaScript trees: the tree is divided into zones (directory
+subtrees), and each zone declares the zones it may not import.
+Relative import specifiers are resolved against the tree and
+judged zone to zone; bare package specifiers are out of scope,
+and path aliases are not resolved (a tree that routes imports
+through aliases declares its zones over the aliased layout or
+accepts the blind spot). The zone map is project data, supplied
+by the target tree:
+
+  tools/gate/data/import-boundary.json
+  { "zones": [
+      { "name": "models", "dir": "src/models",
+        "mayNotImport": ["*"] },
+      { "name": "core", "dir": "src/core",
+        "mayNotImport": ["shell", "adapters"] }
+    ],
+    "extensions": [".ts", ".tsx"] }
+
+A zone whose directory is missing or holds no source files is
+a fail-closed error: a declared boundary over nothing is a
+defect in the declaration. With no data file the leg runs
+unconfigured and records a notice; it convicts nothing.
+
+## typographic-separators
+
+Scanner: typographic-separators
+Rules: SEP-000 (fail-closed), SEP-001 (separator characters),
+SEP-002 (separator glyph encodings).
+
+Separation between items is structural, never a character:
+em/en dashes, middots, and bullets -- as literal characters,
+HTML entities, or JS/CSS escapes -- never serve as item
+separation in rendered text, and a spaced pipe never joins
+items in UI strings. The scan population is the target's
+rendered-text roots (directories that carry UI text), named
+in the scanner's data file when the defaults do not fit:
+
+  tools/gate/data/typographic-separators.json
+  { "roots": ["src", "public"],
+    "extensions": [".tsx", ".css", ".html"],
+    "ignoreFiles": ["src/io/userPaste.ts"],
+    "bundleDirs": ["dist-hosted"] }
+
+Defaults: roots src, app, components, ui, public, frontend,
+web, shell, surfaces, dist-hosted, plus top-level files with a
+scanned extension. bundleDirs name built-output directories
+whose files get the one exact-match exemption below.
+
+## chrome-membership
+
+Scanner: chrome-membership
+Rule: CHROME-MEMBERSHIP.
+
+One home per surface, and retired homes stay retired. Which
+homes are required and which are retired is project data:
+
+  tools/gate/data/chrome-membership.json
+  { "required": ["src/shell"],
+    "retired": ["src/app/App.tsx", "src/themes"] }
+
+A required home that does not stand is an error; a retired
+home that stands again is an error. With no data file the
+leg runs unconfigured and records a notice.
+
+## component-roles
+
+Scanner: component-roles
+Rule: COMPONENT-ROLES.
+
+A clickable element that is not a button must say what it is:
+a <div> or <span> carrying onClick without an explicit role
+attribute is flagged (notice). Part of the TSX accessibility
+set, with duplicate-labels and nav-form. The component
+directories scanned are project data:
+
+  tools/gate/data/component-roles.json
+  { "scopes": ["src/shell", "src/surfaces"] }
+
+Defaults: src/shell, src/surfaces, src/components.
+
+## duplicate-labels
+
+Scanner: duplicate-labels
+Rule: DUPLICATE-LABELS.
+
+Two controls in one component file carrying the same literal
+aria-label cannot be told apart by a screen reader user; the
+duplication is flagged (notice). Part of the TSX
+accessibility set, with component-roles and nav-form. The
+component directories scanned are project data:
+
+  tools/gate/data/duplicate-labels.json
+  { "scopes": ["src/shell", "src/surfaces"] }
+
+Defaults: src/shell, src/surfaces, src/components.
+
+## header-actions
+
+Scanner: header-actions
+Rule: HEADER-ACTIONS.
+
+A header block carrying more inline actions than the cap is
+flagged (notice): past a handful of actions, a header stops
+reading as a header and the actions belong in an overflow or
+a toolbar. The cap and the component directories scanned
+are project data:
+
+  tools/gate/data/header-actions.json
+  { "scopes": ["src/shell"], "maxActions": 6 }
+
+Defaults: scopes src/shell, src/surfaces, src/components;
+cap 6.
+
+## nav-form
+
+Scanner: nav-form
+Rule: NAV-FORM.
+
+A <nav> landmark without an accessible name (aria-label or
+aria-labelledby) is flagged (notice): with more than one
+navigation landmark in a shell, an unnamed one cannot be
+told from the others. Part of the TSX accessibility set,
+with component-roles and duplicate-labels; the same intent
+as the Python registry's a11y_static leg, over TSX source
+rather than served HTML. The component directories scanned
+are project data:
+
+  tools/gate/data/nav-form.json
+  { "scopes": ["src/shell", "src/surfaces"] }
+
+Defaults: src/shell, src/surfaces, src/components.

@@ -1,17 +1,7 @@
 #!/usr/bin/env node
-// Scanner: duplicate-labels
-// Rule: DUPLICATE-LABELS.
-//
-// Two controls in one component file carrying the same literal
-// aria-label cannot be told apart by a screen reader user; the
-// duplication is flagged (notice). Part of the TSX
-// accessibility set, with component-roles and nav-form. The
-// component directories scanned are project data:
-//
-//   tools/gate/data/duplicate-labels.json
-//   { "scopes": ["src/shell", "src/surfaces"] }
-//
-// Defaults: src/shell, src/surfaces, src/components.
+// Scanner: duplicate-labels (rule DUPLICATE-LABELS).
+// Full mechanism, data contract, and lift notes in
+// tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
