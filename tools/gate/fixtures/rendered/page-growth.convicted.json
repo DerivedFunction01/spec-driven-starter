@@ -1,0 +1,31 @@
+{
+  "schema": "rendered-evidence-v1",
+  "scanner": "page-growth",
+  "captured_at": "2026-01-01T00:00:00.000Z",
+  "artifact": "dist/sample.html",
+  "artifact_sha256": "",
+  "instrument": "fixture",
+  "facts": {
+    "captures": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "height": 1240,
+        "overflow_x": 0
+      },
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "height": 1310,
+        "overflow_x": 0
+      }
+    ]
+  },
+  "violations": [
+    "Horizontal overflow at 1280x720: 96px"
+  ]
+}

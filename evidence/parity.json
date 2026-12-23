@@ -1,0 +1,28 @@
+{
+  "schema": "rendered-evidence-v1",
+  "captured_at": "2026-12-23T21:11:30.278Z",
+  "artifact": "frontend/index.html",
+  "artifact_sha256": "8ab45f9b5bef6e6cf66ce3d334bffdd1124db8ff85d65b285c6641823a98062f",
+  "instrument": "capture-rendered.mjs (CDP) + HeadlessChrome/156.0.8078.4",
+  "scanner": "parity",
+  "facts": {
+    "states": [
+      {
+        "state": "1440x900",
+        "body_text_length": 74,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "state": "1280x720",
+        "body_text_length": 74,
+        "background": "rgba(0, 0, 0, 0)"
+      },
+      {
+        "state": "390x844",
+        "body_text_length": 74,
+        "background": "rgba(0, 0, 0, 0)"
+      }
+    ]
+  },
+  "violations": []
+}

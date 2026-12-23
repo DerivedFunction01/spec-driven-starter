@@ -1,0 +1,15 @@
+{
+  "schema": "rendered-evidence-v1",
+  "scanner": "block-separation",
+  "captured_at": "2026-01-01T00:00:00.000Z",
+  "artifact": "dist/sample.html",
+  "artifact_sha256": "",
+  "instrument": "fixture",
+  "facts": {
+    "sections_checked": 6,
+    "overlap_pairs": 0
+  },
+  "violations": [
+    "Sibling sections overlap (SECTION#kits vs SECTION#summary)"
+  ]
+}

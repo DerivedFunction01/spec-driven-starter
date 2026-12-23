@@ -1,0 +1,40 @@
+{
+  "schema": "rendered-evidence-v1",
+  "captured_at": "2026-12-23T21:11:30.278Z",
+  "artifact": "frontend/index.html",
+  "artifact_sha256": "8ab45f9b5bef6e6cf66ce3d334bffdd1124db8ff85d65b285c6641823a98062f",
+  "instrument": "capture-rendered.mjs (CDP) + HeadlessChrome/156.0.8078.4",
+  "scanner": "geometry",
+  "facts": {
+    "captures": [
+      {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scroll_width": 1440,
+        "overflow_x": 0,
+        "body_text_length": 74
+      },
+      {
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "scroll_width": 1280,
+        "overflow_x": 0,
+        "body_text_length": 74
+      },
+      {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scroll_width": 390,
+        "overflow_x": 0,
+        "body_text_length": 74
+      }
+    ]
+  },
+  "violations": []
+}

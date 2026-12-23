@@ -1,0 +1,23 @@
+{
+  "schema": "rendered-evidence-v1",
+  "scanner": "axe",
+  "captured_at": "2026-01-01T00:00:00.000Z",
+  "artifact": "dist/sample.html",
+  "artifact_sha256": "",
+  "instrument": "fixture",
+  "facts": {
+    "checks_run": [
+      "html-lang",
+      "img-alt",
+      "duplicate-ids",
+      "button-accessible-name"
+    ],
+    "counts": {
+      "imgs": 3,
+      "buttons": 5,
+      "ids": 12,
+      "dup_ids": 0
+    }
+  },
+  "violations": []
+}

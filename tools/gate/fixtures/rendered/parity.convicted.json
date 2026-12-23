@@ -1,0 +1,25 @@
+{
+  "schema": "rendered-evidence-v1",
+  "scanner": "parity",
+  "captured_at": "2026-01-01T00:00:00.000Z",
+  "artifact": "dist/sample.html",
+  "artifact_sha256": "",
+  "instrument": "fixture",
+  "facts": {
+    "states": [
+      {
+        "state": "1440x900",
+        "body_text_length": 812,
+        "background": "rgb(255, 255, 255)"
+      },
+      {
+        "state": "390x844",
+        "body_text_length": 812,
+        "background": "rgb(255, 255, 255)"
+      }
+    ]
+  },
+  "violations": [
+    "Body missing computed backgroundColor at 390x844"
+  ]
+}

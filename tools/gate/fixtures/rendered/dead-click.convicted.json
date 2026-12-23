@@ -1,0 +1,17 @@
+{
+  "schema": "rendered-evidence-v1",
+  "scanner": "dead-click",
+  "captured_at": "2026-01-01T00:00:00.000Z",
+  "artifact": "dist/sample.html",
+  "artifact_sha256": "",
+  "instrument": "fixture",
+  "facts": {
+    "controls_seen": 6,
+    "clicked_count": 4,
+    "page_errors": 0
+  },
+  "violations": [
+    "Control index 2 failed click: timeout waiting for locator",
+    "Page errors raised during control clicks: 1"
+  ]
+}

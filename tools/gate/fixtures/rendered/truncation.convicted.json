@@ -1,0 +1,15 @@
+{
+  "schema": "rendered-evidence-v1",
+  "scanner": "truncation",
+  "captured_at": "2026-01-01T00:00:00.000Z",
+  "artifact": "dist/sample.html",
+  "artifact_sha256": "",
+  "instrument": "fixture",
+  "facts": {
+    "elements_checked": 14,
+    "clipped_count": 0
+  },
+  "violations": [
+    "Clipped label (184px > 96px): Quarterly reconciliation summary"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "rendered-evidence-v1",
+  "captured_at": "2026-12-23T21:11:30.278Z",
+  "artifact": "frontend/index.html",
+  "artifact_sha256": "8ab45f9b5bef6e6cf66ce3d334bffdd1124db8ff85d65b285c6641823a98062f",
+  "instrument": "capture-rendered.mjs (CDP) + HeadlessChrome/156.0.8078.4",
+  "scanner": "block-separation",
+  "facts": {
+    "sections_checked": 0,
+    "overlap_pairs": 0
+  },
+  "violations": []
+}
