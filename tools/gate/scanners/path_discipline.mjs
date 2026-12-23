@@ -37,6 +37,8 @@ export const EXCEPTIONS = [
   { path: "skills/svg_graphics/tools/compare_render.py", kind: "standalone skill tool: derives its skill root to locate the sibling references/themes.json; a skill carried across repos has no spine to import" },
   { path: "skills/svg_graphics/tools/compile_theme.py", kind: "standalone skill tool: derives its skill root to locate the sibling references/themes.json; a skill carried across repos has no spine to import" },
   { path: "skills/svg_graphics/tools/render_ladder.py", kind: "standalone skill tool: derives its skill root to locate the sibling references/themes.json; a skill carried across repos has no spine to import" },
+  { path: "packs/common/tools/generate_fasteners.py", kind: "standalone pack tool: a deterministic generator locating its own pack root from its file path when no explicit root is passed; it runs from its pack home against its own pack (a downstream carrier path, declared here for the bundle this data ships in)" },
+  { path: "dist-hosted/packs/common/tools/generate_fasteners.py", kind: "standalone pack tool: the generator's whole-pack dist-hosted mirror, byte-mirrored under the pack mirror discipline; the same self-location declaration" },
 ];
 
 function referencesPathsModule(text) {
