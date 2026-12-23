@@ -15,8 +15,12 @@ let lastGood = null;
 function render(model) {
   lastGood = model;
   const totals = document.getElementById("totals");
-  totals.textContent =
-    model.totals.kits + " kits · " + model.totals.ready + " ready";
+  totals.textContent = "";
+  const kits = document.createElement("span");
+  kits.textContent = model.totals.kits + " kits";
+  const ready = document.createElement("span");
+  ready.textContent = model.totals.ready + " ready";
+  totals.append(kits, ready);
   const main = document.getElementById("kits");
   main.textContent = "";
   if (!model.kits.length) {
@@ -63,7 +67,7 @@ async function load() {
   } catch (err) {
     // Keep last-good data; say so plainly. Never dump raw errors.
     note.textContent = lastGood
-      ? "Refresh failed — showing the last good data."
+      ? "Refresh failed. Showing the last good data."
       : "The inventory service is not reachable yet.";
   }
 }
