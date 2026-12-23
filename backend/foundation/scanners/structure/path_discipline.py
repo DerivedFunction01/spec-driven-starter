@@ -77,6 +77,16 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "root before any spine is importable",
     },
     {
+        "path": "tools/birth_instance.py",
+        "kind": "standalone birth entry: derives its repo "
+        "root before any spine is importable",
+    },
+    {
+        "path": "tools/register_instance.py",
+        "kind": "standalone registration entry: derives its repo "
+        "root before any spine is importable",
+    },
+    {
         "path": "skills/svg_graphics/tools/compare_render.py",
         "kind": "standalone skill tool: derives its skill root "
         "to locate the sibling references/themes.json; a skill "

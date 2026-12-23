@@ -22,9 +22,12 @@ golden-fixture parity, and a verified swap, in
 Everything below uses only this README.
 
 ```sh
-# 1. Copy this tree to the new project's home and enter it.
-cp -r spec-driven-starter my-project
-cd my-project
+# 1. Birth the instance (run in this starter checkout): the
+#    tree is copied without live state (var/, .git, .plans/,
+#    caches) and the instance gets its own git repository,
+#    no origin unless one is named.
+python3 tools/birth_instance.py ../my-project   # or: --origin <url>
+cd ../my-project
 
 # 2. Choose and apply a flavor (see flavors/README.md).
 python3 tools/apply_flavor.py service   # or: tool | full-stack | webapp
@@ -32,10 +35,19 @@ python3 tools/apply_flavor.py service   # or: tool | full-stack | webapp
 # 3. Build the environment (stdlib-only sample: fast).
 python3 init_venv.py
 
-# 4. Run the gate. It must be green before any other work.
-python3 check.py
+# 4. Render the harness docs and install the skills into
+#    your harness's skill locations (harness/README.md).
+python3 tools/render_harness.py --apply
+python3 tools/install_skills.py --harness muse   # your harness id
 
-# 5. Run the sample. It binds the settings seam's default
+# 5. Run the gate. It must be green before any other work.
+python3 check.py
+#    A webapp instance carries a second, composed Node gate;
+#    it needs pnpm on PATH:
+pnpm install
+node tools/check.mjs   # webapp only
+
+# 6. Run the sample. It binds the settings seam's default
 #    host and port; the one literal below is the quickstart's
 #    documented instance of that default.
 var/venv/bin/python -m backend.apps.server
@@ -45,11 +57,17 @@ curl http://127.0.0.1:8797/health
 # the frontend is served at the same address root — open it, or
 # open frontend/index.html directly and point it at the server.
 
-# 6. Or run it always-on, supervised (the kit in ops/ — see
-#    "Supervision kit" in docs/primitives.md):
+# 7. Or run it always-on, supervised (the kit in ops/ — see
+#    "Supervision kit" in docs/primitives.md). The installer
+#    writes a system unit onto the host:
 bash ops/install-unit.sh   # render + install the unit
 bash ops/serve.sh start    # delegates to the supervisor
 bash ops/watchdog.sh       # the restore ladder; silent while healthy
+
+# 8. Register the instance as a sync carrier (run in the
+#    starter checkout; the registry is the starter's state),
+#    so its skills stay current by sync from birth:
+python3 tools/register_instance.py --repo ../my-project
 ```
 
 ## Layout
@@ -67,11 +85,12 @@ backend/           layered Python: foundation, domain, infra,
                    services, apps (imports point downward only)
 frontend/          a framework-free client; renders the API model,
                    recomputes nothing but arithmetic over served data
-tools/             the flavor applier (scanners live in the
-                   backend) and the spec-file sync script, which
-                   keeps the repos that carry copies of the
-                   spec-form files byte-identical to this repo
-                   per an untracked registry
+tools/             the instance birth and registration
+                   scripts, the flavor applier (scanners live
+                   in the backend) and the spec-file sync
+                   script, which keeps the repos that carry
+                   copies of the spec-form files byte-identical
+                   to this repo per an untracked registry
                    (var/config/spec-sync.json); the harness
                    renderer and the per-harness skill
                    installer (harness/README.md)
