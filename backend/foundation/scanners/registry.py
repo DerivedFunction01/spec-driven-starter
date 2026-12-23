@@ -43,6 +43,9 @@ from backend.foundation.scanners.runtime.asset_manifest import (
     SCANNER as ASSET_MANIFEST_SCANNER,
 )
 from backend.foundation.scanners.runtime.clean_exit import SCANNER as CLEAN_EXIT_SCANNER
+from backend.foundation.scanners.runtime.equivalence import (
+    SCANNER as EQUIVALENCE_SCANNER,
+)
 from backend.foundation.scanners.runtime.perf_budget import (
     SCANNER as PERF_BUDGET_SCANNER,
 )
@@ -114,6 +117,7 @@ ALL_SCANNERS: tuple[Scanner, ...] = (
     TIME_OWNERSHIP_SCANNER,
     PATH_DISCIPLINE_SCANNER,
     WRITER_UNIQUENESS_SCANNER,
+    EQUIVALENCE_SCANNER,
     ADAPTER_MIRROR_SCANNER,
     FOLDER_DENSITY_SCANNER,
 )

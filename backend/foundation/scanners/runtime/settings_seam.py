@@ -2,7 +2,7 @@
 
 Production under ``backend/`` must not touch the process
 environment outside ``foundation/settings.py``. Named
-exemptions: the two provisioning-seam scanners.
+exemptions: the provisioning-seam scanners.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ EXEMPT_PATHS = frozenset(
         SETTINGS_PATH,
         "backend/foundation/scanners/content/denylist.py",
         "backend/foundation/scanners/content/portability.py",
+        "backend/foundation/scanners/runtime/equivalence.py",
     }
 )
 
