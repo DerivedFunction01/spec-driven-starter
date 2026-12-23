@@ -55,6 +55,7 @@ Every sentence in the file serves the skill's next user performing the work. Con
 - A skill's home is the starter: author and revise it there, never in a downstream repo or a local mirror first.
 - Land through the starter's gate, then carry the file to every repo the sync registry names for it by filtered sync; the mirror copies are byte-identical to the starter copy.
 - A new skill is registered for sync in the same landing that creates it: an unregistered skill exists in one tree only and drifts from the first downstream need.
+- Check the home repo's doc register in the same act: a landing that changes a fact a living doc states — a skill the doc describes, a count it carries, a form it names — updates that doc before the landing closes.
 
 ## 8. Anti-patterns
 
