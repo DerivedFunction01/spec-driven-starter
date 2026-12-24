@@ -1,0 +1,5 @@
+name: "standalone_export"
+title: "Standalone Export"
+description: "Assemble one self-contained HTML artifact from a repo's page or component sources with the kit styling inlined and the declared options as study-form toggles — off by default, a plain effect line each, a collapsible control bar — using a standard-library-only CLI that reads the repo's files directly and refuses, by name, anything it cannot resolve or that would reference an external file."
+category: "Work and knowledge"
+include_in_prompt: true

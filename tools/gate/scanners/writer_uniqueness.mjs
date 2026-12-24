@@ -30,6 +30,7 @@ export const EXCEPTIONS = [
   { path: "backend/infra/store.py", kind: "the store seam's staged write: the starter's only stage+rename implementation, sanctioned until the designated writer home exists" },
   { path: "connector/register_caller.py", kind: "standalone connector entry: writes its own caller-registration record; it runs outside the backend's import graph" },
   { path: "tools/apply_flavor.py", kind: "standalone flavor entry: writes its applied-flavor marker under var/ when it applies a flavor to a project" },
+  { path: "skills/standalone_export/export.py", kind: "standalone skill CLI: writes the exported artifact to the path it is given; it runs outside the backend's import graph, in any carrier repo" },
 ];
 
 const STATE_SEGMENTS = new Set(["var", "state"]);
