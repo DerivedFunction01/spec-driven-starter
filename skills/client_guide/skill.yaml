@@ -1,0 +1,5 @@
+name: "client_guide"
+title: "Client Guide"
+description: "Build a plain-language tutorial for a non-technical reader from a declarative guide package: one JSON file and its image assets in, one self-contained HTML guide out (PDF when LibreOffice is present), with a prose-and-image lint that warns on the build's face and never blocks."
+category: "Work and knowledge"
+include_in_prompt: true
