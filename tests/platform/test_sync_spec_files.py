@@ -59,6 +59,29 @@ class SyncSpecFilesTest(unittest.TestCase):
             self.assertIn("missing-dest consumer:docs/demo/"
                           "ABSENT.md", result.stdout)
 
+    def test_apply_refuses_a_dirty_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = build_tree(Path(tmp))
+            repo = Path(tmp) / "consumer"
+            subprocess.run(["git", "init", "-q", str(repo)],
+                           check=True)
+            subprocess.run(["git", "-C", str(repo), "add", "-A"],
+                           check=True)
+            subprocess.run(
+                ["git", "-C", str(repo), "-c", "user.email=t@t",
+                 "-c", "user.name=t", "commit", "-qm", "base"],
+                check=True)
+            dest = repo / "docs" / "demo" / "SKILL.md"
+            dest.write_text("work in progress\n", encoding="utf-8")
+            result = run("--registry", str(registry), "--apply")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("target-dirty consumer:docs/demo/SKILL.md",
+                          result.stdout)
+            self.assertEqual(dest.read_text(encoding="utf-8"),
+                             "work in progress\n")
+            absent = repo / "docs" / "demo" / "ABSENT.md"
+            self.assertFalse(absent.exists())
+
     def test_apply_syncs_then_check_is_clean(self):
         with tempfile.TemporaryDirectory() as tmp:
             registry = build_tree(Path(tmp))

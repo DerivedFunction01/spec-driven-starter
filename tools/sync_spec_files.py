@@ -2,13 +2,14 @@
 """Sync spec-form files from this repo (canonical) to repos carrying
 copies, per var/config/spec-sync.json: a target syncs its explicit
 files, its selected skills, and the gate family when it declares
-it; the default reports drift, --apply copies."""
+it; --apply never overwrites a file carrying uncommitted changes."""
 
 from __future__ import annotations
 
 import ast
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -199,6 +200,26 @@ def fragment_result(dest_bytes: bytes, fragment_bytes: bytes,
     return "fragment-drift", new_bytes
 
 
+def dirty_paths(repo: Path) -> set[str] | None:
+    """Repo-relative paths with uncommitted changes, or None
+    when the target is not a git working tree."""
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(repo), "status", "--porcelain"],
+            capture_output=True, text=True, timeout=30, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if result.returncode != 0:
+        return None
+    found = set()
+    for line in result.stdout.splitlines():
+        path = line[3:]
+        if " -> " in path:
+            path = path.split(" -> ", 1)[1]
+        found.add(path.strip('"'))
+    return found
+
+
 def main(argv: list[str]) -> int:
     apply_mode = "--apply" in argv
     registry_path = DEFAULT_REGISTRY
@@ -206,9 +227,35 @@ def main(argv: list[str]) -> int:
         registry_path = Path(argv[argv.index("--registry") + 1])
     registry = load_registry(registry_path)
     _, problems = expand_targets(registry)
+    targets, _ = expand_targets(registry)
+    repo_by_name = {t["name"]: Path(t["repo"]) for t in targets}
+    all_pairs = list(pairs(registry))
+    refused: set[str] = set()
+    if apply_mode:
+        # A target whose synced file carries uncommitted changes
+        # is refused whole: an apply never overwrites work in
+        # progress, and a partial apply leaves no half-state.
+        for tname, repo in repo_by_name.items():
+            dirty = dirty_paths(repo)
+            if dirty is None:
+                continue
+            for name, source, dest, dest_rel, entry in all_pairs:
+                if name != tname or dest_rel not in dirty \
+                        or not dest.is_file() or not source.is_file():
+                    continue
+                if entry.get("kind") == "fragment":
+                    state, _ = fragment_result(
+                        dest.read_bytes(), source.read_bytes(),
+                        entry.get("marker", ""))
+                    at_risk = state not in ("ok", "missing-markers")
+                else:
+                    at_risk = dest.read_bytes() != source.read_bytes()
+                if at_risk:
+                    problems.append(f"target-dirty {name}:{dest_rel}")
+                    refused.add(tname)
     ok_count = 0
     changed = 0
-    for name, source, dest, dest_rel, entry in pairs(registry):
+    for name, source, dest, dest_rel, entry in all_pairs:
         label = f"{name}:{dest_rel}"
         if not source.is_file():
             problems.append(f"missing-source {label}")
@@ -226,6 +273,8 @@ def main(argv: list[str]) -> int:
             if state == "missing-markers":
                 problems.append(f"missing-markers {label}")
                 continue
+            if apply_mode and name in refused:
+                continue
             if apply_mode:
                 dest.write_bytes(new_bytes)
                 changed += 1
@@ -240,6 +289,8 @@ def main(argv: list[str]) -> int:
             continue
         else:
             state = "drift"
+        if apply_mode and name in refused:
+            continue
         if apply_mode:
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, dest)
