@@ -46,9 +46,16 @@ skills stand in or out, and why.
    optional element target or clip) instead of shooting by hand.
 3. Run the capture leg to land the declared shots in `assets/`
    under their declared names.
-4. Run the builder on the package. Read its warnings on the face
-   of the run: fix the prose or the missing caption in the package,
-   never in the built file.
+4. Run the builder on the package:
+   `python3 build_guide.py <package-dir>` writes `guide.html`
+   into the package directory (or the path given with `-o`), so
+   the built guide rides with its package when the package is
+   copied into the handover export. Add `--pdf` to also produce
+   the PDF beside the HTML through headless LibreOffice; where
+   LibreOffice is absent the run says so plainly and still
+   delivers the HTML. Read its warnings on the face of the run:
+   fix the prose or the missing caption in the package, never in
+   the built file.
 5. Deliver the built HTML (and PDF where produced) with the
    handover. The package stays in the repo's untracked `var/`
    folder and is copied into the handover export at handover time.
@@ -56,11 +63,17 @@ skills stand in or out, and why.
 ## Verification
 
 - The package validates against `guide-package.schema.json`; an
-  invalid package is refused before any rendering.
-- A clean package builds warning-free; a package with a planted
-  prose-heavy run or an uncaptioned image warns by name.
-- The built guide opens standalone: no external references, every
-  declared image present.
+  invalid package is refused before any rendering, with the
+  failing path named. A declared image missing from `assets/`
+  is a build error naming the part, step, and file — never a
+  warning.
+- A clean package builds warning-free. The fixture package under
+  `fixtures/sample-package/` plants one prose run over budget,
+  one uncaptioned image, and one over-budget step, and builds
+  with exactly those three warnings, each naming its part and
+  step or block.
+- The built guide opens standalone: no external references,
+  every image embedded as a data URI.
 
 ## Anti-patterns
 

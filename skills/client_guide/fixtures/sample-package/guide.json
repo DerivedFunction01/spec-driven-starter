@@ -1,0 +1,47 @@
+{
+  "title": "Changing Your Display Name",
+  "audience": "For the person who looks after the account, in one sitting.",
+  "intro": [
+    "This short guide changes the name your customers see."
+  ],
+  "parts": [
+    {
+      "heading": "Before you start",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This guide walks you through the whole job in the order you will do it. Keep this window open beside the screen you are working on, and tick each step off as you finish it. Nothing here changes anything until you press the final save button at the very end."
+        },
+        {
+          "type": "step",
+          "text": "Open the settings page from the main menu and look for the panel with your name at the top, then check that the address shown there matches the one on your welcome letter before you change anything at all today."
+        },
+        {
+          "type": "step",
+          "text": "Write down the numbers you see in the two boxes on the left, because the next step clears them, and having them on paper means you can always put things back exactly how they were if anything looks wrong later on."
+        }
+      ]
+    },
+    {
+      "heading": "The screen you will see",
+      "blocks": [
+        {
+          "type": "step",
+          "text": "Press the blue button in the corner of the screen.",
+          "image": {
+            "file": "screen.png"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "Confirming the change",
+      "blocks": [
+        {
+          "type": "step",
+          "text": "When the page asks you to confirm the change, read the summary it shows you very carefully from the top, because it lists every value that is about to change, and this is your last chance to spot a typing mistake before the new values take effect on the live screen for everyone who uses it after you, so compare each line against the notes you wrote down in the earlier step, and only press the confirm button when every single line matches what you expected to see there today without any surprises left over from earlier drafts or older notes."
+        }
+      ]
+    }
+  ]
+}
