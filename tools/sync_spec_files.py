@@ -303,6 +303,14 @@ def main(argv: list[str]) -> int:
         print(problem)
     print(f"{ok_count} ok, {changed} synced, "
           f"{len(problems)} problem(s)")
+    if apply_mode and changed:
+        # The sync commit's provenance line names the spec
+        # starter and the range only: this repo's name is a
+        # banned literal in target repos' commit messages.
+        print("commit the synced files with the provenance line: "
+              "'Synced from the spec starter <range>: <summary>' "
+              "(this repo's name never appears in a sync commit "
+              "message)")
     return 1 if problems else 0
 
 
