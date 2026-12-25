@@ -1,0 +1,5 @@
+name: "systemic_balance_and_limits"
+title: "Systemic Balance and Limits"
+description: "Design, audit, or revise an interactive system's internal economy: closed resource flows of sources, pools, converters, and sinks, priced capabilities with hard limits, feedback loops, cross-system interactions, and dominant-strategy exploits, delivered as a balance ledger with a verdict per item."
+category: "Creative and media"
+include_in_prompt: true

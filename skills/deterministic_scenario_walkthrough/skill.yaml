@@ -1,0 +1,5 @@
+name: "deterministic_scenario_walkthrough"
+title: "Deterministic Scenario Walkthrough"
+description: "Stress-test a branching narrative, interactive scenario, or ruleset through replayable, rules-bound traversals under cooperative, clue-skipping, adversarial, resource-starved, and out-of-order policies, exposing deadlocks, softlocks, and consequence leaks as a reproducible walkthrough ledger."
+category: "Creative and media"
+include_in_prompt: true

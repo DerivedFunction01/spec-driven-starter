@@ -1,0 +1,5 @@
+name: "narrative_architecture"
+title: "Narrative Architecture"
+description: "Design, revise, or audit a story's or interactive world's structural spine: causal beat chains, per-scene value shifts, clue-redundancy graphs, non-binary world reactions, voice and subtext separation, irreversible stakes, and endings, delivered as a structural audit with pass, defect, or open per element."
+category: "Creative and media"
+include_in_prompt: true

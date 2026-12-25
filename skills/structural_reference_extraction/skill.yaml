@@ -1,0 +1,5 @@
+name: "structural_reference_extraction"
+title: "Structural Reference Extraction"
+description: "Extract transferable structural mechanisms, tradeoffs, and blind spots from at least three contrasting external reference works, stated as stripped relational patterns with transfer limits, never as surface tropes or single-source imitation."
+category: "Creative and media"
+include_in_prompt: true
