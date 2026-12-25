@@ -144,6 +144,26 @@ def import_gaps(registry: dict) -> list[str]:
     canonical = Path(registry["canonical_root"])
     modules = canonical_modules(canonical)
     gaps = []
+    catalog = registry.get("skill_catalog", {})
+    skill_dests: dict[str, list[tuple[str, str]]] = {}
+    for raw in registry.get("targets", []):
+        root = raw.get("skill_root", "")
+        overrides = raw.get("skill_dest_overrides", {})
+        entries = []
+        for name in raw.get("skills", []):
+            if name not in catalog:
+                continue
+            dest_dir = overrides.get(
+                name, f"{root}/{name}" if root else None)
+            if not dest_dir:
+                continue
+            skill_md = next(
+                (s for s in catalog[name]
+                 if s.endswith("/SKILL.md")), None)
+            prefix = (skill_md[: -len("SKILL.md")] if skill_md
+                      else f"skills/{name}/")
+            entries.append((prefix, dest_dir))
+        skill_dests[raw["name"]] = entries
     targets, _ = expand_targets(registry)
     for target in targets:
         repo = Path(target["repo"])
@@ -169,7 +189,16 @@ def import_gaps(registry: dict) -> list[str]:
                         break
                 if needed is None or needed in synced:
                     continue
-                dest = repo / dests.get(needed, needed)
+                dest_rel = dests.get(needed)
+                if dest_rel is None:
+                    for prefix, dest_dir in skill_dests.get(
+                            target["name"], []):
+                        if needed.startswith(prefix):
+                            dest_rel = (f"{dest_dir}/"
+                                        f"{needed[len(prefix):]}")
+                            break
+                dest = repo / (dest_rel
+                               if dest_rel is not None else needed)
                 if dest.is_file():
                     continue
                 gaps.append(

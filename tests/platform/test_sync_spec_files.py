@@ -243,6 +243,53 @@ class SyncSpecFilesTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn("2 ok", result.stdout)
 
+    def test_grouped_skill_carried_dependency_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            canonical = root / "canonical"
+            core = canonical / "skills" / "design" / "alpha" / \
+                "pkg"
+            core.mkdir(parents=True)
+            (core / "__init__.py").write_text(
+                "", encoding="utf-8")
+            (core / "dep.py").write_text("X = 1\n",
+                                         encoding="utf-8")
+            (core / "main.py").write_text(
+                "from .dep import X\n", encoding="utf-8")
+            folder = canonical / "skills" / "design" / "alpha"
+            (folder / "SKILL.md").write_text(
+                "alpha\n", encoding="utf-8")
+            repo = root / "consumer"
+            carried = repo / "docs" / "skills" / "alpha" / "pkg"
+            carried.mkdir(parents=True)
+            (carried / "dep.py").write_text("X = 1\n",
+                                            encoding="utf-8")
+            registry = {
+                "canonical_root": str(canonical),
+                "skill_catalog": {
+                    "alpha": [
+                        "skills/design/alpha/SKILL.md",
+                        "skills/design/alpha/pkg/__init__.py",
+                        "skills/design/alpha/pkg/main.py"],
+                },
+                "targets": [{
+                    "name": "consumer",
+                    "repo": str(repo),
+                    "skill_root": "docs/skills",
+                    "skills": ["alpha"],
+                    "files": [],
+                }],
+            }
+            registry_path = root / "registry.json"
+            registry_path.write_text(json.dumps(registry),
+                                     encoding="utf-8")
+            result = run("--registry", str(registry_path),
+                         "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            result = run("--registry", str(registry_path))
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertNotIn("missing-import", result.stdout)
+
     def test_unknown_skill_is_a_problem(self):
         with tempfile.TemporaryDirectory() as tmp:
             registry = self.build_skill_tree(Path(tmp), ["gamma"])
