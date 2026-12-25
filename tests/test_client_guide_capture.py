@@ -1,4 +1,4 @@
-"""Drills for skills/client_guide/capture.py: the degraded
+"""Drills for skills/handover/client_guide/capture.py: the degraded
 shot-list path with tooling unavailable, the live path at the
 driver seam with a fake driver, and the no-captures report."""
 
@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "skills" / \
-    "client_guide" / "capture.py"
+    "handover" / "client_guide" / "capture.py"
 
 spec = importlib.util.spec_from_file_location("guide_capture",
                                               SCRIPT)

@@ -1,4 +1,4 @@
-"""Drills for skills/client_guide/build_guide.py: the fixture's
+"""Drills for skills/handover/client_guide/build_guide.py: the fixture's
 planted warnings, the clean build, the refusals, self-containment."""
 
 import json
@@ -10,8 +10,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILDER = ROOT / "skills" / "client_guide" / "build_guide.py"
-FIXTURE = ROOT / "skills" / "client_guide" / "fixtures" / "sample-package"
+BUILDER = ROOT / "skills" / "handover" / "client_guide" / "build_guide.py"
+FIXTURE = ROOT / "skills" / "handover" / "client_guide" / "fixtures" / "sample-package"
 
 FIXTURE_WARNINGS = [
     'warning: part "Before you start", block 3: prose run reaches '

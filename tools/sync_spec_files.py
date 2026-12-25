@@ -49,7 +49,11 @@ def expand_targets(registry: dict):
                     f"missing-skill-root {target['name']}:{name}")
                 continue
             dest_dir = overrides.get(name, f"{root}/{name}")
-            prefix = f"skills/{name}/"
+            skill_md = next(
+                (s for s in catalog[name]
+                 if s.endswith("/SKILL.md")), None)
+            prefix = (skill_md[: -len("SKILL.md")] if skill_md
+                      else f"skills/{name}/")
             for source in catalog[name]:
                 if not source.startswith(prefix):
                     problems.append(

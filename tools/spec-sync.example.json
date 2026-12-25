@@ -1,63 +1,66 @@
 {
-  "canonical_root": "<absolute path of this starter checkout>",
-  "gate_catalog": [
-    "tools/gate/check.mjs",
-    "tools/gate/common.mjs",
-    "tools/gate/population.mjs",
-    "tools/gate/scanners/portability.mjs"
+ "canonical_root": "<absolute path of this starter checkout>",
+ "gate_catalog": [
+  "tools/gate/check.mjs",
+  "tools/gate/common.mjs",
+  "tools/gate/population.mjs",
+  "tools/gate/scanners/portability.mjs"
+ ],
+ "skill_catalog": {
+  "coding_plan": [
+   "skills/coding/coding_plan/SKILL.md",
+   "skills/coding/coding_plan/skill.yaml"
   ],
-  "skill_catalog": {
-    "coding_plan": [
-      "skills/coding_plan/SKILL.md",
-      "skills/coding_plan/skill.yaml"
-    ],
-    "harsh_ui_critic": [
-      "skills/harsh_ui_critic/SKILL.md",
-      "skills/harsh_ui_critic/skill.yaml"
-    ]
-  },
-  "targets": [
-    {
-      "files": [
-        {
-          "dest": "docs/study-rounds.md",
-          "source": "docs/study-rounds.md"
-        },
-        {
-          "dest": "AGENTS.md",
-          "kind": "fragment",
-          "marker": "supervision-rules",
-          "source": "docs/supervision-rules-fragment.md"
-        },
-        {
-          "dest": "harness/capabilities.json",
-          "source": "harness/capabilities.json"
-        },
-        {
-          "dest": "harness/muse/binding.json",
-          "source": "harness/muse/binding.json"
-        },
-        {
-          "dest": "harness/grok-bot/binding.json",
-          "source": "harness/grok-bot/binding.json"
-        },
-        {
-          "dest": "harness/README.md",
-          "source": "harness/README.md"
-        },
-        {
-          "dest": "harness/connectors.md",
-          "source": "harness/connectors.md"
-        }
-      ],
-      "gate": true,
-      "name": "field-kit-app",
-      "repo": "<absolute path of a repo carrying copies>",
-      "skill_dest_overrides": {
-        "harsh_ui_critic": "docs/qa/harsh-ui-critic"
-      },
-      "skill_root": "docs/skills",
-      "skills": ["coding_plan", "harsh_ui_critic"]
-    }
+  "harsh_ui_critic": [
+   "skills/review/harsh_ui_critic/SKILL.md",
+   "skills/review/harsh_ui_critic/skill.yaml"
   ]
+ },
+ "targets": [
+  {
+   "files": [
+    {
+     "dest": "docs/study-rounds.md",
+     "source": "docs/study-rounds.md"
+    },
+    {
+     "dest": "AGENTS.md",
+     "kind": "fragment",
+     "marker": "supervision-rules",
+     "source": "docs/supervision-rules-fragment.md"
+    },
+    {
+     "dest": "harness/capabilities.json",
+     "source": "harness/capabilities.json"
+    },
+    {
+     "dest": "harness/muse/binding.json",
+     "source": "harness/muse/binding.json"
+    },
+    {
+     "dest": "harness/grok-bot/binding.json",
+     "source": "harness/grok-bot/binding.json"
+    },
+    {
+     "dest": "harness/README.md",
+     "source": "harness/README.md"
+    },
+    {
+     "dest": "harness/connectors.md",
+     "source": "harness/connectors.md"
+    }
+   ],
+   "gate": true,
+   "name": "field-kit-app",
+   "repo": "<absolute path of a repo carrying copies>",
+   "skill_dest_overrides": {
+    "harsh_ui_critic": "docs/qa/harsh-ui-critic"
+   },
+   "skill_root": "docs/skills",
+   "skills": [
+    "coding_plan",
+    "harsh_ui_critic"
+   ]
+  }
+ ]
 }

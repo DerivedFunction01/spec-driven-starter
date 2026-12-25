@@ -1,4 +1,4 @@
-"""Drills for skills/standalone_export/export.py: the fixture
+"""Drills for skills/handover/standalone_export/export.py: the fixture
 repo exports, the named refusals, and the specimen census proof
 (the comparison's form stands in the skill's Verification)."""
 
@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-EXPORTER = ROOT / "skills" / "standalone_export" / "export.py"
+EXPORTER = ROOT / "skills" / "handover" / "standalone_export" / "export.py"
 STUDY = Path(os.environ.get(
     "STANDALONE_EXPORT_STUDY",
     Path(__file__).resolve().parents[2] / "steampowernj-analysis"

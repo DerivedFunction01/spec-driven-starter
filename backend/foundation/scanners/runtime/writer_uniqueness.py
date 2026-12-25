@@ -46,7 +46,7 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "a flavor to a project",
     },
     {
-        "path": "skills/standalone_export/export.py",
+        "path": "skills/handover/standalone_export/export.py",
         "kind": "standalone skill CLI: writes the exported "
         "artifact to the path it is given; it runs outside "
         "the backend's import graph, in any carrier repo",

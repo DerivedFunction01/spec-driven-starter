@@ -24,7 +24,7 @@ class InstallSkillsTest(unittest.TestCase):
             result = run("--harness", "muse", "--dest", tmp)
             self.assertEqual(result.returncode, 0, result.stdout)
             for name in ("SKILL.md", "skill.yaml"):
-                source = ROOT / "skills" / SKILL / name
+                source = ROOT / "skills" / "coding" / SKILL / name
                 copied = Path(tmp) / SKILL / name
                 self.assertEqual(copied.read_bytes(), source.read_bytes())
 
@@ -33,7 +33,7 @@ class InstallSkillsTest(unittest.TestCase):
             result = run("--harness", "grok-bot", "--dest", tmp)
             self.assertEqual(result.returncode, 0, result.stdout)
             text = (Path(tmp) / SKILL / "SKILL.md").read_text(encoding="utf-8")
-            body = (ROOT / "skills" / SKILL / "SKILL.md").read_text(encoding="utf-8")
+            body = (ROOT / "skills" / "coding" / SKILL / "SKILL.md").read_text(encoding="utf-8")
             head, _, rest = text.partition("---\n# ")
             self.assertTrue(head.startswith('---\nname: "coding_plan"\ndescription: "'))
             self.assertEqual("# " + rest, body)

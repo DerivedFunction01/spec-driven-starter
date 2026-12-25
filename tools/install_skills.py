@@ -148,7 +148,7 @@ def main(argv: list[str]) -> int:
             print(f"invalid binding {harness}: {problem}")
         return 1
     harness_skills_dir = REPO_ROOT / HARNESS_DIR / harness / "skills"
-    skills = sorted(path.parent for path in SKILLS_DIR.glob("*/SKILL.md"))
+    skills = sorted(path.parent for path in SKILLS_DIR.glob("**/SKILL.md"))
     skills += sorted(path.parent for path in harness_skills_dir.glob("*/SKILL.md"))
     for skill in skills:
         install_skill(skill, dest / skill.name, binding["skill_format"])

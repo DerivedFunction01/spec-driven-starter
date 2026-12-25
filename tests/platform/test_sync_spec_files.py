@@ -202,6 +202,47 @@ class SyncSpecFilesTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn("2 ok", result.stdout)
 
+    def test_grouped_catalog_path_syncs_to_flat_dest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            canonical = root / "canonical"
+            folder = canonical / "skills" / "research" / "alpha"
+            folder.mkdir(parents=True)
+            (folder / "SKILL.md").write_text(
+                "alpha\n", encoding="utf-8")
+            (folder / "skill.yaml").write_text(
+                "---\n", encoding="utf-8")
+            repo = root / "consumer"
+            repo.mkdir(parents=True)
+            registry = {
+                "canonical_root": str(canonical),
+                "skill_catalog": {
+                    "alpha": [
+                        "skills/research/alpha/SKILL.md",
+                        "skills/research/alpha/skill.yaml"],
+                },
+                "targets": [{
+                    "name": "consumer",
+                    "repo": str(repo),
+                    "skill_root": "docs/skills",
+                    "skills": ["alpha"],
+                    "files": [],
+                }],
+            }
+            registry_path = root / "registry.json"
+            registry_path.write_text(json.dumps(registry),
+                                     encoding="utf-8")
+            result = run("--registry", str(registry_path),
+                         "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            landed = repo / "docs" / "skills" / "alpha" / \
+                "SKILL.md"
+            self.assertEqual(landed.read_text(encoding="utf-8"),
+                             "alpha\n")
+            result = run("--registry", str(registry_path))
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("2 ok", result.stdout)
+
     def test_unknown_skill_is_a_problem(self):
         with tempfile.TemporaryDirectory() as tmp:
             registry = self.build_skill_tree(Path(tmp), ["gamma"])
