@@ -6,7 +6,7 @@ Use when analyzing diverse external works across history, literature, film, tele
 
 Deliverable is a comparative mechanism register mapping relational structures, underlying costs, transfer limits, and blind spots across multiple distinct references, ready to inform design without dictating surface flavor.
 
-Route adjacent acts to sibling skills: building or auditing the target work's beat graph, clue network, and endings belongs to narrative_architecture; auditing target resource flows, costs, and dominant strategies belongs to systemic_balance_and_limits; running step-by-step stateful walkthrough checks belongs to deterministic_scenario_walkthrough.
+Route adjacent acts to sibling skills: building or auditing the target work's beat graph, clue network, and endings belongs to narrative_architecture; auditing target resource flows, costs, and dominant strategies belongs to systemic_balance_and_limits; running step-by-step stateful walkthrough checks belongs to deterministic_scenario_walkthrough; designing progression gating, verb-teaching arcs, and tier structure belongs to progression_design.
 
 ## Governing rules
 

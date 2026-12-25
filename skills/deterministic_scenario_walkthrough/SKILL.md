@@ -6,7 +6,7 @@ Use when stress-testing a branching narrative, interactive scenario, ruleset, or
 
 Deliverable is a reproducible walkthrough ledger tracing concrete actor states, choices, preconditions, transitions, failure recoveries, and uncovered defects across representative and adversarial paths.
 
-Route adjacent acts to sibling skills: redesigning causal beat chains, clue networks, subtext, or endings belongs to narrative_architecture; auditing resource equations, pools, limits, and dominant strategies belongs to systemic_balance_and_limits; extracting transferable mechanisms from external reference works belongs to structural_reference_extraction.
+Route adjacent acts to sibling skills: redesigning causal beat chains, clue networks, subtext, or endings belongs to narrative_architecture; auditing resource equations, pools, limits, and dominant strategies belongs to systemic_balance_and_limits; extracting transferable mechanisms from external reference works belongs to structural_reference_extraction; designing progression gating, verb-teaching arcs, and tier structure belongs to progression_design.
 
 ## Governing rules
 

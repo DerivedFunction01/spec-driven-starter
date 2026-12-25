@@ -6,7 +6,7 @@ Use when designing, revising, or auditing a story's or interactive world's struc
 
 Deliverable is a structural audit or beat-level architecture blueprint covering every scene, transition, clue path, state branch, and terminal outcome, each marked pass, defect, or open with concrete structural proof.
 
-Route adjacent acts to sibling skills: step-by-step stateful walkthrough testing across branches and actor states belongs to deterministic_scenario_walkthrough; resource pools, costs, limits, and dominant-strategy balancing belong to systemic_balance_and_limits; distilling transferable mechanisms and blind spots from external reference works belongs to structural_reference_extraction.
+Route adjacent acts to sibling skills: step-by-step stateful walkthrough testing across branches and actor states belongs to deterministic_scenario_walkthrough; resource pools, costs, limits, and dominant-strategy balancing belong to systemic_balance_and_limits; distilling transferable mechanisms and blind spots from external reference works belongs to structural_reference_extraction; progression gating, verb-teaching arcs, tier structure, and pacing relief belong to progression_design.
 
 ## Governing rules
 

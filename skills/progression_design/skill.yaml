@@ -1,0 +1,5 @@
+name: "progression_design"
+title: "Progression Design"
+description: "Design, audit, and revise an interactive system's progression architecture: typed dependency DAGs over five gate classes, four-step verb-teaching arcs, pre-failure signifying, bounded pacing with anti-grind relief, and mastery loops decoupled from the critical path, verified by an independent pass against the Progression Bar."
+category: "Creative and media"
+include_in_prompt: true

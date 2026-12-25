@@ -6,13 +6,15 @@ Use when designing, auditing, or revising an interactive world's or story system
 
 Deliverable is a systemic balance ledger modeling every source, sink, converter, pool, hard limit, feedback loop, and cross-capability interaction, with concrete quantitative or qualitative break verdicts.
 
-Route adjacent acts to sibling skills: dramatic beat chains, value shifts, clue networks, and ending architecture belong to narrative_architecture; replayable step-by-step traversal stress-tests belong to deterministic_scenario_walkthrough; extracting transferable mechanisms and tradeoffs from external reference works belongs to structural_reference_extraction.
+Route adjacent acts to sibling skills: dramatic beat chains, value shifts, clue networks, and ending architecture belong to narrative_architecture; replayable step-by-step traversal stress-tests belong to deterministic_scenario_walkthrough; extracting transferable mechanisms and tradeoffs from external reference works belongs to structural_reference_extraction; typed dependency DAGs, four-step verb-teaching arcs, pre-failure signifying, and pacing relief belong to progression_design.
 
 ## Governing rules
 
 Price every capability before accepting it. Any new ability, tool, perk, or action enters only with explicit acquisition cost, operating cost, opportunity cost, failure mode, and hard upper limit; unpriced additions silently invalidate existing challenges.
 
 Map every resource as a closed flow of sources, pools, converters, and sinks. Any resource with an unbounded source and no matching sink inflates until its scarcity and choices lose meaning.
+
+Bind faucets, sinks, and exploit caps to progression-tier boundaries. At each tier transition defined by progression_design, recalibrate renewable source rates, sink drains, and hard conversion caps so prior-tier surplus cannot bypass new-tier constraints and early-tier scarcity does not starve mandatory unlocks.
 
 Classify every feedback loop by direction and effect. Identify positive loops that amplify early advantage or failure spirals and negative loops that stabilize extremes; pair runaway positive loops with explicit caps, diminishing returns, or counter-pressures.
 
@@ -30,7 +32,7 @@ Treat complexity as a cost paid by both author and participant. Prune redundant 
 
 Inventory capabilities, resources, and stated limits. Input: The active system spec, capability catalog, currency list, and rule constraints. Act: List every resource pool, currency, consumable, capability, and hard world limit in one normalized register, marking any entry missing explicit cost, cap, or failure mode as incomplete. Output: A system inventory flagging every unpriced capability or uncapped pool.
 
-Model sources, sinks, converters, and net flows. Input: The normalized resource register from step 1. Act: For each resource, trace every source (generation rate and conditions), converter (input-to-output ratio and friction loss), pool (maximum capacity and decay or upkeep), and sink (consumption rate and permanence). Test steady-state, windfall, and scarcity scenarios. Output: A flow table flagging unbounded accumulation, zero-sink inflation, irreversible starvation traps, and zero-friction arbitrage loops.
+Model sources, sinks, converters, and net flows. Input: The normalized resource register from step 1. Act: For each resource, trace every source (generation rate and conditions), converter (input-to-output ratio and friction loss), pool (maximum capacity and decay or upkeep), and sink (consumption rate and permanence). Test steady-state, windfall, and scarcity scenarios. Cross-check each tier boundary from the Progression Dependency Map to verify that entering a new tier activates a proportional sink or cap change and that zero carryover surplus trivializes the tier's resource/refinement gate. Output: A flow table flagging unbounded accumulation, zero-sink inflation, irreversible starvation traps, and zero-friction arbitrage loops.
 
 Map feedback loops and boundary behavior. Input: The resource flow table and capability rules. Act: Trace chained dependencies to label positive amplifying loops (snowballs and death spirals) and negative stabilizing loops (rubber-banding, upkeep, diminishing returns). Stress-test boundary values at zero stock, maximum stock, and sustained repeated use. Output: A feedback-loop register naming each loop's trigger, speed, durability, stabilizing cap, and failure mode at extreme values.
 
@@ -52,6 +54,8 @@ Measure: Interaction density. Bar: Zero decorative feature islands lacking real 
 
 Measure: Strategy viability. Bar: No single low-cost action strictly dominates all alternatives across primary contexts. Failure shape: One optimal loop renders riskier or specialized options irrelevant.
 
+Measure: Tier-boundary flow coupling. Bar: Every progression-tier transition maps to at least one updated sink, upkeep drain, conversion cap, or faucet ceiling preventing carryover surplus from trivializing subsequent gates. Failure shape: Unbounded lower-tier stockpiles instantly satisfy higher-tier resource/refinement gates or bypass intended scarcity.
+
 ## Anti-patterns
 
 Adding a new capability, perk, or exception before defining its cost, limit, and failure mode.
@@ -69,3 +73,5 @@ Ignoring multiplicative interactions when two moderate bonuses combine into an u
 Bending hard limits quietly to rescue a participant from a poor tradeoff.
 
 Mistaking early-stage scarcity followed by infinite late-stage surplus for healthy progression.
+
+Allowing uncapped lower-tier resource faucets to roll unchanged into higher progression tiers and invalidate tier-bound gates.
