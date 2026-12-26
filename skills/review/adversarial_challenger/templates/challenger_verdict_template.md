@@ -1,0 +1,82 @@
+# Adversarial Challenger Verdict Report
+
+```yaml
+cycle_id: ""
+timestamp_utc: ""
+target_spec_version: ""
+producer_session_id: ""
+verifier_session_id: ""
+independence_check: "PASS | NON_INDEPENDENT"
+verdict: "PASS | PASS_WITH_P2_NOTES | BLOCKED_UNVERIFIED | DIVERGING | NON_INDEPENDENT"
+promotion_allowed: false
+new_discovery_rotation_allowed: false
+sla_config:
+  p0_blocker_sla_hours: 24
+  p1_blocker_sla_hours: 24
+  handwave_deferral_sla_hours: 48
+```
+
+## 1. Independence Gate Evidence
+
+- Producer session ID:
+- Verifier session ID:
+- Clean-context verification (zero inherited conversation history/rationale): YES / NO
+- Gate outcome: `PASS` or `NON_INDEPENDENT`
+
+## 2. Hardened Health Metric Triad (Computed from Register Rows)
+
+- Weights used: `P0=8`, `P1=4`, `P2=2`, `P3=1`
+- Weighted closures this cycle:
+- Weighted arrivals this cycle:
+- Severity-weighted burn-down (`closures - arrivals`):
+- Oldest open P0 age (hours, or `none`):
+- Oldest open P1 age (hours, or `none`):
+- Unmerged-patch / unmerged-addendum debt (count and oldest age in hours):
+
+### Anti-Goodhart Counter-Metrics
+
+- Reopen rate (`reopened_rows / fixer_claimed_rows`):
+- Severity downgrades this cycle (count and row IDs):
+- Active exceptions / deferrals (count and oldest age in hours):
+- Executable simulation/validator defect count (previous cycle vs. current cycle):
+
+## 3. Blocker-Age SLA and Anti-Trivia Gate
+
+- Any open P0/P1 untouched beyond SLA (24h default): YES / NO (list IDs and ages)
+- Executable simulation/validator defects grew cycle-over-cycle: YES / NO
+- P3 hygiene/echo slices worked while P0/P1 or missing-field seams remain open: YES / NO (list IDs)
+- Forced `DIVERGING` triggered: YES / NO
+
+## 4. Executable Evidence Log
+
+For every checked item (closures, invariants, constant-parity checks, simulations):
+
+- Item ID / Spec Clause:
+- Claim class (math, invariant, state-machine, schema, constant-parity, walkthrough):
+- Command executed:
+- Exit code:
+- Key stdout counts / assertion summary:
+- Status: `VERIFIED_PASS` / `FAILED_REOPEN` / `UNVERIFIED_TOOL_BLOCKED`
+
+## 5. Mandatory Falsification Quota (Prior Closed Items Attacked)
+
+Minimum 1 previously closed/passed item required per cycle.
+
+- Target closed row ID / clause:
+- Probe type (boundary / negative / conflicting-constant / stale-reference / unmerged-addendum):
+- Hostile input or command run:
+- Observed outcome: `HELD` / `BROKEN_REOPENED` / `UNVERIFIED_TOOL_BLOCKED`
+- Action taken:
+
+## 6. Anti-Handwave and Unmerged-Addendum Audit
+
+- Open-ended deferrals or untyped placeholders exceeding 48h SLA (missing bounded min/max, cited source, or exit-path assertion):
+  - Spec locator, age (hours), missing requirement, newly filed Defect ID, assigned severity
+- Approved patches/addenda not yet merged into canonical baseline:
+  - Addendum ID, approval timestamp, age (hours), conflicting canonical clause
+
+## 7. Final Disposition
+
+- Verdict rationale (1 to 3 crisp sentences tied strictly to Sections 1 through 6):
+- Blocking items required before next promotion gate:
+- Next cycle falsification target recommendation:

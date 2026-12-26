@@ -77,6 +77,12 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "root before any spine is importable",
     },
     {
+        "path": "skills/design/ppt_design/repair_pptx.py",
+        "kind": "standalone skill script: derives its repo "
+        "root to load the unified argv contract by location; "
+        "a skill carried across repos has no spine to import",
+    },
+    {
         "path": "tools/birth_instance.py",
         "kind": "standalone birth entry: derives its repo "
         "root before any spine is importable",

@@ -1,0 +1,5 @@
+name: "adversarial_challenger"
+title: "Adversarial Challenger"
+description: "Independent clean-context falsification pass over a candidate baseline before promotion: recorded producer and verifier independence, an executable-evidence bar for quantitative and structural claims, a mandatory falsification quota against previously closed items, a verdict that reads the correction register's weighted health and divergence state, and promotion of stale deferrals to active defect rows."
+category: "Work and knowledge"
+include_in_prompt: true

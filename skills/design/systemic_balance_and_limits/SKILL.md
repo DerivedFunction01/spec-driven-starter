@@ -26,11 +26,15 @@ Enforce hard physical, logistical, or rule-based limits consistently. Limits tha
 
 Separate quantitative bounds from decorative flavor. State capacity caps, cooldowns, conversion ratios, decay rates, and recovery times explicitly so downstream audits can compute net flow rather than guess from adjectives.
 
+Ground every load-bearing constant. Each invariant, cap, ratio, rate, and threshold carries either a cited source, verified under source_verification where the claim is load-bearing, or a bounded statement of its range and its behaviour at the bounds: what happens at the minimum, at the maximum, and on violation. A placeholder standing in for a bound is an ungrounded constant and a defect of the design, not a note awaiting tuning.
+
+One constant, one definition. A named constant or limit appearing in several modules, tables, or addenda resolves to a single canonical definition; a conflicting value, or an approved change standing unmerged over the baseline, is a defect until reconciled.
+
 Treat complexity as a cost paid by both author and participant. Prune redundant currencies, overlapping meters, and cosmetic rules that do not change a real decision.
 
 ## Procedure
 
-Inventory capabilities, resources, and stated limits. Input: The active system spec, capability catalog, currency list, and rule constraints. Act: List every resource pool, currency, consumable, capability, and hard world limit in one normalized register, marking any entry missing explicit cost, cap, or failure mode as incomplete. Output: A system inventory flagging every unpriced capability or uncapped pool.
+Inventory capabilities, resources, and stated limits. Input: The active system spec, capability catalog, currency list, and rule constraints. Act: List every resource pool, currency, consumable, capability, and hard world limit in one normalized register, marking any entry missing explicit cost, cap, or failure mode as incomplete, and any load-bearing constant missing its cited source or bounded statement as ungrounded. Output: A system inventory flagging every unpriced capability or uncapped pool.
 
 Model sources, sinks, converters, and net flows. Input: The normalized resource register from step 1. Act: For each resource, trace every source (generation rate and conditions), converter (input-to-output ratio and friction loss), pool (maximum capacity and decay or upkeep), and sink (consumption rate and permanence). Test steady-state, windfall, and scarcity scenarios. Cross-check each tier boundary from the Progression Dependency Map to verify that entering a new tier activates a proportional sink or cap change and that zero carryover surplus trivializes the tier's resource/refinement gate. Output: A flow table flagging unbounded accumulation, zero-sink inflation, irreversible starvation traps, and zero-friction arbitrage loops.
 
@@ -40,7 +44,7 @@ Build the cross-system interaction matrix. Input: All subsystems and major capab
 
 Hunt dominant and degenerate strategies. Input: Flow table, feedback loops, and interaction matrix. Act: Compare distinct approaches across cost, risk, time, and reward to identify zero-risk infinite loops, trivializing single-stat builds, or repetitive optimal patterns that bypass intended tradeoffs. Output: A strategy-dominance audit listing each exploit or dominant path alongside the counter-cost, limit, or tradeoff needed to restore viable alternatives.
 
-Issue the balance verdict and pruning recommendations. Input: Outputs from steps 2 through 5. Act: Classify each defect (unbounded exploit, unpriced capability, death-spiral trap, dominant strategy, decorative island, redundant meter) and name concrete adjustments before approving new scope; route state-traversal checks to deterministic_scenario_walkthrough and story-stake mismatches to narrative_architecture. Output: A systemic balance register assigning pass, retune, cap, or cut per item.
+Issue the balance verdict and pruning recommendations. Input: Outputs from steps 2 through 5. Act: Classify each defect (unbounded exploit, unpriced capability, ungrounded constant, conflicting constant, death-spiral trap, dominant strategy, decorative island, redundant meter) and name concrete adjustments before approving new scope; route state-traversal checks to deterministic_scenario_walkthrough and story-stake mismatches to narrative_architecture. Output: A systemic balance register assigning pass, retune, cap, or cut per item.
 
 ## Verification
 
@@ -55,6 +59,10 @@ Measure: Interaction density. Bar: Zero decorative feature islands lacking real 
 Measure: Strategy viability. Bar: No single low-cost action strictly dominates all alternatives across primary contexts. Failure shape: One optimal loop renders riskier or specialized options irrelevant.
 
 Measure: Tier-boundary flow coupling. Bar: Every progression-tier transition maps to at least one updated sink, upkeep drain, conversion cap, or faucet ceiling preventing carryover surplus from trivializing subsequent gates. Failure shape: Unbounded lower-tier stockpiles instantly satisfy higher-tier resource/refinement gates or bypass intended scarcity.
+
+Measure: Constant grounding. Bar: One hundred percent of load-bearing constants carry a cited source or a bounded statement covering minimum, maximum, and violation behaviour. Failure shape: A cap or rate resting on a placeholder, an adjective, or an unexamined assumption.
+
+Measure: Constant parity. Bar: Every named constant resolves to one canonical definition across all modules, tables, and addenda, with no approved change standing unmerged over it. Failure shape: Two surfaces computing from different values of the same named constant.
 
 ## Anti-patterns
 

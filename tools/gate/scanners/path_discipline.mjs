@@ -32,6 +32,7 @@ export const EXCEPTIONS = [
   { path: "tools/install_skills.py", kind: "standalone skill-install entry: derives its repo root to import the binding loader before any spine is importable" },
   { path: "tools/render_harness.py", kind: "standalone harness-render entry: derives its repo root to import the binding loader before any spine is importable" },
   { path: "tools/sync_spec_files.py", kind: "standalone spec-sync entry: derives its repo root before any spine is importable" },
+  { path: "skills/design/ppt_design/repair_pptx.py", kind: "standalone skill script: derives its repo root to load the unified argv contract by location; a skill carried across repos has no spine to import" },
   { path: "tools/birth_instance.py", kind: "standalone birth entry: derives its repo root before any spine is importable" },
   { path: "tools/register_instance.py", kind: "standalone registration entry: derives its repo root before any spine is importable" },
   { path: "skills/design/svg_graphics/tools/compare_render.py", kind: "standalone skill tool: derives its skill root to locate the sibling references/themes.json; a skill carried across repos has no spine to import" },
