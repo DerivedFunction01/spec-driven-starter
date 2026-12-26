@@ -31,10 +31,11 @@ Route adjacent duties to their owning sibling skills:
 - **Keep exploration depth configurable.** This audit classifies coverage and routes gaps; it does not author deep subsystem specifications inline. Route unresolved, high-coupling gaps to a dedicated study with a team-configured depth budget.
 - **Anchor every grade to explicit evidence.** Cite the exact module, section, schema, or contract inspected for each grade. Any pillar touching an unreachable or uninspected module is graded `UNVERIFIED` and listed as an enumeration gap, never assumed present.
 - **Disclose audit independence.** State on the report header whether the auditor authored any audited module. A pass performed by an author of the audited specification must be marked `SELF_CHECK` rather than `INDEPENDENT`.
+- **Convert external catches into durable detector rules.** Every catch that arrives from outside this audit — an external review's finding, an incident, a postmortem miss — that the existing pillar inventory and seam checks did not catch is converted, in the pass that receives it, into a reusable detector rule (the condition, the test question, the evidence that answers it) and added to the inventory the next pass seeds from. A catch left as a one-off ticket teaches the programme nothing; the conversion is what makes the next miss of the same class visible from inside.
 
 ## Procedure
 
-Run all five steps in order. Each step specifies its input, its act, and the output that proves completion.
+Run all six steps in order. Each step specifies its input, its act, and the output that proves completion.
 
 ### Step 1: Build the Domain Pillar Inventory
 
@@ -69,7 +70,13 @@ Run all five steps in order. Each step specifies its input, its act, and the out
 - **Act:** Verify that this audit executes on its own macro cadence (such as once per milestone, phase boundary, release candidate, or slow periodic sweep) separate from fast-loop convergence review and defect-closure quotas. Do not drop, truncate, cap, or downgrade `ABSENT`, `INCOMPATIBLE`, or seam findings to satisfy fast-loop queue-length targets, reopen-rate metrics, or per-cycle sampling limits. Store macro breadth findings in a separate breadth register so local convergence dashboards stay legible without masking domain-level gaps.
 - **Output:** An anti-throttling attestation naming the macro cadence tier, confirming zero suppression of findings by fast-loop throttles, and confirming separate register placement.
 
-### Step 5: Route Findings to Backlog vs. Depth-N Study
+### Step 5: Convert External Catches into Detector Rules
+
+- **Input:** External review catches, incident records, and postmortem misses received since the last pass, each checked against the current Pillar Inventory and seam checks.
+- **Act:** For every catch the existing inventory would not have produced, draft a generic detector rule (condition, test question, expected evidence) and add it to the inventory's seed material for future passes. A catch the inventory would have produced is evidence the grading or the seams missed it, and is recorded as such against the relevant pillar.
+- **Output:** The conversion list: each catch, whether the inventory already covered it, and the detector rule added or the grading gap recorded.
+
+### Step 6: Route Findings to Backlog vs. Depth-N Study
 
 - **Input:** All `ABSENT`, `STUB`, `INCOMPATIBLE`, and `UNVERIFIED` pillars plus broken cross-lane seams from Steps 2 and 3.
 - **Act:** Assign every non-`PRESENT` finding to exactly one downstream route:
@@ -85,11 +92,11 @@ Run all five steps in order. Each step specifies its input, its act, and the out
 - **Pillar Coverage Summary:** exact counts of `PRESENT`, `STUB`, `ABSENT`, `INCOMPATIBLE`, `UNVERIFIED`, and explicitly excluded pillars.
 - **Graded Pillar Inventory:** one structured record per pillar containing `id`, `axis`, `grade`, `lanes_expected`, `lanes_found`, `evidence_pointers`, and `gap_summary`.
 - **Cross-Lane Seam Findings:** one structured record per broken, conflicting, or unowned seam containing `seam_id`, `pillar_id`, `lanes_involved`, `integration_pattern`, `seam_defect_type`, `evidence_pointers`, and `impact`.
-- **Routed Action Register:** every non-`PRESENT` pillar and seam defect assigned to `BACKLOG`, `DEPTH_N_STUDY` (with configurable depth budget and optional prerequisite skill), `SCOPE_EXCLUSION`, or `ACCESS_FOLLOW_UP`.
+- **Routed Action Register:** every non-`PRESENT` pillar and seam defect assigned to `BACKLOG`, `DEPTH_N_STUDY` (with configurable depth budget and optional prerequisite skill), `SCOPE_EXCLUSION`, or `ACCESS_FOLLOW_UP`, closing with the conversion list from Step 5.
 
 ## Verification
 
-- **Mechanical checks:** Every pillar from Step 1 carries exactly one valid grade (`PRESENT`, `STUB`, `ABSENT`, `INCOMPATIBLE`, or `UNVERIFIED`) and a non-empty `evidence_pointers` or unreachable-surface note. Summary counts match the sum of graded pillar records. Every non-`PRESENT` pillar and every seam defect appears in the Routed Action Register. Zero audited specification files were modified during the pass.
+- **Mechanical checks:** Every pillar from Step 1 carries exactly one valid grade (`PRESENT`, `STUB`, `ABSENT`, `INCOMPATIBLE`, or `UNVERIFIED`) and a non-empty `evidence_pointers` or unreachable-surface note. Summary counts match the sum of graded pillar records. Every non-`PRESENT` pillar and every seam defect appears in the Routed Action Register. Every external catch supplied to the pass appears in the conversion list, with a detector rule added or a grading gap recorded. Zero audited specification files were modified during the pass.
 - **Judgment checks:** An independent reviewer confirms that the Pillar Inventory was seeded from external domain axes rather than existing module headings, that seam checks examined boundaries from both sides, and that no `ABSENT` or `INCOMPATIBLE` finding was omitted or suppressed to preserve fast-loop convergence metrics.
 - **Failure conditions:** The audit fails if it returns prose-only observations without a graded Pillar Inventory, skips external domain taxonomy selection, suppresses findings under fast-loop queue throttling, modifies specification files in place, or drops `UNVERIFIED` modules from the denominator.
 
@@ -103,3 +110,4 @@ Run all five steps in order. Each step specifies its input, its act, and the out
 - Checking only one side of a shared boundary and assuming the adjacent module implements the matching tie-in.
 - Mixing line-level defect fixing, wording polish, or component conservation math into the breadth audit pass.
 - Silently dropping inaccessible or `UNVERIFIED` modules from the coverage summary denominator.
+- Leaving an external catch as a one-off ticket without converting it into a detector rule the next pass seeds from.

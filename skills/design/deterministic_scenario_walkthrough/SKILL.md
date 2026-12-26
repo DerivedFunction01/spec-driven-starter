@@ -36,7 +36,9 @@ Audit pacing cadence and consequence propagation. Input: Step-indexed traces com
 
 Confirm fail-forward recovery and agency clarity. Input: Every failure node and branch point encountered in step 2. Act: Verify that each failure changes the board constructively rather than halting play, and check whether each option's foreseeable tradeoff is readable from in-scene cues alone. Output: A recovery and affordance checklist grading each branch point as clear, opaque, or misleading.
 
-Compile the walkthrough verdict. Input: Outputs from steps 3 through 5. Act: Assign each defect a severity (hard deadlock, softlock or consequence leak, agency or pacing flaw), attach the minimal reproducible step sequence, and route structural rewrites to narrative_architecture or resource tuning to systemic_balance_and_limits. Output: A signed-off walkthrough report with pass, hold, or fail verdict and reproducible repro steps per finding.
+Check node constants against the baseline. Input: The traversed nodes' stated constants (values, units, boundary labels, item classes) and the scenario's constants baseline. Act: Compare every traversed node's constants against the baseline, by executed check where the form allows it; a mismatch is a defect routed to the baseline's owner, and a node whose constants were never checked is named as unchecked, not passed over. Where the check requires execution and execution is unavailable, the affected part of the verdict stands blocked-unverified, never passed on inspection. Output: A parity record: matched, mismatched with the owning baseline entry, or blocked-unverified, per traversed node.
+
+Compile the walkthrough verdict. Input: Outputs from steps 3 through 5. Act: Assign each defect a severity (hard deadlock, softlock or consequence leak, agency or pacing flaw), attach the minimal reproducible step sequence, and route structural rewrites to narrative_architecture or resource tuning to systemic_balance_and_limits. Output: A signed-off walkthrough report with pass, hold, or fail verdict — or blocked-unverified where a deciding check could not be executed — and reproducible repro steps per finding.
 
 ## Verification
 
