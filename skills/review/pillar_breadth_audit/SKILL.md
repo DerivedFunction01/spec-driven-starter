@@ -31,7 +31,7 @@ Route adjacent duties to their owning sibling skills:
 - **Keep exploration depth configurable.** This audit classifies coverage and routes gaps; it does not author deep subsystem specifications inline. Route unresolved, high-coupling gaps to a dedicated study with a team-configured depth budget.
 - **Anchor every grade to explicit evidence.** Cite the exact module, section, schema, or contract inspected for each grade. Any pillar touching an unreachable or uninspected module is graded `UNVERIFIED` and listed as an enumeration gap, never assumed present.
 - **Disclose audit independence.** State on the report header whether the auditor authored any audited module. A pass performed by an author of the audited specification must be marked `SELF_CHECK` rather than `INDEPENDENT`.
-- **Convert external catches into durable detector rules.** Every catch that arrives from outside this audit — an external review's finding, an incident, a postmortem miss — that the existing pillar inventory and seam checks did not catch is converted, in the pass that receives it, into a reusable detector rule (the condition, the test question, the evidence that answers it) and added to the inventory the next pass seeds from. A catch left as a one-off ticket teaches the programme nothing; the conversion is what makes the next miss of the same class visible from inside.
+- **External catches convert under the family's conversion act.** External catches convert into durable detector rules under `component_gap_detection`'s miss-to-rule conversion, applied to this audit's pillar inventory; a catch the inventory would have produced is recorded in this pass as a grading gap against its pillar.
 
 ## Procedure
 
@@ -73,7 +73,7 @@ Run all six steps in order. Each step specifies its input, its act, and the outp
 ### Step 5: Convert External Catches into Detector Rules
 
 - **Input:** External review catches, incident records, and postmortem misses received since the last pass, each checked against the current Pillar Inventory and seam checks.
-- **Act:** For every catch the existing inventory would not have produced, draft a generic detector rule (condition, test question, expected evidence) and add it to the inventory's seed material for future passes. A catch the inventory would have produced is evidence the grading or the seams missed it, and is recorded as such against the relevant pillar.
+- **Act:** For every catch the existing inventory would not have produced, the catch converts under `component_gap_detection`'s miss-to-rule conversion, applied to this audit's pillar inventory. A catch the inventory would have produced is evidence the grading or the seams missed it, and is recorded as such against the relevant pillar.
 - **Output:** The conversion list: each catch, whether the inventory already covered it, and the detector rule added or the grading gap recorded.
 
 ### Step 6: Route Findings to Backlog vs. Depth-N Study
@@ -110,4 +110,3 @@ Run all six steps in order. Each step specifies its input, its act, and the outp
 - Checking only one side of a shared boundary and assuming the adjacent module implements the matching tie-in.
 - Mixing line-level defect fixing, wording polish, or component conservation math into the breadth audit pass.
 - Silently dropping inaccessible or `UNVERIFIED` modules from the coverage summary denominator.
-- Leaving an external catch as a one-off ticket without converting it into a detector rule the next pass seeds from.
