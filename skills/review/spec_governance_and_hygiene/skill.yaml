@@ -1,0 +1,5 @@
+name: "spec_governance_and_hygiene"
+title: "Spec Governance and Hygiene"
+description: "Design, audit, and maintain a living specification and its bounded review loop: an owner-determination filter for escalations, a typed single source of truth for constants, tiered seed provenance kept outside the rules, variable-N boundaries, addenda-aware drift checks with tick-end status sync, and queueing-stable finding queues with out-of-scope pruning."
+category: "Work and knowledge"
+include_in_prompt: true
