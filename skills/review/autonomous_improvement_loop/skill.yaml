@@ -1,0 +1,5 @@
+name: "autonomous_improvement_loop"
+title: "Autonomous Improvement Loop"
+description: "Governs recurring multi-round autonomous improvement and release-train loops over living specifications or codebases: a coverage and dispatch grid with anti-starvation rotation, two-track convergence separating bounded blockers from iterative polish, strict anti-self-grading state-flip boundaries, active-dispatch anti-pause rules, periodic forced-gate consolidation, a closed-loop rule and checklist amendment gate, an append-only proof-of-work ledger, immutable batched promotion trains with parallel isolated-context blind audits, and sync-lag and priority-inversion self-audits. All cadences, bounds, severity gates, amendment strike thresholds, and specialist counts live in the consuming project's instance extension layer."
+category: "Work and knowledge"
+include_in_prompt: true

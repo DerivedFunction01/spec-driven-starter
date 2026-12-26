@@ -5,6 +5,8 @@
 - Use as the independent, clean-context falsification pass over a candidate baseline (a specification pack, a design register, a schema set, a state-machine spec) before the baseline is promoted or a new discovery round opens on it. The challenger presumes the candidate's claims are flawed, tries to break them and to break previously closed work, and issues a binding gate verdict.
 - Route the neighbouring acts to their owners: register intake, triage, fixing, and row state transitions belong to `correction_loop`; provenance and citation support belong to `source_verification`; resource flows, cost completeness, and dominant strategies belong to `systemic_balance_and_limits`; macro cross-cutting coverage belongs to `pillar_breadth_audit`. Grading a built surface, including in challenge mode, belongs to `harsh_ui_critic`; this skill gates baselines and falsifies closed work, it does not grade surfaces.
 - Do not run this skill inside the producing session, and do not use it to draft fixes or originate features. This skill challenges, falsifies, and rules.
+- When operating as a batched parallel blind-audit wave inside a recurring promotion train, follow `autonomous_improvement_loop` for the atomic `ready_for_audit` handoff, panel fan-out, and immutable checkpoint gating while preserving this skill's clean-context falsification rules.
+- When a falsification probe catches a bypassed check, false negative, recurring strike, or repeated false positive or deadlock, do not stop at a passive report: trigger `autonomous_improvement_loop`'s Closed-Loop Rule and Checklist Amendment Gate so the owning `instance_extension`, executable gate, or starter house-form delta is updated and independently replayed against the triggering case.
 
 ## Governing rules
 

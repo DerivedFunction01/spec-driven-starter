@@ -9,6 +9,8 @@ Use this skill when a project adopts or extends a synced skill core with declara
 
 Do not use it to change a core (the owning skill's own revision carries that), to record a one-off decision with no standing declaration behind it (the programme's decision record carries that), or to hold project content inside a skill (skill_authoring's form bars project specifics from skills outright).
 
+For recurring autonomous loops governed by `autonomous_improvement_loop`, programmes supply all operational `declared_bounds` (tick cadence, forced-gate interval, starvation age bounds, rule amendment strike thresholds, plateau threshold, specialist panel count, blocking-severity gate definitions, and snapshot identifier format) as `declare` entries in their instance root rather than inside the core skill.
+
 ## Governing rules
 
 - **One spec per project and skill.** The extension spec is a JSON file named `<skill>.json`, holding an array of entries. It lives outside the synced skill tree, under the project's instance root: `<instance_root>/<skill>.json`. The instance root is declared per target in the sync registry (the optional `instance_root` field); tooling enumerates a project's extensions from the registry, never by searching the tree. No extension path ever appears in the skill catalogue, so a sync can neither copy nor overwrite an extension.
