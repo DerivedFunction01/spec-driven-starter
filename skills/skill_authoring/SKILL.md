@@ -40,7 +40,7 @@ Every sentence in the file serves the skill's next user performing the work. Con
 
 ## 5. One act, one home — the split rule
 
-- A duty with its own trigger, deliverable, and verdict becomes its own skill, routed to by pointer from its neighbours; a duty folds into an existing skill only when it is the same act — same trigger, same bound, same deliverable. Size alone never splits a skill, and kinship of topic never merges two acts.
+- A duty with its own trigger, deliverable, and verdict becomes its own skill, routed to by pointer from its neighbours; a duty folds into an existing skill only when it is the same act — same trigger, same bound, same deliverable. Size alone never splits a skill, and kinship of topic never merges two acts. A project's own declarations against a skill are not a skill duty at all: they take the form `instance_extension` carries, at the project's instance root, and never land in the starter.
 - Where a skill's duties share one act but divide by evidence instrument or defect family, the split runs inside the skill: module files under the one skill, indexed from its core, each carrying its family — never separate skills carrying fragments of one verdict.
 - A split by reviewer persona or role costume is not a split: units that differ only in the persona their reader is told to adopt are one unit with theatre added, and are merged back on detection.
 

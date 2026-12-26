@@ -1,0 +1,5 @@
+name: "instance_extension"
+title: "Instance Extension"
+description: "Extend a synced skill core with project-specific declarations in a uniform form: one JSON spec per project and skill, sentinel-anchored entries with a basis, a composed reading at the point of use, and computed extension states (current, redundant, overridden, orphaned) from a checker, so a core sync updates the core while extensions stand alone, visible, and priced for retirement."
+category: "Work and knowledge"
+include_in_prompt: true

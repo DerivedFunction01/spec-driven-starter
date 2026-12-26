@@ -331,6 +331,26 @@ def main(argv: list[str]) -> int:
             print(f"synced {label} (was {state})")
         else:
             problems.append(f"{state} {label}")
+    if apply_mode:
+        # Post-apply instance check: surface each instance-root
+        # target's extension states; the copy above is untouched,
+        # and states are never a refusal ground.
+        try:
+            import importlib.util
+            spec = importlib.util.spec_from_file_location(
+                "instance_check",
+                Path(__file__).with_name("instance_check.py"))
+            checker = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(checker)
+            for raw in registry["targets"]:
+                if not raw.get("instance_root"):
+                    continue
+                lines = checker.check_target(registry, raw["name"],
+                                             write_views=False)
+                if len(lines) > 1:
+                    problems.extend(lines)
+        except Exception as exc:  # surfaced, never silent
+            problems.append(f"instance-check-failed: {exc}")
     problems.extend(import_gaps(registry))
     for problem in problems:
         print(problem)
