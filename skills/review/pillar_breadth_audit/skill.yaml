@@ -1,0 +1,5 @@
+name: "pillar_breadth_audit"
+title: "Pillar Breadth Audit"
+description: "Audit whole-domain cross-cutting pillar coverage and cross-lane integration seams across a multi-module specification or system design, on a macro cadence decoupled from defect-loop convergence throttling: seed the pillar inventory from external taxonomies, grade every pillar present, stub, absent, incompatible, or unverified with evidence pointers, check seams from both directions, and route every non-present finding to backlog, a depth-budgeted study, a scope exclusion, or an access follow-up."
+category: "Work and knowledge"
+include_in_prompt: true
