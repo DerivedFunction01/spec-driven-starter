@@ -70,6 +70,30 @@ class PathDisciplineScannerTests(unittest.TestCase):
         rules = {f.rule for f in findings}
         self.assertIn("path-discipline/stale-exception", rules)
 
+    def test_skill_declaration_covers_flat_carrier_layout(self):
+        source = "from pathlib import Path\n\nROOT = Path(__file__).parents[2]\n"
+        findings = scan_tree({"docs/skills/ppt_design/repair_pptx.py": source})
+        self.assertTrue(findings)
+        self.assertTrue(all(f.severity != SEVERITY_ERROR for f in findings))
+
+    def test_skill_declaration_covers_flat_canonical_layout(self):
+        source = "from pathlib import Path\n\nROOT = Path(__file__).parents[2]\n"
+        findings = scan_tree({"skills/ppt_design/repair_pptx.py": source})
+        self.assertTrue(findings)
+        self.assertTrue(all(f.severity != SEVERITY_ERROR for f in findings))
+
+    def test_skill_declaration_needs_the_skills_anchor(self):
+        source = "from pathlib import Path\n\nROOT = Path(__file__).parents[2]\n"
+        findings = scan_tree({"backend/ppt_design/repair_pptx.py": source})
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0].rule, "path-discipline/root-climb")
+
+    def test_undeclared_skill_path_still_convicts(self):
+        source = "from pathlib import Path\n\nROOT = Path(__file__).parents[2]\n"
+        findings = scan_tree({"docs/skills/other_skill/repair_pptx.py": source})
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0].rule, "path-discipline/root-climb")
+
     def test_test_tree_is_out_of_scope(self):
         source = "from pathlib import Path\n\nROOT = Path(__file__).parents[1]\n"
         self.assertEqual(scan_tree({"tests/test_model.py": source}), [])

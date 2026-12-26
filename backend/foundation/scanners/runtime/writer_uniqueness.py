@@ -26,6 +26,10 @@ WRITER_HOME = "backend/foundation/writer.py"
 # Declared seams, in the paths-discipline declaration
 # form: {path, kind}. A declaration whose file carries no
 # matching pattern any longer is itself a finding.
+
+# A "skill:" path matches wherever a "skills" segment
+# anchors its tail, flat or under one group segment:
+# one declaration covers every layout the skill lands in.
 EXCEPTIONS: tuple[dict[str, str], ...] = (
     {
         "path": "backend/infra/store.py",
@@ -46,7 +50,7 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "a flavor to a project",
     },
     {
-        "path": "skills/handover/standalone_export/export.py",
+        "path": "skill:standalone_export/export.py",
         "kind": "standalone skill CLI: writes the exported "
         "artifact to the path it is given; it runs outside "
         "the backend's import graph, in any carrier repo",
@@ -241,14 +245,27 @@ def _scan_source(text: str) -> list[tuple[int, str]]:
     return rows
 
 
+def _decl_matches(decl: dict[str, str], relpath: str) -> bool:
+    path = decl["path"]
+    if path.startswith("skill:"):
+        tail = path[len("skill:") :].split("/")
+        segs = relpath.split("/")
+        for i, seg in enumerate(segs):
+            if seg != "skills":
+                continue
+            rest = segs[i + 1 :]
+            if rest == tail or (len(rest) == len(tail) + 1 and rest[1:] == tail):
+                return True
+        return False
+    if path.endswith("/**"):
+        prefix = path[:-3]
+        return relpath == prefix or relpath.startswith(prefix + "/")
+    return relpath == path
+
+
 def _declared_kind(relpath: str) -> str | None:
     for decl in EXCEPTIONS:
-        path = decl["path"]
-        if path.endswith("/**"):
-            prefix = path[:-3]
-            if relpath == prefix or relpath.startswith(prefix + "/"):
-                return decl["kind"]
-        elif relpath == path:
+        if _decl_matches(decl, relpath):
             return decl["kind"]
     return None
 
@@ -290,7 +307,8 @@ def scan(root: Path) -> list[Finding]:
                 )
             )
     for decl in EXCEPTIONS:
-        if decl["path"] in scanned and not found_in.get(decl["path"]):
+        covered = [relpath for relpath in scanned if _decl_matches(decl, relpath)]
+        if covered and not any(found_in.get(relpath) for relpath in covered):
             findings.append(
                 Finding(
                     scanner="writer_uniqueness",

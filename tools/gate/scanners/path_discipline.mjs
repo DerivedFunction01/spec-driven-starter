@@ -23,6 +23,10 @@ const PATHS_MODULE_NAMES = ["paths.py", "paths.sh"];
 // Declared derivations, in the Python form's declaration
 // data: {path, kind}. A declared finding prints as a
 // notice with its kind and never fails the gate.
+
+// A "skill:" path matches wherever a "skills" segment
+// anchors its tail, flat or under one group segment:
+// one declaration covers every layout the skill lands in.
 export const EXCEPTIONS = [
   { path: "backend/foundation/settings.py", kind: "the settings seam: the starter's one root derivation until a paths spine module exists" },
   { path: "backend/foundation/checks/runner.py", kind: "the gate harness's own repo-root derivation" },
@@ -33,12 +37,12 @@ export const EXCEPTIONS = [
   { path: "tools/render_harness.py", kind: "standalone harness-render entry: derives its repo root to import the binding loader before any spine is importable" },
   { path: "tools/sync_spec_files.py", kind: "standalone spec-sync entry: derives its repo root before any spine is importable" },
   { path: "tools/instance_check.py", kind: "standalone instance-check entry: derives its repo root before any spine is importable" },
-  { path: "skills/design/ppt_design/repair_pptx.py", kind: "standalone skill script: derives its repo root to load the unified argv contract by location; a skill carried across repos has no spine to import" },
+  { path: "skill:ppt_design/repair_pptx.py", kind: "standalone skill script: derives its repo root to load the unified argv contract by location; a skill carried across repos has no spine to import" },
   { path: "tools/birth_instance.py", kind: "standalone birth entry: derives its repo root before any spine is importable" },
   { path: "tools/register_instance.py", kind: "standalone registration entry: derives its repo root before any spine is importable" },
-  { path: "skills/design/svg_graphics/tools/compare_render.py", kind: "standalone skill tool: derives its skill root to locate the sibling references/themes.json; a skill carried across repos has no spine to import" },
-  { path: "skills/design/svg_graphics/tools/compile_theme.py", kind: "standalone skill tool: derives its skill root to locate the sibling references/themes.json; a skill carried across repos has no spine to import" },
-  { path: "skills/design/svg_graphics/tools/render_ladder.py", kind: "standalone skill tool: derives its skill root to locate the sibling references/themes.json; a skill carried across repos has no spine to import" },
+  { path: "skill:svg_graphics/tools/compare_render.py", kind: "standalone skill tool: derives its skill root to locate the sibling references/themes.json; a skill carried across repos has no spine to import" },
+  { path: "skill:svg_graphics/tools/compile_theme.py", kind: "standalone skill tool: derives its skill root to locate the sibling references/themes.json; a skill carried across repos has no spine to import" },
+  { path: "skill:svg_graphics/tools/render_ladder.py", kind: "standalone skill tool: derives its skill root to locate the sibling references/themes.json; a skill carried across repos has no spine to import" },
   { path: "packs/common/tools/generate_fasteners.py", kind: "standalone pack tool: a deterministic generator locating its own pack root from its file path when no explicit root is passed; it runs from its pack home against its own pack (a downstream carrier path, declared here for the bundle this data ships in)" },
   { path: "dist-hosted/packs/common/tools/generate_fasteners.py", kind: "standalone pack tool: the generator's whole-pack dist-hosted mirror, byte-mirrored under the pack mirror discipline; the same self-location declaration" },
 ];
@@ -83,15 +87,29 @@ function scanShellText(text) {
   return rows;
 }
 
+function declMatches(decl, relpath) {
+  const p = decl.path;
+  if (p.startsWith("skill:")) {
+    const tail = p.slice("skill:".length).split("/");
+    const segs = relpath.split("/");
+    for (let i = 0; i < segs.length; i += 1) {
+      if (segs[i] !== "skills") continue;
+      const rest = segs.slice(i + 1);
+      if (rest.length === tail.length && rest.every((s, j) => s === tail[j])) return true;
+      if (rest.length === tail.length + 1 && rest.slice(1).every((s, j) => s === tail[j])) return true;
+    }
+    return false;
+  }
+  if (p.endsWith("/**")) {
+    const prefix = p.slice(0, -3);
+    return relpath === prefix || relpath.startsWith(prefix + "/");
+  }
+  return relpath === p;
+}
+
 function declaredKind(relpath, exceptions) {
   for (const decl of exceptions) {
-    const p = decl.path;
-    if (p.endsWith("/**")) {
-      const prefix = p.slice(0, -3);
-      if (relpath === prefix || relpath.startsWith(prefix + "/")) return decl.kind;
-    } else if (relpath === p) {
-      return decl.kind;
-    }
+    if (declMatches(decl, relpath)) return decl.kind;
   }
   return null;
 }
@@ -162,9 +180,7 @@ export function scan(root, opts = {}) {
     record(relpath, scanShellText(text));
   }
   for (const decl of exceptions) {
-    const covered = [...scanned].filter(
-      (relpath) => declaredKind(relpath, exceptions) === decl.kind && relpath === decl.path,
-    );
+    const covered = [...scanned].filter((relpath) => declMatches(decl, relpath));
     if (covered.length > 0 && !covered.some((relpath) => (foundIn.get(relpath) || []).length > 0)) {
       findings.push(
         makeFinding({
@@ -222,6 +238,14 @@ function selfTest() {
   expect(res.findings.length > 0 && res.errors === 0, "declared settings derivation is a notice");
   res = scanTree({ "backend/foundation/settings.py": "X = 1\n" });
   expect(res.findings.some((f) => f.rule === "path-discipline/stale-exception"), "stale declaration");
+  res = scanTree({ "docs/skills/ppt_design/repair_pptx.py": CLIMB });
+  expect(res.findings.length > 0 && res.errors === 0, "skill declaration covers the flat carrier layout");
+  res = scanTree({ "skills/ppt_design/repair_pptx.py": CLIMB });
+  expect(res.findings.length > 0 && res.errors === 0, "skill declaration covers the flat canonical layout");
+  res = scanTree({ "backend/ppt_design/repair_pptx.py": CLIMB });
+  expect(res.findings.length === 1 && res.findings[0].severity === "error", "skill declaration needs the skills anchor");
+  res = scanTree({ "docs/skills/other_skill/repair_pptx.py": CLIMB });
+  expect(res.findings.length === 1 && res.findings[0].severity === "error", "undeclared skill path still convicts");
   res = scanTree({ "tests/test_model.py": "from pathlib import Path\n\nROOT = Path(__file__).parents[1]\n" });
   expect(res.findings.length === 0, "test tree out of scope");
   res = scanTree({ "ops/serve.sh": '#!/usr/bin/env bash\nexport PATH="/usr/local/bin:/usr/bin:/bin"\n' });

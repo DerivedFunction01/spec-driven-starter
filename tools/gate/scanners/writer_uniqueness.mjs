@@ -26,11 +26,15 @@ export const WRITER_HOME = "backend/foundation/writer.py";
 // Declared seams, in the Python form's declaration data:
 // {path, kind}. A declaration whose file carries no
 // matching pattern any longer is itself a finding.
+
+// A "skill:" path matches wherever a "skills" segment
+// anchors its tail, flat or under one group segment:
+// one declaration covers every layout the skill lands in.
 export const EXCEPTIONS = [
   { path: "backend/infra/store.py", kind: "the store seam's staged write: the starter's only stage+rename implementation, sanctioned until the designated writer home exists" },
   { path: "connector/register_caller.py", kind: "standalone connector entry: writes its own caller-registration record; it runs outside the backend's import graph" },
   { path: "tools/apply_flavor.py", kind: "standalone flavor entry: writes its applied-flavor marker under var/ when it applies a flavor to a project" },
-  { path: "skills/handover/standalone_export/export.py", kind: "standalone skill CLI: writes the exported artifact to the path it is given; it runs outside the backend's import graph, in any carrier repo" },
+  { path: "skill:standalone_export/export.py", kind: "standalone skill CLI: writes the exported artifact to the path it is given; it runs outside the backend's import graph, in any carrier repo" },
 ];
 
 const STATE_SEGMENTS = new Set(["var", "state"]);
@@ -205,15 +209,29 @@ function scanSource(text) {
   return rows;
 }
 
+function declMatches(decl, relpath) {
+  const p = decl.path;
+  if (p.startsWith("skill:")) {
+    const tail = p.slice("skill:".length).split("/");
+    const segs = relpath.split("/");
+    for (let i = 0; i < segs.length; i += 1) {
+      if (segs[i] !== "skills") continue;
+      const rest = segs.slice(i + 1);
+      if (rest.length === tail.length && rest.every((s, j) => s === tail[j])) return true;
+      if (rest.length === tail.length + 1 && rest.slice(1).every((s, j) => s === tail[j])) return true;
+    }
+    return false;
+  }
+  if (p.endsWith("/**")) {
+    const prefix = p.slice(0, -3);
+    return relpath === prefix || relpath.startsWith(prefix + "/");
+  }
+  return relpath === p;
+}
+
 function declaredKind(relpath, exceptions) {
   for (const decl of exceptions) {
-    const p = decl.path;
-    if (p.endsWith("/**")) {
-      const prefix = p.slice(0, -3);
-      if (relpath === prefix || relpath.startsWith(prefix + "/")) return decl.kind;
-    } else if (relpath === p) {
-      return decl.kind;
-    }
+    if (declMatches(decl, relpath)) return decl.kind;
   }
   return null;
 }
@@ -250,7 +268,8 @@ export function scan(root, opts = {}) {
     }
   }
   for (const decl of exceptions) {
-    if (scanned.has(decl.path) && !(foundIn.get(decl.path) || []).length) {
+    const covered = [...scanned].filter((relpath) => declMatches(decl, relpath));
+    if (covered.length > 0 && !covered.some((relpath) => (foundIn.get(relpath) || []).length > 0)) {
       findings.push(
         makeFinding({
           rule: "writer-uniqueness/stale-exception",
@@ -313,6 +332,18 @@ function selfTest() {
   expect(res.findings.length === 0, "declared store seam is clean");
   res = scanTree({ "backend/infra/store.py": "X = 1\n" });
   expect(res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/stale-exception", "stale declaration");
+  res = scanTree({
+    "docs/skills/standalone_export/export.py": "def save(data):\n    open('state/store.json', 'w').write(data)\n",
+  });
+  expect(res.findings.length === 0, "skill declaration covers the flat carrier layout");
+  res = scanTree({
+    "docs/skills/other_skill/export.py": "def save(data):\n    open('state/store.json', 'w').write(data)\n",
+  });
+  expect(res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/truncate-write", "undeclared skill path still convicts");
+  res = scanTree({
+    "backend/standalone_export/export.py": "def save(data):\n    open('state/store.json', 'w').write(data)\n",
+  });
+  expect(res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/truncate-write", "skill declaration needs the skills anchor");
   res = scanTree({ "backend/foundation/writer.py": STAGED });
   expect(res.findings.length === 0, "writer home is never scanned");
   return ok;

@@ -69,6 +69,22 @@ class WriterUniquenessScannerTests(unittest.TestCase):
     def test_declared_store_seam_is_clean(self):
         self.assertEqual(scan_tree({"backend/infra/store.py": STAGED}), [])
 
+    def test_skill_declaration_covers_flat_carrier_layout(self):
+        source = "def save(data):\n    open('state/store.json', 'w').write(data)\n"
+        self.assertEqual(scan_tree({"docs/skills/standalone_export/export.py": source}), [])
+
+    def test_undeclared_skill_path_still_convicts(self):
+        source = "def save(data):\n    open('state/store.json', 'w').write(data)\n"
+        findings = scan_tree({"docs/skills/other_skill/export.py": source})
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0].rule, "writer-uniqueness/truncate-write")
+
+    def test_skill_declaration_needs_the_skills_anchor(self):
+        source = "def save(data):\n    open('state/store.json', 'w').write(data)\n"
+        findings = scan_tree({"backend/standalone_export/export.py": source})
+        self.assertEqual(len(findings), 1)
+        self.assertEqual(findings[0].rule, "writer-uniqueness/truncate-write")
+
     def test_stale_declaration_is_a_finding(self):
         findings = scan_tree({"backend/infra/store.py": "X = 1\n"})
         self.assertEqual(len(findings), 1)

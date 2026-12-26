@@ -36,6 +36,10 @@ PATHS_MODULE_NAMES = ("paths.py", "paths.sh")
 # Declared derivations, in the leg's declaration form:
 # {path, kind}. A declared finding prints as a notice with
 # its kind and never fails the gate.
+
+# A "skill:" path matches wherever a "skills" segment
+# anchors its tail, flat or under one group segment:
+# one declaration covers every layout the skill lands in.
 EXCEPTIONS: tuple[dict[str, str], ...] = (
     {
         "path": "backend/foundation/settings.py",
@@ -82,7 +86,7 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "root before any spine is importable",
     },
     {
-        "path": "skills/design/ppt_design/repair_pptx.py",
+        "path": "skill:ppt_design/repair_pptx.py",
         "kind": "standalone skill script: derives its repo "
         "root to load the unified argv contract by location; "
         "a skill carried across repos has no spine to import",
@@ -98,19 +102,19 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "root before any spine is importable",
     },
     {
-        "path": "skills/design/svg_graphics/tools/compare_render.py",
+        "path": "skill:svg_graphics/tools/compare_render.py",
         "kind": "standalone skill tool: derives its skill root "
         "to locate the sibling references/themes.json; a skill "
         "carried across repos has no spine to import",
     },
     {
-        "path": "skills/design/svg_graphics/tools/compile_theme.py",
+        "path": "skill:svg_graphics/tools/compile_theme.py",
         "kind": "standalone skill tool: derives its skill root "
         "to locate the sibling references/themes.json; a skill "
         "carried across repos has no spine to import",
     },
     {
-        "path": "skills/design/svg_graphics/tools/render_ladder.py",
+        "path": "skill:svg_graphics/tools/render_ladder.py",
         "kind": "standalone skill tool: derives its skill root "
         "to locate the sibling references/themes.json; a skill "
         "carried across repos has no spine to import",
@@ -170,14 +174,27 @@ def _scan_shell_text(text: str) -> list[tuple[int, str]]:
     return rows
 
 
+def _decl_matches(decl: dict[str, str], relpath: str) -> bool:
+    path = decl["path"]
+    if path.startswith("skill:"):
+        tail = path[len("skill:") :].split("/")
+        segs = relpath.split("/")
+        for i, seg in enumerate(segs):
+            if seg != "skills":
+                continue
+            rest = segs[i + 1 :]
+            if rest == tail or (len(rest) == len(tail) + 1 and rest[1:] == tail):
+                return True
+        return False
+    if path.endswith("/**"):
+        prefix = path[:-3]
+        return relpath == prefix or relpath.startswith(prefix + "/")
+    return relpath == path
+
+
 def _declared_kind(relpath: str) -> str | None:
     for decl in EXCEPTIONS:
-        path = decl["path"]
-        if path.endswith("/**"):
-            prefix = path[:-3]
-            if relpath == prefix or relpath.startswith(prefix + "/"):
-                return decl["kind"]
-        elif relpath == path:
+        if _decl_matches(decl, relpath):
             return decl["kind"]
     return None
 
@@ -254,11 +271,7 @@ def scan(root: Path) -> list[Finding]:
             continue
         record(relpath, _scan_shell_text(text))
     for decl in EXCEPTIONS:
-        covered = [
-            relpath
-            for relpath in scanned
-            if _declared_kind(relpath) == decl["kind"] and relpath == decl["path"]
-        ]
+        covered = [relpath for relpath in scanned if _decl_matches(decl, relpath)]
         if covered and not any(found_in.get(relpath) for relpath in covered):
             findings.append(
                 Finding(
