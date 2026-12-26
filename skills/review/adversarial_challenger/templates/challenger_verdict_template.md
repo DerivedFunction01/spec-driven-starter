@@ -7,13 +7,13 @@ target_spec_version: ""
 producer_session_id: ""
 verifier_session_id: ""
 independence_check: "PASS | NON_INDEPENDENT"
-verdict: "PASS | PASS_WITH_P2_NOTES | BLOCKED_UNVERIFIED | DIVERGING | NON_INDEPENDENT"
+verdict: "PASS | PASS_WITH_NOTES | BLOCKED_UNVERIFIED | DIVERGING | NON_INDEPENDENT"
 promotion_allowed: false
 new_discovery_rotation_allowed: false
-sla_config:
-  p0_blocker_sla_hours: 24
-  p1_blocker_sla_hours: 24
-  handwave_deferral_sla_hours: 48
+declared_bounds:
+  blocker_age_bound: ""  # the programme's declared bound, with its record cited
+  deferral_bound: ""  # the programme's declared bound, with its record cited
+  severity_weights: ""  # the programme's declared weights, with their record cited
 ```
 
 ## 1. Independence Gate Evidence
@@ -25,7 +25,7 @@ sla_config:
 
 ## 2. Hardened Health Metric Triad (Computed from Register Rows)
 
-- Weights used: `P0=8`, `P1=4`, `P2=2`, `P3=1`
+- Weights used: the programme's declared weights, cited to their record
 - Weighted closures this cycle:
 - Weighted arrivals this cycle:
 - Severity-weighted burn-down (`closures - arrivals`):
@@ -42,7 +42,7 @@ sla_config:
 
 ## 3. Blocker-Age SLA and Anti-Trivia Gate
 
-- Any open P0/P1 untouched beyond SLA (24h default): YES / NO (list IDs and ages)
+- Any open blocker untouched beyond the declared blocker-age bound: YES / NO (list IDs and ages)
 - Executable simulation/validator defects grew cycle-over-cycle: YES / NO
 - P3 hygiene/echo slices worked while P0/P1 or missing-field seams remain open: YES / NO (list IDs)
 - Forced `DIVERGING` triggered: YES / NO
@@ -70,7 +70,7 @@ Minimum 1 previously closed/passed item required per cycle.
 
 ## 6. Anti-Handwave and Unmerged-Addendum Audit
 
-- Open-ended deferrals or untyped placeholders exceeding 48h SLA (missing bounded min/max, cited source, or exit-path assertion):
+- Open-ended deferrals or untyped placeholders exceeding the declared deferral bound (missing bounded min/max, cited source, or exit-path assertion):
   - Spec locator, age (hours), missing requirement, newly filed Defect ID, assigned severity
 - Approved patches/addenda not yet merged into canonical baseline:
   - Addendum ID, approval timestamp, age (hours), conflicting canonical clause

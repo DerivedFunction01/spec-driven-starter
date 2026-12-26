@@ -89,7 +89,7 @@ Run all six steps in order. Each step specifies its input, its act, and the outp
 **The report.** The audit delivers a structured Pillar Breadth Audit Report with these five sections in order:
 
 - **Audit Header:** scope boundary, inspected modules, unreachable modules, audit position (`INDEPENDENT` or `SELF_CHECK`), macro cadence tier, and anti-throttling attestation.
-- **Pillar Coverage Summary:** exact counts of `PRESENT`, `STUB`, `ABSENT`, `INCOMPATIBLE`, `UNVERIFIED`, and explicitly excluded pillars.
+- **Pillar Coverage Summary:** exact counts of `PRESENT`, `STUB`, `ABSENT`, `INCOMPATIBLE`, `UNVERIFIED`, and explicitly excluded pillars. Where the programme declares maturity stages for its pillars, the counts are also split by stage, so a pillar early in declared adoption does not read identically to one stalled at the same grade.
 - **Graded Pillar Inventory:** one structured record per pillar containing `id`, `axis`, `grade`, `lanes_expected`, `lanes_found`, `evidence_pointers`, and `gap_summary`.
 - **Cross-Lane Seam Findings:** one structured record per broken, conflicting, or unowned seam containing `seam_id`, `pillar_id`, `lanes_involved`, `integration_pattern`, `seam_defect_type`, `evidence_pointers`, and `impact`.
 - **Routed Action Register:** every non-`PRESENT` pillar and seam defect assigned to `BACKLOG`, `DEPTH_N_STUDY` (with configurable depth budget and optional prerequisite skill), `SCOPE_EXCLUSION`, or `ACCESS_FOLLOW_UP`, closing with the conversion list from Step 5.
