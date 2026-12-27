@@ -82,6 +82,56 @@ class SyncSpecFilesTest(unittest.TestCase):
             absent = repo / "docs" / "demo" / "ABSENT.md"
             self.assertFalse(absent.exists())
 
+    def test_check_names_a_dirty_target_without_apply(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = build_tree(Path(tmp))
+            repo = Path(tmp) / "consumer"
+            subprocess.run(["git", "init", "-q", str(repo)],
+                           check=True)
+            subprocess.run(["git", "-C", str(repo), "add", "-A"],
+                           check=True)
+            subprocess.run(
+                ["git", "-C", str(repo), "-c", "user.email=t@t",
+                 "-c", "user.name=t", "commit", "-qm", "base"],
+                check=True)
+            dest = repo / "docs" / "demo" / "SKILL.md"
+            dest.write_text("work in progress\n", encoding="utf-8")
+            result = run("--registry", str(registry))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("target-dirty consumer:docs/demo/SKILL.md",
+                          result.stdout)
+            self.assertEqual(dest.read_text(encoding="utf-8"),
+                             "work in progress\n")
+
+    def test_target_filter_scopes_the_run(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = build_tree(Path(tmp))
+            data = json.loads(registry.read_text(encoding="utf-8"))
+            other = Path(tmp) / "other"
+            (other / "docs" / "demo").mkdir(parents=True)
+            (other / "docs" / "demo" / "SKILL.md").write_text(
+                "stale\n", encoding="utf-8")
+            data["targets"].append({
+                "name": "other", "repo": str(other),
+                "files": [{"source": "skills/demo/SKILL.md",
+                           "dest": "docs/demo/SKILL.md"}]})
+            registry.write_text(json.dumps(data), encoding="utf-8")
+            result = run("--registry", str(registry),
+                         "--target", "consumer")
+            self.assertIn("drift consumer:docs/demo/SKILL.md",
+                          result.stdout)
+            self.assertNotIn("other:docs/demo/SKILL.md",
+                             result.stdout)
+            result = run("--registry", str(registry),
+                         "--target", "other")
+            self.assertIn("drift other:docs/demo/SKILL.md",
+                          result.stdout)
+            self.assertNotIn("consumer:", result.stdout)
+            result = run("--registry", str(registry),
+                         "--target", "nope")
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("unknown-target nope", result.stdout)
+
     def test_apply_syncs_then_check_is_clean(self):
         with tempfile.TemporaryDirectory() as tmp:
             registry = build_tree(Path(tmp))

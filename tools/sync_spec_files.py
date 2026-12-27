@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sync spec-form files from this repo (canonical) to repos carrying
-copies, per var/config/spec-sync.json: a target syncs its explicit
-files, its selected skills, and the gate family when it declares
-it; --apply never overwrites a file carrying uncommitted changes."""
+copies, per var/config/spec-sync.json; --target scopes a run to
+named targets; a target with a dirty, differing synced file is
+named target-dirty in every mode and refused under --apply."""
 
 from __future__ import annotations
 
@@ -259,33 +259,41 @@ def main(argv: list[str]) -> int:
     if "--registry" in argv:
         registry_path = Path(argv[argv.index("--registry") + 1])
     registry = load_registry(registry_path)
+    if "--target" in argv:
+        wanted = argv[argv.index("--target") + 1].split(",")
+        known = {t["name"] for t in registry["targets"]}
+        for name in wanted:
+            if name not in known:
+                print(f"unknown-target {name}")
+                return 1
+        registry = {**registry, "targets": [
+            t for t in registry["targets"] if t["name"] in wanted]}
     _, problems = expand_targets(registry)
     targets, _ = expand_targets(registry)
     repo_by_name = {t["name"]: Path(t["repo"]) for t in targets}
     all_pairs = list(pairs(registry))
     refused: set[str] = set()
-    if apply_mode:
-        # A target whose synced file carries uncommitted changes
-        # is refused whole: an apply never overwrites work in
-        # progress, and a partial apply leaves no half-state.
-        for tname, repo in repo_by_name.items():
-            dirty = dirty_paths(repo)
-            if dirty is None:
+    # A target whose synced file carries uncommitted changes that
+    # differ from the source is named in every mode and refused
+    # whole under --apply, never overwriting work in progress.
+    for tname, repo in repo_by_name.items():
+        dirty = dirty_paths(repo)
+        if dirty is None:
+            continue
+        for name, source, dest, dest_rel, entry in all_pairs:
+            if name != tname or dest_rel not in dirty \
+                    or not dest.is_file() or not source.is_file():
                 continue
-            for name, source, dest, dest_rel, entry in all_pairs:
-                if name != tname or dest_rel not in dirty \
-                        or not dest.is_file() or not source.is_file():
-                    continue
-                if entry.get("kind") == "fragment":
-                    state, _ = fragment_result(
-                        dest.read_bytes(), source.read_bytes(),
-                        entry.get("marker", ""))
-                    at_risk = state not in ("ok", "missing-markers")
-                else:
-                    at_risk = dest.read_bytes() != source.read_bytes()
-                if at_risk:
-                    problems.append(f"target-dirty {name}:{dest_rel}")
-                    refused.add(tname)
+            if entry.get("kind") == "fragment":
+                state, _ = fragment_result(
+                    dest.read_bytes(), source.read_bytes(),
+                    entry.get("marker", ""))
+                at_risk = state not in ("ok", "missing-markers")
+            else:
+                at_risk = dest.read_bytes() != source.read_bytes()
+            if at_risk:
+                problems.append(f"target-dirty {name}:{dest_rel}")
+                refused.add(tname)
     ok_count = 0
     changed = 0
     for name, source, dest, dest_rel, entry in all_pairs:
