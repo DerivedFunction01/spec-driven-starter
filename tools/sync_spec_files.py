@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import ast
 import json
+import posixpath
+import re
 import shutil
 import subprocess
 import sys
@@ -140,6 +142,56 @@ def imported_modules(source: Path, package: str) -> set[str]:
     return found
 
 
+MJS_IMPORT_RE = re.compile(
+    r"import\s+(?:(?P<names>\{[^}]*\})[^\"']*?)?from\s*"
+    r"[\"'](?P<spec>\.[^\"']+)[\"']"
+    r"|import\s*[\"'](?P<side>\.[^\"']+)[\"']"
+    r"|export\s+(?:\{[^}]*\}|\*)\s+from\s*"
+    r"[\"'](?P<reexport>\.[^\"']+)[\"']")
+MJS_EXPORT_RE = re.compile(
+    r"export\s+(?:const|let|var|function|class)\s+([A-Za-z_$][\w$]*)"
+    r"|export\s*\{([^}]*)\}")
+
+
+def mjs_imports(source: Path) -> list[tuple[str, list[str]]]:
+    """Relative imports of an .mjs source: (specifier, names)."""
+    try:
+        text = source.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    found = []
+    for match in MJS_IMPORT_RE.finditer(text):
+        spec = (match.group("spec") or match.group("side")
+                or match.group("reexport"))
+        names = []
+        if match.group("names"):
+            for part in match.group("names").strip("{}").split(","):
+                part = part.strip()
+                if part:
+                    names.append(part.split(" as ")[0].strip())
+        found.append((spec, names))
+    return found
+
+
+def mjs_exports(source: Path) -> set[str] | None:
+    """Exported names of an .mjs source, or None when the source
+    declares no exports the check can read."""
+    try:
+        text = source.read_text(encoding="utf-8")
+    except OSError:
+        return None
+    found = set()
+    for match in MJS_EXPORT_RE.finditer(text):
+        if match.group(1):
+            found.add(match.group(1))
+        elif match.group(2):
+            for part in match.group(2).split(","):
+                part = part.strip()
+                if part:
+                    found.add(part.split(" as ")[-1].strip())
+    return found or None
+
+
 def import_gaps(registry: dict) -> list[str]:
     canonical = Path(registry["canonical_root"])
     modules = canonical_modules(canonical)
@@ -204,6 +256,34 @@ def import_gaps(registry: dict) -> list[str]:
                 gaps.append(
                     f"missing-import {target['name']}:{source_rel} "
                     f"imports {name} ({needed}) — not synced to or "
+                    f"carried by the target")
+        for entry in target["files"]:
+            source_rel = entry["source"]
+            if not source_rel.endswith(".mjs"):
+                continue
+            source = canonical / source_rel
+            if not source.is_file():
+                continue
+            for spec, names in mjs_imports(source):
+                needed = posixpath.normpath(posixpath.join(
+                    posixpath.dirname(source_rel), spec))
+                if needed in synced:
+                    exports = mjs_exports(canonical / needed)
+                    if exports is not None:
+                        for name in names:
+                            if name not in exports:
+                                gaps.append(
+                                    f"missing-import "
+                                    f"{target['name']}:{source_rel} "
+                                    f"imports {name} from {spec} "
+                                    f"— {needed} does not export it")
+                    continue
+                dest_rel = dests.get(needed, needed)
+                if (repo / dest_rel).is_file():
+                    continue
+                gaps.append(
+                    f"missing-import {target['name']}:{source_rel} "
+                    f"imports {spec} ({needed}) — not synced to or "
                     f"carried by the target")
     return gaps
 

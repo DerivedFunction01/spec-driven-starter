@@ -340,6 +340,64 @@ class SyncSpecFilesTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertNotIn("missing-import", result.stdout)
 
+    def build_mjs_tree(self, root: Path, sync_dep: bool,
+                       dep_exports: str) -> Path:
+        canonical = root / "canonical"
+        gate = canonical / "tools" / "gate"
+        (gate / "scanners").mkdir(parents=True)
+        (gate / "population.mjs").write_text(
+            dep_exports, encoding="utf-8")
+        (gate / "scanners" / "a.mjs").write_text(
+            'import { probe, helper } from "../population.mjs";\n',
+            encoding="utf-8")
+        files = [{"source": "tools/gate/scanners/a.mjs",
+                  "dest": "tools/gate/scanners/a.mjs"}]
+        if sync_dep:
+            files.append({"source": "tools/gate/population.mjs",
+                          "dest": "tools/gate/population.mjs"})
+        registry = {"canonical_root": str(canonical), "targets": [{
+            "name": "consumer", "repo": str(root / "consumer"),
+            "files": files}]}
+        registry_path = root / "registry.json"
+        registry_path.write_text(json.dumps(registry),
+                                 encoding="utf-8")
+        return registry_path
+
+    def test_mjs_missing_module_is_a_problem(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_mjs_tree(
+                Path(tmp), sync_dep=False,
+                dep_exports="export function probe() {}\n"
+                            "export function helper() {}\n")
+            result = run("--registry", str(registry))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn(
+                "missing-import consumer:tools/gate/scanners/a.mjs "
+                "imports ../population.mjs "
+                "(tools/gate/population.mjs)", result.stdout)
+
+    def test_mjs_synced_module_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_mjs_tree(
+                Path(tmp), sync_dep=True,
+                dep_exports="export function probe() {}\n"
+                            "export function helper() {}\n")
+            result = run("--registry", str(registry), "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertNotIn("missing-import", result.stdout)
+
+    def test_mjs_missing_export_is_a_problem(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_mjs_tree(
+                Path(tmp), sync_dep=True,
+                dep_exports="export function probe() {}\n")
+            result = run("--registry", str(registry))
+            self.assertEqual(result.returncode, 1)
+            self.assertIn(
+                "imports helper from ../population.mjs "
+                "— tools/gate/population.mjs does not export it",
+                result.stdout)
+
     def test_unknown_skill_is_a_problem(self):
         with tempfile.TemporaryDirectory() as tmp:
             registry = self.build_skill_tree(Path(tmp), ["gamma"])
