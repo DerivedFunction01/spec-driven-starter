@@ -11,6 +11,8 @@
 1. **Never draw from imagination alone when a reference can exist.** Either an existing image is analyzed, or a seed image is made first and analyzed. The shipped SVG is drawn *over* a measured reference.
 2. **Verification is code, not eyeballing.** Python measures source and render (palette, silhouette, proportions, IoU/MAD); size ladders and a critique checklist judge what code cannot. A graphic is done when its measurements and ladder pass — and, for a referent subject, only when the refinement loop (Step 3) has converged.
 
+- Temporal contract: mixed by part.
+
 ## Drawing conventions — when the graphic borrows a drawing type
 
 No published standard governs slide diagrams as such. The drafting standards govern engineering and architectural drawings, and they bind a graphic exactly to the extent it borrows the drawing type: a room plan drawn as a plan imports plan conventions whole; a free pictorial scene imports them by analogy, through the perception literature. Classifications are preserved from the conventions register: **standard-backed** (a standard states it), **convention-consistent** (widespread practice and reader evidence support it; no standard states it in this form), **owner determination** (the evidence is silent; the rule stands on the owner's authority and is labelled, never dressed as a standard).
@@ -24,6 +26,9 @@ No published standard governs slide diagrams as such. The drafting standards gov
 - **Symbols.** Standardized symbols are reproduced from their registered originals, never redrawn, recolored, or restyled (ISO 7010 with ISO 3864; the AIGA/DOT set is public domain and the de facto standard for public information). **Standard-backed.** An invented symbol carries a comprehension burden: the field's test is a comprehension test (ANSI Z535.3: at least 85 percent correct, no more than 5 percent critical confusions; ISO 9186: 67 percent), not the author's confidence. **Standard-backed.**
 - **Colour is an assigned code.** In a technical diagram each colour present has one assigned meaning, drawn from a recognized system where one applies (ANSI Z535.1; ISO 3864-1; IEC 60073), applied to that meaning consistently and to nothing else; decoration is not a use. **Standard-backed** for safety and indicator meanings, **convention-consistent** as a general diagram discipline. **One colour-semantic system per deck — owner determination:** a theme may choose its system but may not run two whose same hues mean different things; every source supports consistency inside a document, none governs across a deck.
 - **First-glance subject read — owner determination.** The subject must read before any label does. The criterion is **evidence-consistent** via Gestalt grouping (common region, uniform connectedness) and has an analogue for single symbols (the Z535.3 comprehension test), but no codified whole-diagram form exists; it stands on the owner's authority, labelled as such wherever it is used as a gate.
+
+- Rotation: the refinement loop binds every in-scope referent subject; when the lint rules or the verification audits change, the re-sweep covers all registered graphics in the deck, not only the graphic that prompted the change.
+- Stopping: a referent subject exits on all bars passing plus two consecutive rounds each moving every gating measure by less than its plateau threshold — minimum two rounds, ceiling six, a named-defect round resetting the count; every other graphic stops at three rounds maximum in one sitting.
 
 ## Step 1 — Classify the job
 

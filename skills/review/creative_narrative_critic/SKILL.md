@@ -9,6 +9,7 @@
 
 ## Governing rules
 
+- Temporal contract: once-and-done.
 - Separate mechanical schema checks from creative quality verdicts. A document that passes JSON schema validation, hash checks, or table formatting can still fail creative quality with hollow prose, collapsed character voices, or rule-echo filler. Record schema_verdict and creative_verdict independently.
 - Enforce non-downgradable automatic REJECT codes (CV-REJ-01 through CV-REJ-06). Never downgrade a triggered REJECT code to advisory polish, minor note, or optional backlog.
 - Enforce explicit REVISE codes (CV-REV-01 through CV-REV-07) whenever prose, dialogue, pacing, stakes, or environmental storytelling fall below the craft bar even when structural IDs are valid.

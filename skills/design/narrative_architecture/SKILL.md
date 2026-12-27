@@ -8,6 +8,7 @@
 
 ## Governing rules
 
+- Temporal contract: once-and-done.
 - Link every adjacent beat with consequence or reversal rather than bare sequence. An event that causes the next event or contradicts an expectation sustains dramatic pressure; a chain connected only by succession collapses into disconnected episodes.
 - Require a measurable value shift in every scene. State the core tension at entry and at exit; if its polarity or intensity does not move, cut the scene or fold its information into an active turning point. Activity without value change is filler, not action.
 - Preserve the gap between subjective expectation and objective result at beat, scene, and arc scales. When an actor pushes against opposition and the world responds differently or harder than anticipated, narrative energy emerges without artificial shock.

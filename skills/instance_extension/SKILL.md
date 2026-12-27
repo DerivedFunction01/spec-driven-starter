@@ -13,6 +13,7 @@ For recurring autonomous loops governed by `autonomous_improvement_loop`, progra
 
 ## Governing rules
 
+- Temporal contract: continuous. The checker's coverage is the whole set: every entry in every spec a target carries is enumerated and assigned its computed state on every run. Work on one entry is bounded: an entry whose cure cannot complete inside the pass that surfaced it is carried as a named open item in the programme's record, with its state and its owner, and the pass moves to the rest of the set.
 - **One spec per project and skill.** The extension spec is a JSON file named `<skill>.json`, holding an array of entries. It lives outside the synced skill tree, under the project's instance root: `<instance_root>/<skill>.json`. The instance root is declared per target in the sync registry (the optional `instance_root` field); tooling enumerates a project's extensions from the registry, never by searching the tree. No extension path ever appears in the skill catalogue, so a sync can neither copy nor overwrite an extension.
 
 - **An entry carries exactly seven fields.** `anchor` (the core anchor: the module file, and the item the entry attaches to, named by the item's stable identifier), `sentinel` (the literal identifier token the checker resolves in the core at that anchor; detection is sentinel matching, never prose parsing), `kind` (one of the closed set below), `summary` (one line, mandatory: what the checker surfaces in its lists and the rendered view; a summary restating the anchor and kind is a defect of the entry), `value` (the declared value or the added rule, stated once), `basis` (the pointer the entry stands on: an owner ruling, a client pick, or programme evidence, each with its record location), and `against` (the content hash of the core item at the anchor when the entry was written, or the starter commit carrying it).
@@ -45,6 +46,9 @@ The checker is `tools/instance_check.py` in the starter, run as `python3 tools/i
 - The checker prints, per skill, `<target> <skill>: N current, N redundant, N overridden, N orphaned`, lists every non-current entry with its anchor and candidate matches, and regenerates the derived views. It proves text movement, not meaning: a state resting on a candidate match is the grader's call to confirm in the programme's record, never written back into the spec.
 
 ## Procedure
+
+- Rotation: every check enumerates every entry in every spec the target carries and assigns each its computed state; after a core sync lands on the target, the appended instance summary is read and step 4 worked for anything non-current before the next grading run prices the project against a moved core.
+- Stopping: work on one entry ends when its state is cured, or when the entry is carried as a named open item in the programme's record with its owner named; the pass then moves to the rest of the set.
 
 1. **Adopt.** Declare the project's `instance_root` in the sync registry and create the root. Nothing else about the target's sync entry changes.
 2. **Declare.** For each standing declaration, write one entry in `<instance_root>/<skill>.json`: resolve the anchor in the current core, take the sentinel from the core item's own identifier, stamp `against` with the block hash (the checker prints it for a named anchor on request), state the value once, and cite the basis with its record location. A declaration that cannot name its basis is not written.

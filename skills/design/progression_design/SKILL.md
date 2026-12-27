@@ -10,6 +10,8 @@ Route adjacent duties to sibling skills: dramatic beat chains, value shifts, clu
 
 ## Governing rules
 
+- Temporal contract: once-and-done.
+
 Model progression as a typed directed acyclic graph (DAG). Classify every gate edge into exactly one gate type: capability/tool, environmental/envelope, resource/refinement, knowledge/observation, or social/standing. Untyped gates hide redundant locks and obscure which player action resolves a barrier.
 
 Guarantee acyclicity, zero soft-locks, and reachability from the initial state. No mandatory node may require an output produced strictly downstream of itself, and no irreversible choice or depletion may render the critical path permanently unreachable.

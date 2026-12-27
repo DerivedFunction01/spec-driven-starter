@@ -10,6 +10,8 @@ Route adjacent acts to sibling skills: redesigning causal beat chains, clue netw
 
 ## Governing rules
 
+- Temporal contract: once-and-done.
+
 Execute strictly under the written rules, never under ad hoc improvisation. If a step requires an unstated assumption, hidden author knowledge, or silent bending of a precondition, record a defect instead of inventing a smooth bridge. Unscripted rescues conceal real structural breaks.
 
 Pin every walkthrough run to an explicit initial state and decision policy. A deterministic run must be replayable step-for-step by a second reader who reaches the exact same terminal state or deadlock.

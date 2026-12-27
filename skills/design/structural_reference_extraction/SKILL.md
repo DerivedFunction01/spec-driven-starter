@@ -10,6 +10,8 @@ Route adjacent acts to sibling skills: building or auditing the target work's be
 
 ## Governing rules
 
+- Temporal contract: once-and-done.
+
 Map relational structure, never surface similarity. Extract how elements constrain, amplify, or undermine one another rather than borrowing costumes, setting nouns, plot labels, or character swaps. Surface copying reproduces recognizable clichés while losing why the original worked.
 
 Enforce multi-reference diversity to prevent monoculture. Draw every extraction pass from at least three genuinely distinct reference works spanning different traditions, eras, or media; relying on one admired source turns the target into a derivative imitation with inherited blind spots.

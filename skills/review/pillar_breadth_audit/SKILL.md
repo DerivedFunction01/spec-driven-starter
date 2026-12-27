@@ -23,6 +23,7 @@ Route adjacent duties to their owning sibling skills:
 
 ## Governing rules
 
+- Temporal contract: continuous.
 - **Breadth over depth, read-only pass.** Inspect the complete cross-cutting domain surface without editing specification modules or drilling into line-level bug fixes. Combining macro discovery with local remediation anchors the auditor to existing text and conceals omitted pillars.
 - **Seed expectations externally before reading module indexes.** Assemble the domain pillar inventory from `references/pillar_taxonomies.md`, quality-attribute scenarios, and declared domain references before reading the specification's own table of contents. An absent pillar never flags itself inside a document that omits it.
 - **Require cross-cutting scope.** Focus on pillars that span multiple modules or ownership lanes (for example, three or more lanes in a large specification, configurable to system scale). Single-module omissions belong in `component_gap_detection` or module-level review.
@@ -34,6 +35,9 @@ Route adjacent duties to their owning sibling skills:
 - **External catches convert under the family's conversion act.** External catches convert into durable detector rules under `component_gap_detection`'s miss-to-rule conversion, applied to this audit's pillar inventory; a catch the inventory would have produced is recorded in this pass as a grading gap against its pillar.
 
 ## Procedure
+
+- Rotation: every pass grades every pillar in the inventory across every lane in its expected footprint, and the audit recurs on its own macro cadence, decoupled from fast-loop convergence throttling; no rotation substitutes for the full sweep.
+- Stopping: the audit classifies and routes; depth work on one gap leaves the pass with a declared depth budget to a dedicated study instead of absorbing the pass.
 
 Run all six steps in order. Each step specifies its input, its act, and the output that proves completion.
 

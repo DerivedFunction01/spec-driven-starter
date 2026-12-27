@@ -14,6 +14,7 @@ own.
 
 ## Governing rules
 
+- Temporal contract: once-and-done.
 - The exporter is `export.py` in this skill folder: a Python
   standard-library-only CLI. It reads the target repo's files
   directly and imports nothing from any workbench or from the

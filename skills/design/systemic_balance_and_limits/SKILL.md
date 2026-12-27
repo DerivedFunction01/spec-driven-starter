@@ -10,6 +10,8 @@ Route adjacent acts to sibling skills: dramatic beat chains, value shifts, clue 
 
 ## Governing rules
 
+- Temporal contract: once-and-done.
+
 Price every capability before accepting it. Any new ability, tool, perk, or action enters only with explicit acquisition cost, operating cost, opportunity cost, failure mode, and hard upper limit; unpriced additions silently invalidate existing challenges.
 
 Map every resource as a closed flow of sources, pools, converters, and sinks. Any resource with an unbounded source and no matching sink inflates until its scarcity and choices lose meaning.

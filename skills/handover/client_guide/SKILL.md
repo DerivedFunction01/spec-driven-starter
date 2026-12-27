@@ -13,6 +13,7 @@ skills stand in or out, and why.
 
 ## Governing rules
 
+- Temporal contract: once-and-done.
 - A guide package is one directory holding `guide.json`, its image
   assets under `assets/`, and nothing else it needs. The JSON is the
   only authoring surface; its shape is `guide-package.schema.json`.
