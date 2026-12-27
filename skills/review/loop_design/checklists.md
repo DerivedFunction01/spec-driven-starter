@@ -1,0 +1,62 @@
+# Loop Design Checklist
+
+The checklist that runs on the design record's artifacts, never on answers about them. One section per design act; each item is answered from the act's artifact as it stands in the record. Every act closes as exactly one value from the closed set `recompute-closed`, `judgment-closed`, `incomplete`, and the closing design verdict is complete only when no act stands incomplete. The five recompute items are executed as recomputes over the record's own fields; the seven judgment items name the artifact and the place inside it where the judgment stands recorded. An item that cannot be answered from the artifact leaves its act incomplete.
+
+## Act 1: Charter (judgment)
+
+- The charter states the work class, the loop's mode per class, and the never-amend list, each in the charter's own lines.
+- Judgment stands recorded in the charter: the commissioning owner's ruling adopting it, named in the charter's adoption field.
+
+## Act 2: Owed-set enumeration (recompute)
+
+- Recompute: the set register's per-state counts sum to the register's stated total; a sum that differs leaves the act incomplete.
+- The register states its item identity rule and its intake rule on its face, beside the counts.
+
+## Act 3: State schema (judgment)
+
+- The schema names every state, every transition, the identity permitted to move an item, and the evidence each transition requires, with closed vocabularies for state and outcome fields.
+- Judgment stands recorded in the schema: the adequacy ruling and its author, named in the schema's ruling field.
+
+## Act 4: Dispatch discipline and sizing (recompute)
+
+- Recompute: the scheduling declaration parses (every declared field present and of its declared kind), and its sizing arithmetic recomputes: `checkpoint_interval` equals `checkpoint_fraction` of `round_length`, `round_length` stands at or under `horizon_read`, and `task_length_p50` stands at or under `task_length_p90`.
+- The declaration names its aging function, its axis weights with their derivation, its debt unit, its starvation bound, and its per-item stopping rule.
+
+## Act 5: Memory tiers (judgment)
+
+- The memory map names its tiers, its consolidation trigger, its round-open read set as an enumerated list, and its retirement rule.
+- Judgment stands recorded in the memory map: the adequacy ruling and its author, named in the map's ruling field.
+
+## Act 6: Frozen evaluation and regression sets (recompute)
+
+- Recompute: each frozen set's contents hash to the custody hash the design record states for it; a set whose contents hash elsewhere leaves the act incomplete.
+- The custody record names each set's custodian, and every known failure named at design time stands entered as a regression case.
+
+## Act 7: Role separation (judgment)
+
+- The roster names producer, verifier, and chair as distinct identities and records their independence; the judge's rubric visibility stands decided on the roster.
+- Judgment stands recorded in the roster: the independence ruling and its author, named in the roster's ruling field. A roster whose verifier is its producer fails the design entire.
+
+## Act 8: Observability outputs (recompute)
+
+- Recompute: the telemetry specification's formulas, run over a fixture ledger, produce the stated counts the specification carries (served and unserved per axis, totals, the oldest unserved item's age); a stated count the formulas do not produce leaves the act incomplete.
+- Every count the specification names carries its producing computation and the face it stands on.
+
+## Act 9: Amendment constitution (judgment)
+
+- The governance record set names the change classes and their ratification tiers, the amendment budget and cooling-off span, the kill switch with its test, and the rollback form with its cannot-undo list.
+- Judgment stands recorded in the governance record set: the adequacy ruling and its author, named in the set's ruling field.
+
+## Act 10: Rehearsal (recompute)
+
+- Recompute: the rehearsal record carries an executed output, with its output digest and exit status, for each rehearsal it names (dry round, rollback rehearsal, probe round); an entry carrying narrative in place of an executed output leaves the act incomplete.
+
+## Act 11: Canary opening (judgment)
+
+- The canary record names the slice the loop governs first and the entry and exit criteria for widening, fixed before the slice starts.
+- Judgment stands recorded in the canary record: the criteria ruling and its author, named in the record's ruling field.
+
+## Act 12: Steady-state handoff (judgment)
+
+- The design record names the operating skill the loop passes to, the re-baselining cadence its artifacts stand under, and carries all twelve per-act verdicts with the closing design verdict.
+- Judgment stands recorded in the design record: the handoff ruling and its author, named in the record's closing field.
