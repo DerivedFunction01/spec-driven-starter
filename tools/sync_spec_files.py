@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Sync spec-form files from this repo (canonical) to repos carrying
 copies, per var/config/spec-sync.json; --target scopes a run; a
-dirty, differing synced file is refused under --apply; --graph,
---needs, --dependents, and --impact answer dependency queries."""
+dirty, differing synced file is refused under --apply. The graph
+verbs answer dependency queries; --deregister removes a carriage."""
 
 from __future__ import annotations
 
 import ast
+import contextlib
+import io
 import json
 import posixpath
 import re
@@ -453,12 +455,102 @@ def dirty_paths(repo: Path) -> set[str] | None:
     return found
 
 
+def graph_helpers() -> dict:
+    """The sync tool's readers, handed to the graph verbs."""
+    return {
+        "expand_targets": expand_targets,
+        "canonical_modules": canonical_modules,
+        "imported_modules": imported_modules,
+        "mjs_imports": mjs_imports,
+        "local_mjs_importers": local_mjs_importers,
+    }
+
+
+def impact_reading(registry: dict, spec: str) -> list[str]:
+    """The --impact reading for a target:skill pair, computed
+    by the graph verb itself and captured as output lines."""
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        graph_main(registry, ["--impact", spec], graph_helpers())
+    return buf.getvalue().splitlines()
+
+
+def deregister(registry: dict, registry_path: Path,
+               argv: list[str]) -> int:
+    """--deregister <target>:<skill>: check prints the carried
+    set and impact; --apply removes the entry and deletes the
+    dest, refusing on impact unless --force-with-impact."""
+    spec = argv[argv.index("--deregister") + 1]
+    tname, _, skill = spec.partition(":")
+    target = next((t for t in registry.get("targets", [])
+                   if t["name"] == tname), None)
+    if target is None:
+        print(f"unknown-target {tname}")
+        return 1
+    carried = skill in target.get("skills", [])
+    catalog = registry.get("skill_catalog", {})
+    dest_dir = None
+    if skill in catalog:
+        dest_dir = skill_dest_dir(
+            skill, catalog[skill], target.get("skill_root", ""),
+            target.get("skill_dest_overrides", {}))
+    repo = Path(target["repo"])
+    files = []
+    if carried and dest_dir and (repo / dest_dir).is_dir():
+        files = sorted(
+            p.relative_to(repo).as_posix()
+            for p in (repo / dest_dir).rglob("*") if p.is_file())
+    if "--apply" not in argv:
+        print(f"deregister {tname}:{skill}")
+        print(f"dest {dest_dir}" if dest_dir else "dest — none")
+        for rel in files:
+            print(f"carried {rel}")
+        if carried:
+            for line in impact_reading(registry, spec):
+                print(line)
+        else:
+            print(f"impact {tname}:{skill} — none")
+        return 0
+    if not carried:
+        print(f"not-carried {tname}:{skill}")
+        return 1
+    if skill not in catalog or dest_dir is None:
+        print(f"cannot-deregister {tname}:{skill}")
+        return 1
+    impact_lines = [line for line in impact_reading(registry, spec)
+                    if not line.endswith("— none")]
+    if impact_lines and "--force-with-impact" not in argv:
+        for line in impact_lines:
+            print(line)
+        print(f"deregister-refused {tname}:{skill} — "
+              f"impact is non-empty")
+        return 1
+    if impact_lines:
+        print("impact: " + "; ".join(impact_lines))
+    target["skills"] = [s for s in target.get("skills", [])
+                        if s != skill]
+    registry_path.write_text(
+        json.dumps(registry, indent=1) + "\n", encoding="utf-8")
+    dest_path = repo / dest_dir
+    removed = 0
+    if dest_path.is_dir():
+        removed = sum(1 for p in dest_path.rglob("*")
+                      if p.is_file())
+        shutil.rmtree(dest_path)
+    print(f"deregistered {tname}:{skill}")
+    print(f"registry-entry-removed {tname}:{skill}")
+    print(f"dest-deleted {dest_dir} ({removed} files)")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     apply_mode = "--apply" in argv
     registry_path = DEFAULT_REGISTRY
     if "--registry" in argv:
         registry_path = Path(argv[argv.index("--registry") + 1])
     registry = load_registry(registry_path)
+    if "--deregister" in argv:
+        return deregister(registry, registry_path, argv)
     if "--target" in argv:
         wanted = argv[argv.index("--target") + 1].split(",")
         known = {t["name"] for t in registry["targets"]}
@@ -470,14 +562,7 @@ def main(argv: list[str]) -> int:
             t for t in registry["targets"] if t["name"] in wanted]}
     if any(flag in argv for flag in
            ("--graph", "--needs", "--dependents", "--impact")):
-        helpers = {
-            "expand_targets": expand_targets,
-            "canonical_modules": canonical_modules,
-            "imported_modules": imported_modules,
-            "mjs_imports": mjs_imports,
-            "local_mjs_importers": local_mjs_importers,
-        }
-        return graph_main(registry, argv, helpers)
+        return graph_main(registry, argv, graph_helpers())
     _, problems = expand_targets(registry)
     targets, _ = expand_targets(registry)
     repo_by_name = {t["name"]: Path(t["repo"]) for t in targets}

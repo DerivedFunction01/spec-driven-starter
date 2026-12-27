@@ -789,5 +789,3 @@ class SyncSpecFilesTest(unittest.TestCase):
         self.assertIn("spec-sync.example.json", result.stdout)
 
 
-if __name__ == "__main__":
-    unittest.main()
