@@ -1,74 +1,182 @@
 [
-  {
-    "anchor": {
-      "module": "SKILL.md",
-      "item": "declared_bounds_grid"
-    },
-    "sentinel": "Coverage and dispatch grid.",
-    "kind": "declare",
-    "summary": "Example project declaration for dispatch rotation axes and anti-starvation caps",
-    "value": "axes=[core_logic, data_integrity, user_flows, docs_and_schemas]; max_consecutive_same_axis=2; rotation=least_recently_served",
-    "basis": "Example instance template only (replace with owning project decision record path)",
-    "against": "6f8a1b149bd517e3b1ccc4e0269e8dfaec4f2c999971d0e850230f52171d8f32"
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_grid"
   },
-  {
-    "anchor": {
-      "module": "SKILL.md",
-      "item": "declared_bounds_starvation"
-    },
-    "sentinel": "Two-track convergence and anti-self-grading.",
-    "kind": "declare",
-    "summary": "Example project declaration for bounded-blocker starvation age bound",
-    "value": "bounded_blocker_max_age_rounds=2; iterative_halt_on_starvation=true",
-    "basis": "Example instance template only (replace with owning project decision record path)",
-    "against": "6f8a1b149bd517e3b1ccc4e0269e8dfaec4f2c999971d0e850230f52171d8f32"
+  "sentinel": "Coverage and dispatch grid.",
+  "kind": "declare",
+  "summary": "Example project declaration for dispatch rotation axes and anti-starvation caps",
+  "value": "axes=[core_logic, data_integrity, user_flows, docs_and_schemas]; max_consecutive_same_axis=2; rotation=least_recently_served",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_starvation"
   },
-  {
-    "anchor": {
-      "module": "SKILL.md",
-      "item": "declared_bounds_forced_gate"
-    },
-    "sentinel": "Periodic forced-gate and consolidation cadence.",
-    "kind": "declare",
-    "summary": "Example project declaration for forced-gate consolidation cadence",
-    "value": "forced_gate_every_n_rounds=6; require_blind_control_recheck=true; require_parked_item_exhaustion=true",
-    "basis": "Example instance template only (replace with owning project decision record path)",
-    "against": "6f8a1b149bd517e3b1ccc4e0269e8dfaec4f2c999971d0e850230f52171d8f32"
+  "sentinel": "Two-track convergence and anti-self-grading.",
+  "kind": "declare",
+  "summary": "Example project declaration for bounded-blocker starvation age bound",
+  "value": "bounded_blocker_max_age_rounds=2; iterative_halt_on_starvation=true",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_forced_gate"
   },
-  {
-    "anchor": {
-      "module": "SKILL.md",
-      "item": "declared_bounds_amendment_triggers"
-    },
-    "sentinel": "Closed-loop rule and checklist amendment gate.",
-    "kind": "declare",
-    "summary": "Example project declaration for rule_amendment_triggers strike thresholds and replay verification",
-    "value": "rule_amendment_triggers={recurring_defect_strike_threshold:2, false_positive_or_deadlock_strike_threshold:2, trigger_on_gate_bypass_or_false_negative:true, route_uncovered_class_to:component_gap_detection, require_historical_case_replay_by_independent_verifier:true}",
-    "basis": "Example instance template only (replace with owning project decision record path)",
-    "against": "6f8a1b149bd517e3b1ccc4e0269e8dfaec4f2c999971d0e850230f52171d8f32"
+  "sentinel": "Periodic forced-gate and consolidation cadence.",
+  "kind": "declare",
+  "summary": "Example project declaration for forced-gate consolidation cadence",
+  "value": "forced_gate_every_n_rounds=6; require_blind_control_recheck=true; require_parked_item_exhaustion=true",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_amendment_triggers"
   },
-  {
-    "anchor": {
-      "module": "SKILL.md",
-      "item": "declared_bounds_plateau"
-    },
-    "sentinel": "Anti-no-op proof-of-work ledger.",
-    "kind": "declare",
-    "summary": "Example project declaration for consecutive non-advancing plateau threshold",
-    "value": "plateau_consecutive_rounds=3; dedup_hash_algorithm=sha256",
-    "basis": "Example instance template only (replace with owning project decision record path)",
-    "against": "6f8a1b149bd517e3b1ccc4e0269e8dfaec4f2c999971d0e850230f52171d8f32"
+  "sentinel": "Closed-loop rule and checklist amendment gate.",
+  "kind": "declare",
+  "summary": "Example project declaration for rule_amendment_triggers strike thresholds and replay verification",
+  "value": "rule_amendment_triggers={recurring_defect_strike_threshold:2, false_positive_or_deadlock_strike_threshold:2, trigger_on_gate_bypass_or_false_negative:true, route_uncovered_class_to:component_gap_detection, require_historical_case_replay_by_independent_verifier:true}",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_plateau"
   },
-  {
-    "anchor": {
-      "module": "SKILL.md",
-      "item": "declared_bounds_promotion"
-    },
-    "sentinel": "Immutable promotion train and batched blind gate.",
-    "kind": "declare",
-    "summary": "Example project declaration for parallel blind specialist panel count and severity gates",
-    "value": "blind_specialist_count=3; blocking_severities=[blocker, critical]; require_zero_blocking=true; snapshot_id_pattern=<seq>-<rev>",
-    "basis": "Example instance template only (replace with owning project decision record path)",
-    "against": "6f8a1b149bd517e3b1ccc4e0269e8dfaec4f2c999971d0e850230f52171d8f32"
-  }
+  "sentinel": "Anti-no-op proof-of-work ledger.",
+  "kind": "declare",
+  "summary": "Example project declaration for consecutive non-advancing plateau threshold",
+  "value": "plateau_consecutive_rounds=3; dedup_hash_algorithm=sha256",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_promotion"
+  },
+  "sentinel": "Immutable promotion train and batched blind gate.",
+  "kind": "declare",
+  "summary": "Example project declaration for parallel blind specialist panel count and severity gates",
+  "value": "blind_specialist_count=3; blocking_severities=[blocker, critical]; require_zero_blocking=true; snapshot_id_pattern=<seq>-<rev>",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_tick_cadence"
+  },
+  "sentinel": "All operational parameters (tick cadence",
+  "kind": "declare",
+  "summary": "Example project declaration for the loop tick cadence and tick opening act",
+  "value": "tick_cadence=<declared interval>; tick_opens_with=sync_and_self_audit",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_adoption_threshold"
+  },
+  "sentinel": "Closed-loop rule and checklist amendment gate.",
+  "kind": "declare",
+  "summary": "Example project declaration for the adoption improvement threshold and no-degradation condition",
+  "value": "adoption_threshold=<declared improvement delta>; require_no_degradation_on_critical_slices=true",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_pilot_bound"
+  },
+  "sentinel": "Closed-loop rule and checklist amendment gate.",
+  "kind": "declare",
+  "summary": "Example project declaration for the blast radius at which staged adoption begins",
+  "value": "pilot_bound=<declared blast radius>; adoption_stages=[shadow, canary, full]; stage_criteria_fixed_in_advance=true",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_amendment_budget"
+  },
+  "sentinel": "Governance records below the constitutional bar.",
+  "kind": "declare",
+  "summary": "Example project declaration for the amendment budget and adoption rate",
+  "value": "amendment_budget=<declared count per window>; amendment_rate=<declared rate>",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_cooling_off"
+  },
+  "sentinel": "Governance records below the constitutional bar.",
+  "kind": "declare",
+  "summary": "Example project declaration for the cooling-off span after a failed or reverted amendment",
+  "value": "cooling_off_span=<declared span>; adoptions_blocked_during_cooling_off=true",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_audit_sample"
+  },
+  "sentinel": "Governance records below the constitutional bar.",
+  "kind": "declare",
+  "summary": "Example project declaration for the audit sample of rounds read in full",
+  "value": "audit_sample=<declared share or count>; include_normal_looking_rounds=true; reader_is_not_producer=true",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_rebaselining_cadence"
+  },
+  "sentinel": "Drift control and re-baselining.",
+  "kind": "declare",
+  "summary": "Example project declaration for the re-baselining cadence and stale-rule flagging",
+  "value": "rebaselining_cadence=<declared cadence>; unproducible_basis_flags_stale=true",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_operating_cost"
+  },
+  "sentinel": "operating cost measure and bound",
+  "kind": "declare",
+  "summary": "Example project declaration for the operating cost measure and bound",
+  "value": "cost_measure=<declared measure>; cost_bound=<declared bound>",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ },
+ {
+  "anchor": {
+   "module": "SKILL.md",
+   "item": "declared_bounds_output_similarity"
+  },
+  "sentinel": "output similarity measure",
+  "kind": "declare",
+  "summary": "Example project declaration for the output similarity measure",
+  "value": "similarity_measure=<declared measure>; similarity_threshold=<declared threshold>",
+  "basis": "Example instance template only (replace with owning project decision record path)",
+  "against": "1c761874f3e1612da4807420038f3cf4714bc03bdbc6bf22dfaf8791c3c178ad"
+ }
 ]
