@@ -443,6 +443,156 @@ class SyncSpecFilesTest(unittest.TestCase):
                     "— tools/gate/population.mjs does not export it")
             self.assertEqual(result.stdout.count(line), 1)
 
+    def build_graph_tree(self, root: Path) -> Path:
+        canonical = root / "canonical"
+        (canonical / "backend").mkdir(parents=True)
+        (canonical / "backend" / "__init__.py").write_text(
+            "", encoding="utf-8")
+        (canonical / "backend" / "dep.py").write_text(
+            "X = 1\n", encoding="utf-8")
+        alpha = canonical / "skills" / "alpha"
+        alpha.mkdir(parents=True)
+        (alpha / "SKILL.md").write_text("alpha\n",
+                                        encoding="utf-8")
+        (alpha / "run.py").write_text(
+            "from backend.dep import X\n", encoding="utf-8")
+        (alpha / "helper.py").write_text(
+            "Y = 1\n", encoding="utf-8")
+        beta = canonical / "skills" / "beta"
+        beta.mkdir(parents=True)
+        (beta / "SKILL.md").write_text("beta\n", encoding="utf-8")
+        (beta / "run.py").write_text(
+            "from backend.dep import X\n"
+            "from skills.alpha.helper import Y\n",
+            encoding="utf-8")
+        gamma = canonical / "skills" / "gamma"
+        gamma.mkdir(parents=True)
+        (gamma / "SKILL.md").write_text("gamma\n",
+                                        encoding="utf-8")
+        (gamma / "population.mjs").write_text(
+            "export function probe() {}\n", encoding="utf-8")
+        repo = root / "consumer"
+        leg = repo / "skills" / "gamma" / "local" / "leg.mjs"
+        leg.parent.mkdir(parents=True)
+        leg.write_text(
+            'import { probe } from "../population.mjs";\n',
+            encoding="utf-8")
+        registry = {
+            "canonical_root": str(canonical),
+            "skill_catalog": {
+                "alpha": ["skills/alpha/SKILL.md",
+                          "skills/alpha/run.py",
+                          "skills/alpha/helper.py"],
+                "beta": ["skills/beta/SKILL.md",
+                         "skills/beta/run.py"],
+                "gamma": ["skills/gamma/SKILL.md",
+                          "skills/gamma/population.mjs"],
+            },
+            "targets": [{
+                "name": "consumer", "repo": str(repo),
+                "skill_root": "skills",
+                "skills": ["alpha", "beta", "gamma"],
+                "files": [
+                    {"source": "backend/__init__.py",
+                     "dest": "backend/__init__.py"},
+                    {"source": "backend/dep.py",
+                     "dest": "backend/dep.py"},
+                ],
+            }],
+        }
+        registry_path = root / "registry.json"
+        registry_path.write_text(json.dumps(registry),
+                                 encoding="utf-8")
+        return registry_path
+
+    def test_graph_needs_marks_unreached_carriage(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_graph_tree(Path(tmp))
+            result = run("--registry", str(registry),
+                         "--needs", "consumer")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("needs consumer:backend/dep.py",
+                          result.stdout)
+            self.assertIn("needs consumer:skills/alpha/SKILL.md",
+                          result.stdout)
+            self.assertIn(
+                "unreached consumer:skills/alpha/run.py",
+                result.stdout)
+
+    def test_graph_dependents_cross_skill_and_local(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_graph_tree(Path(tmp))
+            result = run("--registry", str(registry),
+                         "--dependents", "backend/dep.py")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("dependent file:skills/alpha/run.py",
+                          result.stdout)
+            self.assertIn("dependent file:skills/beta/run.py",
+                          result.stdout)
+            result = run("--registry", str(registry),
+                         "--dependents", "gamma")
+            self.assertIn(
+                "dependent local:consumer:skills/gamma/local/"
+                "leg.mjs", result.stdout)
+            self.assertIn("dependent target:consumer",
+                          result.stdout)
+
+    def test_graph_impact_lines_and_empty(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = self.build_graph_tree(Path(tmp))
+            result = run("--registry", str(registry),
+                         "--impact", "consumer:alpha")
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn(
+                "impact consumer:alpha — remaining "
+                "skills/beta/run.py reaches "
+                "skills/alpha/helper.py", result.stdout)
+            result = run("--registry", str(registry),
+                         "--impact", "consumer:gamma")
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn(
+                "impact consumer:gamma — local "
+                "skills/gamma/local/leg.mjs imports "
+                "skills/gamma/population.mjs", result.stdout)
+            result = run("--registry", str(registry),
+                         "--impact", "consumer:beta")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("impact consumer:beta — none",
+                          result.stdout)
+
+    def test_graph_cycle_is_convicted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            canonical = root / "canonical"
+            cyc = canonical / "skills" / "cyc"
+            cyc.mkdir(parents=True)
+            (cyc / "SKILL.md").write_text("cyc\n",
+                                          encoding="utf-8")
+            (cyc / "x.py").write_text(
+                "from skills.cyc.y import Y\n", encoding="utf-8")
+            (cyc / "y.py").write_text(
+                "from skills.cyc.x import X\n", encoding="utf-8")
+            registry = {
+                "canonical_root": str(canonical),
+                "skill_catalog": {"cyc": [
+                    "skills/cyc/SKILL.md", "skills/cyc/x.py",
+                    "skills/cyc/y.py"]},
+                "targets": [{
+                    "name": "consumer",
+                    "repo": str(root / "consumer"),
+                    "skill_root": "skills", "skills": ["cyc"],
+                    "files": []}],
+            }
+            registry_path = root / "registry.json"
+            registry_path.write_text(json.dumps(registry),
+                                     encoding="utf-8")
+            result = run("--registry", str(registry_path),
+                         "--graph")
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn("import-cycle", result.stdout)
+            self.assertIn("skills/cyc/x.py", result.stdout)
+            self.assertIn("skills/cyc/y.py", result.stdout)
+
     def test_unknown_skill_is_a_problem(self):
         with tempfile.TemporaryDirectory() as tmp:
             registry = self.build_skill_tree(Path(tmp), ["gamma"])

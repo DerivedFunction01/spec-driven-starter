@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Sync spec-form files from this repo (canonical) to repos carrying
-copies, per var/config/spec-sync.json; --target scopes a run to
-named targets; a target with a dirty, differing synced file is
-named target-dirty in every mode and refused under --apply."""
+copies, per var/config/spec-sync.json; --target scopes a run; a
+dirty, differing synced file is refused under --apply; --graph,
+--needs, --dependents, and --impact answer dependency queries."""
 
 from __future__ import annotations
 
@@ -14,6 +14,8 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+from sync_graph import graph_main
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REGISTRY = REPO_ROOT / "var" / "config" / "spec-sync.json"
@@ -289,11 +291,10 @@ def import_gaps(registry: dict) -> list[str]:
     return gaps
 
 
-def local_import_gaps(target: dict, repo: Path,
-                      canonical: Path) -> list[str]:
-    """Reverse pass: a non-synced .mjs file standing under a
-    subtree that carries synced .mjs dests, importing a name a
-    synced module's canonical source does not export."""
+def local_mjs_importers(target: dict, repo: Path):
+    """Relative imports by non-synced .mjs files standing under
+    a subtree that carries synced .mjs dests, landing on a
+    synced dest: (local_rel, spec, names, source_rel)."""
     dest_to_source = {e["dest"]: e["source"]
                       for e in target["files"]}
     synced_dests = {d for d, s in dest_to_source.items()
@@ -313,26 +314,38 @@ def local_import_gaps(target: dict, repo: Path,
             rel = path.relative_to(repo).as_posix()
             if rel not in synced_dests:
                 local_files.add(rel)
-    gaps = []
+    found = []
     for rel in sorted(local_files):
         for spec, names in mjs_imports(repo / rel):
-            if not names:
-                continue
             landed = posixpath.normpath(posixpath.join(
                 posixpath.dirname(rel), spec))
             source_rel = dest_to_source.get(landed)
-            if source_rel is None:
-                continue
-            exports = mjs_exports(canonical / source_rel)
-            if exports is None:
-                continue
-            for name in names:
-                if name not in exports:
-                    gaps.append(
-                        f"missing-import {target['name']}:{rel} "
-                        f"imports {name} from {spec} "
-                        f"— {source_rel} does not export it")
+            if source_rel is not None:
+                found.append((rel, spec, names, source_rel))
+    return found
+
+
+def local_import_gaps(target: dict, repo: Path,
+                      canonical: Path) -> list[str]:
+    """Reverse pass: a non-synced .mjs file standing under a
+    subtree that carries synced .mjs dests, importing a name a
+    synced module's canonical source does not export."""
+    gaps = []
+    for rel, spec, names, source_rel in local_mjs_importers(
+            target, repo):
+        if not names:
+            continue
+        exports = mjs_exports(canonical / source_rel)
+        if exports is None:
+            continue
+        for name in names:
+            if name not in exports:
+                gaps.append(
+                    f"missing-import {target['name']}:{rel} "
+                    f"imports {name} from {spec} "
+                    f"— {source_rel} does not export it")
     return gaps
+
 
 
 def marker_pair(marker: str) -> tuple[bytes, bytes]:
@@ -395,6 +408,16 @@ def main(argv: list[str]) -> int:
                 return 1
         registry = {**registry, "targets": [
             t for t in registry["targets"] if t["name"] in wanted]}
+    if any(flag in argv for flag in
+           ("--graph", "--needs", "--dependents", "--impact")):
+        helpers = {
+            "expand_targets": expand_targets,
+            "canonical_modules": canonical_modules,
+            "imported_modules": imported_modules,
+            "mjs_imports": mjs_imports,
+            "local_mjs_importers": local_mjs_importers,
+        }
+        return graph_main(registry, argv, helpers)
     _, problems = expand_targets(registry)
     targets, _ = expand_targets(registry)
     repo_by_name = {t["name"]: Path(t["repo"]) for t in targets}
