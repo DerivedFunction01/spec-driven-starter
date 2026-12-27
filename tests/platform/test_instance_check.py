@@ -89,3 +89,53 @@ def test_no_root_and_no_specs(tmp_path):
     assert "no instance root" in MOD.check_target(reg, "bare")[0]
     reg["targets"][0]["instance_root"] = "instances"
     assert "no extension specs" in MOD.check_target(reg, "bare")[0]
+
+
+BOUND_CORE = """# Fictional instance core
+
+- The per-entry effort bound slot (per-entry-effort-bound): a spec
+  written against this core carries a declare entry against the
+  slot's sentinel, stating the bound on one entry's cure.
+"""
+
+
+def bound_registry(tmp_path, entries):
+    canonical = tmp_path / "canonical"
+    core_dir = canonical / "skills" / "instance_extension"
+    core_dir.mkdir(parents=True)
+    (core_dir / "SKILL.md").write_text(BOUND_CORE)
+    repo = tmp_path / "proj"
+    root = repo / "instances"
+    root.mkdir(parents=True)
+    (root / "instance_extension.json").write_text(json.dumps(entries))
+    return {"canonical_root": str(canonical),
+            "skill_catalog": {"instance_extension":
+                              ["skills/instance_extension/SKILL.md"]},
+            "targets": [{"name": "proj", "repo": str(repo),
+                         "instance_root": "instances"}]}
+
+
+def test_effort_bound_declaration_computes(tmp_path):
+    against = stamp(BOUND_CORE, "per-entry-effort-bound")
+    bound = entry("declare", "per-entry-effort-bound", against,
+                  value="2 passes", item="per-entry-effort-bound",
+                  module="SKILL.md")
+    reg = bound_registry(tmp_path, [bound])
+    lines = MOD.check_target(reg, "proj", write_views=False)
+    assert "1 current" in lines[0]
+    assert not any("missing-declaration" in ln for ln in lines)
+
+
+def test_missing_effort_bound_declaration_findings(tmp_path):
+    other = entry("new-item", "widget-gone", "0" * 64,
+                  item="widget-gone", module="SKILL.md")
+    reg = bound_registry(tmp_path, [other])
+    lines = MOD.check_target(reg, "proj", write_views=False)
+    assert any("missing-declaration" in ln
+               and "per-entry-effort-bound" in ln for ln in lines)
+
+
+def test_leg_silent_for_unlisted_skill(tmp_path):
+    reg = registry(tmp_path, {"fictional": []})
+    lines = MOD.check_target(reg, "proj", write_views=False)
+    assert not any("missing-declaration" in ln for ln in lines)

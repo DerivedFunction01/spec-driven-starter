@@ -17,6 +17,8 @@ FIELDS = {"anchor", "sentinel", "kind", "summary", "value", "basis",
 KINDS = {"new-item", "revise-item", "augment-item", "declare",
          "preference"}
 STATES = ("current", "redundant", "overridden", "orphaned")
+REQUIRED_DECLARATIONS = (("instance_extension",
+                          "per-entry-effort-bound"),)
 
 
 def block_at(text: str, sentinel: str) -> str | None:
@@ -106,6 +108,16 @@ def check_spec(canonical: Path, catalog: dict, skill: str,
             continue
         state, found = entry_state(modules, entry)
         rows.append((entry, state, found))
+    for req_skill, sentinel in REQUIRED_DECLARATIONS:
+        if skill != req_skill:
+            continue
+        declared = any(e["kind"] == "declare"
+                       and e["sentinel"] == sentinel
+                       for e, _, _ in rows)
+        if not declared:
+            problems.append(
+                f"missing-declaration {spec_path.name}: no declare "
+                f"entry against required sentinel {sentinel!r}")
     return rows, problems
 
 
