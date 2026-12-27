@@ -30,6 +30,36 @@ def load_registry(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def skill_group(catalog_entry: list) -> str | None:
+    """Canonical group segment of a catalogued skill, read
+    from its SKILL.md path (skills/<group>/<name>/SKILL.md);
+    None for a standalone skill (skills/<name>/SKILL.md)."""
+    skill_md = next(
+        (s for s in catalog_entry if s.endswith("/SKILL.md")),
+        None)
+    if skill_md is None:
+        return None
+    parts = skill_md[: -len("/SKILL.md")].split("/")
+    if len(parts) == 3 and parts[0] == "skills":
+        return parts[1]
+    return None
+
+
+def skill_dest_dir(name: str, catalog_entry: list, root: str,
+                   overrides: dict) -> str | None:
+    """Dest directory of a skill on a target: the override
+    verbatim when one stands, else root plus group segment
+    or name; None when neither applies."""
+    if name in overrides:
+        return overrides[name]
+    if not root:
+        return None
+    group = skill_group(catalog_entry)
+    if group:
+        return f"{root}/{group}/{name}"
+    return f"{root}/{name}"
+
+
 def expand_targets(registry: dict):
     """Effective per-target file lists: explicit files plus
     each selected skill's catalog files, destined under
@@ -48,11 +78,12 @@ def expand_targets(registry: dict):
                 problems.append(
                     f"unknown-skill {target['name']}:{name}")
                 continue
-            if name not in overrides and not root:
+            dest_dir = skill_dest_dir(
+                name, catalog[name], root, overrides)
+            if dest_dir is None:
                 problems.append(
                     f"missing-skill-root {target['name']}:{name}")
                 continue
-            dest_dir = overrides.get(name, f"{root}/{name}")
             skill_md = next(
                 (s for s in catalog[name]
                  if s.endswith("/SKILL.md")), None)
@@ -207,8 +238,8 @@ def import_gaps(registry: dict) -> list[str]:
         for name in raw.get("skills", []):
             if name not in catalog:
                 continue
-            dest_dir = overrides.get(
-                name, f"{root}/{name}" if root else None)
+            dest_dir = skill_dest_dir(
+                name, catalog[name], root, overrides)
             if not dest_dir:
                 continue
             skill_md = next(
@@ -289,6 +320,35 @@ def import_gaps(registry: dict) -> list[str]:
                     f"carried by the target")
         gaps.extend(local_import_gaps(target, repo, canonical))
     return gaps
+
+
+def unregistered_carriage(registry: dict) -> list[str]:
+    """Standing guard: a catalogued skill's copy standing at a
+    plausible carriage dest that is not the target's computed
+    dest for it reads as one problem line per standing copy."""
+    catalog = registry.get("skill_catalog", {})
+    found = []
+    for raw in registry.get("targets", []):
+        root = raw.get("skill_root", "")
+        if not root:
+            continue
+        repo = Path(raw["repo"])
+        overrides = raw.get("skill_dest_overrides", {})
+        registered = set(raw.get("skills", []))
+        for name in sorted(catalog):
+            probes = {f"{root}/{name}"}
+            group = skill_group(catalog[name])
+            if group:
+                probes.add(f"{root}/{group}/{name}")
+            if name in registered:
+                probes.discard(skill_dest_dir(
+                    name, catalog[name], root, overrides))
+            for probe in sorted(probes):
+                if (repo / probe).is_dir():
+                    found.append(
+                        f"unregistered-carriage "
+                        f"{raw['name']}:{probe}")
+    return found
 
 
 def local_mjs_importers(target: dict, repo: Path):
@@ -510,6 +570,7 @@ def main(argv: list[str]) -> int:
         except Exception as exc:  # surfaced, never silent
             problems.append(f"instance-check-failed: {exc}")
     problems.extend(import_gaps(registry))
+    problems.extend(unregistered_carriage(registry))
     for problem in problems:
         print(problem)
     print(f"{ok_count} ok, {changed} synced, "

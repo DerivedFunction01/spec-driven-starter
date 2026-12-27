@@ -252,7 +252,7 @@ class SyncSpecFilesTest(unittest.TestCase):
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn("2 ok", result.stdout)
 
-    def test_grouped_catalog_path_syncs_to_flat_dest(self):
+    def test_grouped_catalog_path_syncs_to_grouped_dest(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             canonical = root / "canonical"
@@ -285,10 +285,12 @@ class SyncSpecFilesTest(unittest.TestCase):
             result = run("--registry", str(registry_path),
                          "--apply")
             self.assertEqual(result.returncode, 0, result.stdout)
-            landed = repo / "docs" / "skills" / "alpha" / \
-                "SKILL.md"
+            landed = repo / "docs" / "skills" / "research" / \
+                "alpha" / "SKILL.md"
             self.assertEqual(landed.read_text(encoding="utf-8"),
                              "alpha\n")
+            self.assertFalse(
+                (repo / "docs" / "skills" / "alpha").exists())
             result = run("--registry", str(registry_path))
             self.assertEqual(result.returncode, 0, result.stdout)
             self.assertIn("2 ok", result.stdout)
@@ -310,7 +312,8 @@ class SyncSpecFilesTest(unittest.TestCase):
             (folder / "SKILL.md").write_text(
                 "alpha\n", encoding="utf-8")
             repo = root / "consumer"
-            carried = repo / "docs" / "skills" / "alpha" / "pkg"
+            carried = repo / "docs" / "skills" / "design" / \
+                "alpha" / "pkg"
             carried.mkdir(parents=True)
             (carried / "dep.py").write_text("X = 1\n",
                                             encoding="utf-8")
@@ -614,6 +617,171 @@ class SyncSpecFilesTest(unittest.TestCase):
                 "alpha" / "SKILL.md"
             self.assertEqual(landed.read_text(encoding="utf-8"),
                              "alpha\n")
+
+    def test_grouped_skill_dest_override_stands_verbatim(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            canonical = root / "canonical"
+            folder = canonical / "skills" / "research" / "alpha"
+            folder.mkdir(parents=True)
+            (folder / "SKILL.md").write_text(
+                "alpha\n", encoding="utf-8")
+            repo = root / "consumer"
+            repo.mkdir(parents=True)
+            registry = {
+                "canonical_root": str(canonical),
+                "skill_catalog": {
+                    "alpha": ["skills/research/alpha/SKILL.md"],
+                },
+                "targets": [{
+                    "name": "consumer",
+                    "repo": str(repo),
+                    "skill_root": "docs/skills",
+                    "skill_dest_overrides":
+                        {"alpha": "docs/qa/alpha"},
+                    "skills": ["alpha"],
+                    "files": [],
+                }],
+            }
+            registry_path = root / "registry.json"
+            registry_path.write_text(json.dumps(registry),
+                                     encoding="utf-8")
+            result = run("--registry", str(registry_path),
+                         "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            landed = repo / "docs" / "qa" / "alpha" / "SKILL.md"
+            self.assertEqual(landed.read_text(encoding="utf-8"),
+                             "alpha\n")
+            self.assertFalse(
+                (repo / "docs" / "skills" / "research").exists())
+            result = run("--registry", str(registry_path))
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("1 ok", result.stdout)
+
+    def build_carriage_tree(self, root: Path,
+                            skills: list[str]) -> tuple[Path, Path]:
+        canonical = root / "canonical"
+        for group, name in (("research", "alpha"),
+                            ("design", "gamma")):
+            folder = canonical / "skills" / group / name
+            folder.mkdir(parents=True)
+            (folder / "SKILL.md").write_text(
+                f"{name}\n", encoding="utf-8")
+        repo = root / "consumer"
+        repo.mkdir(parents=True)
+        registry = {
+            "canonical_root": str(canonical),
+            "skill_catalog": {
+                "alpha": ["skills/research/alpha/SKILL.md"],
+                "gamma": ["skills/design/gamma/SKILL.md"],
+            },
+            "targets": [{
+                "name": "consumer",
+                "repo": str(repo),
+                "skill_root": "docs/skills",
+                "skills": skills,
+                "files": [],
+            }],
+        }
+        registry_path = root / "registry.json"
+        registry_path.write_text(json.dumps(registry),
+                                 encoding="utf-8")
+        return repo, registry_path
+
+    def test_flat_copy_beside_grouped_dest_is_unregistered(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, registry_path = self.build_carriage_tree(
+                Path(tmp), ["alpha"])
+            result = run("--registry", str(registry_path),
+                         "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            flat = repo / "docs" / "skills" / "alpha"
+            flat.mkdir(parents=True)
+            (flat / "SKILL.md").write_text(
+                "alpha\n", encoding="utf-8")
+            result = run("--registry", str(registry_path))
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn(
+                "unregistered-carriage "
+                "consumer:docs/skills/alpha", result.stdout)
+
+    def test_flat_copy_removed_reads_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, registry_path = self.build_carriage_tree(
+                Path(tmp), ["alpha"])
+            result = run("--registry", str(registry_path),
+                         "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            flat = repo / "docs" / "skills" / "alpha"
+            flat.mkdir(parents=True)
+            (flat / "SKILL.md").write_text(
+                "alpha\n", encoding="utf-8")
+            result = run("--registry", str(registry_path))
+            self.assertEqual(result.returncode, 1, result.stdout)
+            (flat / "SKILL.md").unlink()
+            flat.rmdir()
+            result = run("--registry", str(registry_path))
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("1 ok", result.stdout)
+            self.assertNotIn("unregistered-carriage",
+                             result.stdout)
+
+    def test_unregistered_skill_copy_standing_is_convicted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, registry_path = self.build_carriage_tree(
+                Path(tmp), ["alpha"])
+            result = run("--registry", str(registry_path),
+                         "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            stray = repo / "docs" / "skills" / "design" / "gamma"
+            stray.mkdir(parents=True)
+            (stray / "SKILL.md").write_text(
+                "gamma\n", encoding="utf-8")
+            result = run("--registry", str(registry_path))
+            self.assertEqual(result.returncode, 1, result.stdout)
+            self.assertIn(
+                "unregistered-carriage "
+                "consumer:docs/skills/design/gamma",
+                result.stdout)
+
+    def test_non_catalog_directory_under_skill_root_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, registry_path = self.build_carriage_tree(
+                Path(tmp), ["alpha"])
+            result = run("--registry", str(registry_path),
+                         "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            local = repo / "docs" / "skills" / "repo-local"
+            local.mkdir(parents=True)
+            (local / "SKILL.md").write_text(
+                "local\n", encoding="utf-8")
+            result = run("--registry", str(registry_path))
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertNotIn("unregistered-carriage",
+                             result.stdout)
+
+    def test_override_dest_outside_skill_root_is_clean(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo, registry_path = self.build_carriage_tree(
+                root, ["alpha"])
+            registry = json.loads(
+                registry_path.read_text(encoding="utf-8"))
+            registry["targets"][0]["skill_dest_overrides"] = \
+                {"alpha": "docs/qa/alpha"}
+            registry_path.write_text(json.dumps(registry),
+                                     encoding="utf-8")
+            result = run("--registry", str(registry_path),
+                         "--apply")
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertTrue(
+                (repo / "docs" / "qa" / "alpha"
+                 / "SKILL.md").is_file())
+            result = run("--registry", str(registry_path))
+            self.assertEqual(result.returncode, 0, result.stdout)
+            self.assertIn("1 ok", result.stdout)
+            self.assertNotIn("unregistered-carriage",
+                             result.stdout)
 
     def test_missing_registry_refuses(self):
         result = run("--registry", "/nonexistent/spec-sync.json")
