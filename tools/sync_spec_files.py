@@ -285,6 +285,53 @@ def import_gaps(registry: dict) -> list[str]:
                     f"missing-import {target['name']}:{source_rel} "
                     f"imports {spec} ({needed}) — not synced to or "
                     f"carried by the target")
+        gaps.extend(local_import_gaps(target, repo, canonical))
+    return gaps
+
+
+def local_import_gaps(target: dict, repo: Path,
+                      canonical: Path) -> list[str]:
+    """Reverse pass: a non-synced .mjs file standing under a
+    subtree that carries synced .mjs dests, importing a name a
+    synced module's canonical source does not export."""
+    dest_to_source = {e["dest"]: e["source"]
+                      for e in target["files"]}
+    synced_dests = {d for d, s in dest_to_source.items()
+                    if s.endswith(".mjs")}
+    if not synced_dests:
+        return []
+    roots = sorted({posixpath.dirname(d) for d in synced_dests})
+    skip = {".git", "node_modules", "var", ".venv"}
+    local_files = set()
+    for root in roots:
+        base = repo / root
+        if not base.is_dir():
+            continue
+        for path in base.rglob("*.mjs"):
+            if skip & set(path.relative_to(repo).parts):
+                continue
+            rel = path.relative_to(repo).as_posix()
+            if rel not in synced_dests:
+                local_files.add(rel)
+    gaps = []
+    for rel in sorted(local_files):
+        for spec, names in mjs_imports(repo / rel):
+            if not names:
+                continue
+            landed = posixpath.normpath(posixpath.join(
+                posixpath.dirname(rel), spec))
+            source_rel = dest_to_source.get(landed)
+            if source_rel is None:
+                continue
+            exports = mjs_exports(canonical / source_rel)
+            if exports is None:
+                continue
+            for name in names:
+                if name not in exports:
+                    gaps.append(
+                        f"missing-import {target['name']}:{rel} "
+                        f"imports {name} from {spec} "
+                        f"— {source_rel} does not export it")
     return gaps
 
 
