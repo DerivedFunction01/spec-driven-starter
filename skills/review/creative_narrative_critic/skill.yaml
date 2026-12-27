@@ -1,0 +1,5 @@
+name: "creative_narrative_critic"
+title: "Creative Narrative Critic"
+description: "Independent clean-context review skill for auditing narrative, worldbuilding, dialogue, environmental storytelling, and ending prose quality separately from mechanical schema validation. Issues separate schema_verdict and creative_verdict dispositions across Gates NC-01 through NC-09 and non-downgradable failure codes. Enforces the two-layer prose split (concise Spec/GDD rules vs. bible_and_sample_scenes), contextual bark rule databases (NC-03), promise-progress-payoff checks (NC-05), and runtime_cut post-trim invariants (NC-09). Numeric bars are corpus defaults stated in the checklist; project-specific IDs and parity tables live in the consuming project instance extension layer."
+category: "Work and knowledge"
+include_in_prompt: true
