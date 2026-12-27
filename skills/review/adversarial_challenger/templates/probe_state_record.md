@@ -34,5 +34,5 @@ last_updated_cycle: ""
 - Selection reads this table: never-probed items first; within a
   probe-count stratum, least-recently-probed first; ties broken by
   oldest closure as read from the register, then by stable item ID.
-- An item is not selected again while any eligible item stands in a
-  lower probe-count stratum.
+- The no-reselection rule across probe-count strata stands in the
+  skill's selection rule and is not restated here.
