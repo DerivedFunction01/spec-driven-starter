@@ -58,15 +58,27 @@ For every checked item (closures, invariants, constant-parity checks, simulation
 - Key stdout counts / assertion summary:
 - Status: `VERIFIED_PASS` / `FAILED_REOPEN` / `UNVERIFIED_TOOL_BLOCKED`
 
-## 5. Mandatory Falsification Quota (Prior Closed Items Attacked)
+## 5. Probe-State Summary (Selection from the Standing Probe-State Record)
 
-Minimum 1 previously closed/passed item required per cycle.
+- Eligible population count (closed or passed, excluding blocked-unverified):
+- Never-probed count at cycle open:
+- Probe-state record cited (register and last updated cycle):
 
-- Target closed row ID / clause:
+For every item probed this cycle:
+
+- Item ID / clause:
+- State before: probe-count stratum, `last_probed_cycle`
 - Probe type (boundary / negative / conflicting-constant / stale-reference / unmerged-addendum):
 - Hostile input or command run:
 - Observed outcome: `HELD` / `BROKEN_REOPENED` / `UNVERIFIED_TOOL_BLOCKED`
+- State after: `probe_count`, `last_probed_cycle` set to this cycle
 - Action taken:
+
+Selection recompute: the selected items recompute from the record
+(never-probed first; within a probe-count stratum,
+least-recently-probed first; ties by oldest closure, then item ID; no
+item from a higher stratum while an eligible item stood in a lower
+one). Any deviation from the recompute is named here with its reason.
 
 ## 6. Anti-Handwave and Unmerged-Addendum Audit
 
