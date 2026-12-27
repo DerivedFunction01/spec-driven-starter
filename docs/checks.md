@@ -108,6 +108,9 @@ list, it reports nothing.
 | adapter_mirror | every store-protocol class defines its whole method set, read from the protocol class itself; population is every adapter-tier module, derived from the tree — none declared; partial implementations need an allowlist entry; an entry covering a fully mirroring class fails as stale |
 | folder_density | no folder over the direct-child file cap the scanner's constant sets — all folders and tracked files count, no coverage register; the band below the cap lists every run as a notice; a band folder grown past its committed `HEAD` count is a finding. Compliance is by grouping along real seams; scattering a family or parking in the band are findings in substance |
 | skill_form | skill prose states the present only — no dates, changelog headings, superseded-rule language, or provenance tags; skills and docs carry no environment-binding shapes; every `SKILL.md` declares its temporal contract in its Governing rules component, a continuous or mixed contract declares rotation and stopping in its Procedure component, and a component structure the segmenter cannot map fails closed |
+| equivalence | twin Node/Python scanner forms agree — every declared twin pair runs over the shared fixture corpus and fails on verdict disagreement; a recorded override in `tools/gate/equivalence-overrides.json` is the only release |
+| estimates | plan steps and todos carry estimates — entries carry `[est: <duration>]` tokens, summed; over thirty minutes the bracket's justification names one of the closed set of long-duration classes |
+| living_dates | no dates in living docs or comments — dates as data pass (string literals, fixtures, served values, and code inside a document); archives are excluded by directory convention only |
 
 Portability exceptions: only files named in the scanner's
 `EXCEPTION_FILES` registry may carry a directive line naming one
