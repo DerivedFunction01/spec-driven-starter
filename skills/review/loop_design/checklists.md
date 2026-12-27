@@ -19,7 +19,7 @@ The checklist that runs on the design record's artifacts, never on answers about
 
 ## Act 4: Dispatch discipline and sizing (recompute)
 
-- Recompute: the scheduling declaration parses (every declared field present and of its declared kind), and its sizing arithmetic recomputes: `checkpoint_interval` equals `checkpoint_fraction` of `round_length`, `round_length` stands at or under `horizon_read`, and `task_length_p50` stands at or under `task_length_p90`.
+- Recompute: the scheduling declaration parses (every declared field present and of its declared kind), and its sizing arithmetic recomputes: `checkpoint_interval` equals `checkpoint_fraction` of `horizon_read`, `round_length` is a whole multiple of `checkpoint_interval` covering `task_length_p90` and stands at or under `horizon_read`, and `task_length_p50` stands at or under `task_length_p90`.
 - The declaration names its aging function, its axis weights with their derivation, its debt unit, its starvation bound, and its per-item stopping rule.
 
 ## Act 5: Memory tiers (judgment)

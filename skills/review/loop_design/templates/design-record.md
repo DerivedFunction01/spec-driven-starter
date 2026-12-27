@@ -68,17 +68,19 @@ verdict: ""
 
 Sizing fields, derived and recorded as arithmetic:
 
-- `task_length_p50`: the median task length, in minutes.
-- `task_length_p90`: the ninetieth-percentile task length, in
-  minutes.
-- `horizon_read`: the completion horizon read from the horizon curve
-  at the stated reliability, in minutes.
+- `task_length_p50`: the median of the commissioning programme's
+  task-length distribution, in minutes.
+- `task_length_p90`: the ninetieth percentile of the same
+  distribution, in minutes.
+- `horizon_read`: the completion horizon read from the measured
+  horizon curve at the stated reliability, in minutes.
 - `checkpoint_fraction`: the checkpoint interval as a stated fraction
-  of the round length.
-- `round_length`: the derived round length, in minutes, at or under
-  `horizon_read`.
-- `checkpoint_interval`: `checkpoint_fraction` of `round_length`, in
+  of `horizon_read`.
+- `checkpoint_interval`: `checkpoint_fraction` of `horizon_read`, in
   minutes.
+- `round_length`: derived from the distribution and the interval: the
+  smallest whole multiple of `checkpoint_interval` that covers
+  `task_length_p90`, at or under `horizon_read`, in minutes.
 
 ```yaml
 verdict: ""

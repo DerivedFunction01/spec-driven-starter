@@ -53,8 +53,8 @@ def fictional_record():
             "task_length_p90": 95,
             "horizon_read": 120,
             "checkpoint_fraction": "1/4",
-            "round_length": 80,
-            "checkpoint_interval": 20,
+            "round_length": 120,
+            "checkpoint_interval": 30,
         },
         "frozen_sets": {
             "evaluation": {"contents": evaluation,
@@ -108,10 +108,16 @@ def recompute_sizing(record):
               "starvation_bound", "per_item_stopping_rule")
     if any(not s[name] for name in fields):
         return INCOMPLETE
-    interval = Fraction(s["checkpoint_fraction"]) * s["round_length"]
+    interval = Fraction(s["checkpoint_fraction"]) * s["horizon_read"]
     if interval != s["checkpoint_interval"]:
         return INCOMPLETE
     if s["round_length"] > s["horizon_read"]:
+        return INCOMPLETE
+    if s["round_length"] % s["checkpoint_interval"]:
+        return INCOMPLETE
+    if s["round_length"] < s["task_length_p90"]:
+        return INCOMPLETE
+    if s["round_length"] - s["checkpoint_interval"] >= s["task_length_p90"]:
         return INCOMPLETE
     if s["task_length_p50"] > s["task_length_p90"]:
         return INCOMPLETE
@@ -203,8 +209,7 @@ class RecomputeClosureTests(unittest.TestCase):
 
     def test_round_past_the_horizon_leaves_act_incomplete(self):
         record = fictional_record()
-        record["scheduling"]["round_length"] = 160
-        record["scheduling"]["checkpoint_interval"] = 40
+        record["scheduling"]["round_length"] = 150
         self.assertEqual(recompute_sizing(record), INCOMPLETE)
 
     def test_tampered_frozen_set_leaves_act_incomplete(self):
