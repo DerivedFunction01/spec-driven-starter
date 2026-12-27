@@ -232,12 +232,13 @@ conforming registry and checker hold all of these:
    pass: every entry not ok, with its verdict (restored,
    or flagged with the reason) and the action taken.
    Entries that pass are counted, not listed.
-7. **One contract, three workhorses.** The scheduler,
-   the workspace harness, and the session venue each run
-   a conforming checker over the registries anchored in
-   their own domain; a registry written for one parses
-   under any conforming checker, and no workhorse extends
-   the format unilaterally.
+7. **One contract.** A system holding must-exist files
+   runs a conforming checker over the registries anchored
+   in its own domain; a registry written for one parses
+   under any conforming checker, and no checker extends
+   the format unilaterally. The scheduler, the workspace
+   harness, and the session venue are the binding instance:
+   each runs one under this contract.
 8. **The seed list is a ruling, not a default.** Which
    files are critical enough to register first is a named
    decision in `docs/file-registry.md`, taken when the
@@ -257,12 +258,13 @@ Section numbering is stable from first publication.
 ## Amending
 
 Amend the small file that owns the section; keep numbering
-stable; date the amendment and cite its ruling or evidence.
-A behavior change amends the spec in the same change that
-implements it. A contract change amends `API.md` under its own
-versioning rules. Material outgrowing a file (past the gate's
-length cap) gets its own file and a map row. Documents state
-the present: a stable amendment folds into the body it amends
-at a consolidation pass, and its dated layer retires to the
-change history; a versioned contract's amendment record keeps
-its layers.
+stable. An amendment lands as a present-state edit of the body
+it amends: the body is rewritten to state the rule as it now
+stands, and no dated layer stands in the document. The
+amendment's date and its ruling or evidence citation live in
+the change record (the commit, the change history), never in
+the document. A behavior change amends the spec in the same
+change that implements it. A contract change amends `API.md`
+under its own versioning rules. Material outgrowing a file
+(past the gate's length cap) gets its own file and a map row.
+A versioned contract's amendment record keeps its layers.

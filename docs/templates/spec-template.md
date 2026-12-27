@@ -67,16 +67,17 @@ ruling leaves open go in the register of open decisions —
 a short list in the spec index naming each question and its
 owner — and wait there rather than being assumed away.
 Amend the small file that owns the section. Keep section
-numbering stable. Date the amendment and cite its ruling or
-evidence. A behavior change amends the spec in the same change
-that implements it. Documents state the present: a stable
-amendment folds into the body it amends at a consolidation
-pass, and its dated layer retires to the change history; a
-versioned contract's amendment record keeps its layers. A
-contract change amends the seam document
+numbering stable. An amendment lands as a present-state edit
+of the body it amends; its date and its ruling or evidence
+citation live in the change record, never as a dated layer
+in the document. A behavior change amends the spec in the
+same change that implements it. Documents state the present:
+the fold into the body is the amendment act itself, not a
+deferred pass; a versioned contract's amendment record keeps
+its layers. A contract change amends the seam document
 under its own versioning, never a spec file alone. Material
-that outgrows a file (past the gate's length cap) gets its own file and a map
-row; it does not inflate a neighbor.
+that outgrows a file (past the gate's length cap) gets its
+own file and a map row; it does not inflate a neighbor.
 ```
 
 ## Per-file discipline

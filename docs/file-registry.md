@@ -31,7 +31,7 @@ files:
     restore:
       class: backup
       backup: <path the file is copied back from>
-    owner: <thread or workhorse that gets the flag>
+    owner: <thread or system that gets the flag>
 ```
 
 Each entry carries:
@@ -60,7 +60,7 @@ Each entry carries:
   - `flag-only` — no source; the entry carries no
     restore fields, and the checker never writes
     anything for it.
-- **owner** — the thread or workhorse a flag for this
+- **owner** — the thread or system a flag for this
   entry is delivered to. An entry without an owner
   cannot be flagged, so the field is required.
 - **optional** — optional boolean, default false. An
@@ -97,20 +97,22 @@ Each entry carries:
   passed. A pass with nothing to report files no
   report.
 
-## Scope: one contract, three workhorses
+## Scope: one contract
 
-The registry format is a shared contract because three
-workhorses hold must-exist files: the scheduler (its
-registry and job state), the workspace harness (its
-tracking and viewer state), and the session venue (its
-lease and run records). Each workhorse runs a conforming
-checker over the registries anchored in its own domain
-when its own restart detection fires; the format is one,
-so an entry means the same thing to every checker that
-reads it. Building a checker is commissioned per
-workhorse against this contract; the contract lands
-first, and no checker extends the format — a needed
-extension amends `SPEC.md` and bumps the version.
+The registry format is a shared contract for any system
+that holds must-exist files: the format is one, so an entry
+means the same thing to every checker that reads it. Each
+system runs a conforming checker over the registries
+anchored in its own domain when its own restart detection
+fires. Building a checker is commissioned per system
+against this contract; the contract lands first, and no
+checker extends the format — a needed extension amends
+`SPEC.md` and bumps the version.
+
+Binding instance: three workhorses hold must-exist files
+under this contract — the scheduler (its registry and job
+state), the workspace harness (its tracking and viewer
+state), and the session venue (its lease and run records).
 
 ## Open decision: the seed list
 

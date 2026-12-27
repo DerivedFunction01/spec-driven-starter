@@ -105,12 +105,13 @@ extracted. Read `docs/conversion.md` first.
 The spec is many small files behind an index (`SPEC.md`) carrying no
 content of its own. No file grows past the gate's length cap;
 outgrowing material gets its own file and an index row. Section
-numbering, once published, is stable: amendments keep numbering, date
-themselves, and cite the ruling or evidence behind them. A behavior
-change amends the spec in the same change that implements it. Tracked
-documents state the present (full form in the fundamentals): a
-consolidation pass folds a stable amendment into the body it amends, and
-its dated layer retires to the change history. Exception: a versioned
+numbering, once published, is stable: amendments keep numbering and
+land as present-state edits of the body they amend; an amendment's
+date and the ruling or evidence behind it live in the change record,
+never as a dated layer in the document. A behavior change amends the
+spec in the same change that implements it. Tracked documents state
+the present (full form in the fundamentals): the fold into the body
+is the amendment act itself, not a deferred pass. Exception: a versioned
 contract's amendment record keeps its layers.
 
 ## 2. Split tracks, join them at one seam
@@ -233,8 +234,7 @@ a pass: profile first, change one variable at a time, then prove
 identical output and the measured gain, in that order.
 
 **Consolidation pass.** A named, recurring cleanup that dissolves what
-accretes in log shape — appended sections, flat rule lists, amendment
-tails: buckets dissolved, logs grouped under named heads, a rule
+accretes in log shape — appended sections, flat rule lists: buckets dissolved, logs grouped under named heads, a rule
 restated elsewhere trimmed to its delta or a pointer, finished history
 compressed out of tracked documents. It changes no rule's
 substance; a consolidation that would is an amendment, ruled as one. A
