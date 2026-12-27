@@ -1,6 +1,6 @@
 # Spec Governance and Hygiene — checklists
 
-The draft-residue scan that runs with the constant parity scan, and the census rotation the pass closes on, under the governing rules in `SKILL.md`. The rules state the law; these lists are what the pass answers, item by item, on the audited specification's record. An item left unanswered is an item not run, and the audit that rests on it does not stand.
+The draft-residue scan that runs with the constant parity scan, the census rotation the pass closes on, and the rulings census over a standing ruling corpus, under the governing rules in `SKILL.md`. The rules state the law; these lists are what the pass answers, item by item, on the audited specification's record. An item left unanswered is an item not run, and the audit that rests on it does not stand.
 
 ## Draft-residue and prose-sanity scan (per specification, at audit)
 
@@ -19,3 +19,12 @@ The draft-residue scan that runs with the constant parity scan, and the census r
 - Coverage debt computed, not narrated: a selected set that falls short of the window's required count stands as a coverage-debt finding naming the modules left past the window and the count short.
 - Closing act performed: every module scanned in this pass stands in the record with this pass's cycle identifier and its outcome, written before the pass closes; no state entered by hand and none reconstructed from prose audit reports.
 - Record recompute clean: exactly one state row per module in the inventory, the row count equal to the inventory count, and the never-scanned count read from the rows.
+
+## Rulings census (per cycle, answered from the rulings-census record at close)
+
+- Enumeration recomputed from the corpus text: the section count and the ruling count read from the corpus's own headings and blocks at this cycle, one census row per ruling, and no ruling carried into the record from a prior cycle's list.
+- Classification complete: every row carries one class from the closed set (measure-carrying, gate-carrying, prose-only), its basis pointer, and its mechanism home; a row missing any of the three stands unclassified, and a census with an unclassified row does not stand.
+- Both-carrying rulings take the gate class: a ruling naming a measure and a clearance stands gate-carrying, never split across classes and never counted twice.
+- Counts sum: the class counts recomputed from the record's rows sum to the ruling count; a census whose counts do not sum stands as a finding against itself.
+- Prose-only findings carried as follow-ons: every prose-only ruling past the declared age bound stands in the record as a follow-on carrying a named owner, its record home, and its trigger; a prose-only ruling past the bound with no follow-on standing is a census gap.
+- Discharge by mechanism or retirement only: a follow-on closes when the ruling gains a mechanism, its row taking a mechanism class at the next recompute, or when a retirement ruling retires it; a follow-on closed by rewording alone stands reopened at the next census.
