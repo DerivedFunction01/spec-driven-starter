@@ -1,7 +1,7 @@
 """Skill-form scanner: skill files state the present only.
 
-Flags dates, changelog headings, superseded-rule language,
-provenance tags, and environment-binding shapes in skill prose.
+Flags dates, changelog headings, superseded-rule language, provenance
+tags, environment-binding shapes, and missing temporal contracts.
 """
 
 from __future__ import annotations
@@ -84,6 +84,18 @@ BINDING_SHAPES: tuple[tuple[str, re.Pattern[str]], ...] = (
 
 DOCS_DIR = "docs"
 BINDING_HOME_PART = "harness"
+SKILL_FILE = "SKILL.md"
+
+# Temporal-contract leg: the declaration the finalized form
+# requires, read from the components the segmenter maps. The
+# alias table is the heading forms standing in the tree.
+TEMPORAL_TOKEN_RE = re.compile(
+    r"Temporal contract: (once-and-done|continuous|mixed by part)\."
+)
+ROTATION_RE = re.compile(r"\bRotation:\s+\S")
+STOPPING_RE = re.compile(r"\bStopping:\s+\S")
+SECTION_NUMBER_RE = re.compile(r"^\d+\.\s+")
+STEP_HEADING_RE = re.compile(r"^step \d+\b")
 
 
 # The population is skill prose only; code and config are out
@@ -224,6 +236,110 @@ def _scan_file(root: Path, path: Path, text: str) -> list[Finding]:
     return findings
 
 
+def _heading_name(heading: str) -> str:
+    """A heading's normalized name, section number stripped."""
+    return SECTION_NUMBER_RE.sub("", heading.strip().casefold())
+
+
+def _component_of(heading: str) -> str | None:
+    """The component a level-2 heading opens, or None."""
+    name = _heading_name(heading)
+    if name == "governing rules":
+        return "rules"
+    if name == "procedure" or STEP_HEADING_RE.match(name):
+        return "procedure"
+    return None
+
+
+def _segments(masked: list[str]) -> list[list]:
+    """Level-2 sections as [component, heading line, lines, name]."""
+    segments: list[list] = []
+    current: list | None = None
+    for lineno, line in enumerate(masked, start=1):
+        heading = HEADING_RE.match(line)
+        level = len(line) - len(line.lstrip("#"))
+        if heading and level <= 2:
+            current = [
+                _component_of(heading.group(1)),
+                lineno,
+                [],
+                _heading_name(heading.group(1)),
+            ]
+            segments.append(current)
+            continue
+        if current is not None:
+            current[2].append(line)
+    return segments
+
+
+def _scan_temporal(root: Path, path: Path, text: str) -> list[Finding]:
+    """The temporal-contract leg over one SKILL.md file."""
+    relpath = rel(root, path)
+    segments = _segments(_mask_doc_lines(text))
+    unresolved = Finding(
+        scanner="skill_form",
+        rule="skill-form/temporal-contract-unresolved",
+        path=relpath,
+        line=1,
+        message="component structure the segmenter cannot map",
+    )
+    rules = [segment for segment in segments if segment[0] == "rules"]
+    if not rules:
+        return [unresolved]
+    heading_line, lines = rules[0][1], rules[0][2]
+    mode = None
+    for line in lines:
+        match = TEMPORAL_TOKEN_RE.search(line)
+        if match:
+            mode = match.group(1)
+            break
+    if mode is None:
+        return [
+            Finding(
+                scanner="skill_form",
+                rule="skill-form/temporal-contract",
+                path=relpath,
+                line=heading_line,
+                message=(
+                    "no temporal-contract declaration in the Governing rules component"
+                ),
+            )
+        ]
+    if mode == "once-and-done":
+        return []
+    procedure = [segment for segment in segments if segment[0] == "procedure"]
+    if not procedure:
+        return [unresolved]
+    prose = [line for segment in procedure for line in segment[2]]
+    first = procedure[0]
+    if STEP_HEADING_RE.match(first[3]):
+        # Stepped form: the segment at the head of the step
+        # sequence, when it is not the rules component, carries
+        # the sequence's declarations and reads as procedure.
+        index = next(i for i, segment in enumerate(segments) if segment is first)
+        if index > 0 and segments[index - 1] is not rules[0]:
+            prose = segments[index - 1][2] + prose
+    missing = [
+        label
+        for label, pattern in (("Rotation:", ROTATION_RE), ("Stopping:", STOPPING_RE))
+        if not any(pattern.search(line) for line in prose)
+    ]
+    if not missing:
+        return []
+    return [
+        Finding(
+            scanner="skill_form",
+            rule="skill-form/temporal-contract",
+            path=relpath,
+            line=procedure[0][1],
+            message=(
+                f"{mode} contract without a {' and '.join(missing)} "
+                "declaration in the Procedure component"
+            ),
+        )
+    ]
+
+
 def _read_text(path: Path) -> str | None:
     try:
         return path.read_text(encoding="utf-8")
@@ -265,6 +381,8 @@ def scan(root: Path) -> list[Finding]:
         if text is None:
             continue
         findings.extend(_scan_file(root, path, text))
+        if path.name == SKILL_FILE:
+            findings.extend(_scan_temporal(root, path, text))
     patterns = binding_patterns(root)
     for path in binding_population(root):
         text = _read_text(path)
@@ -279,7 +397,8 @@ SCANNER = Scanner(
     description=(
         "skill files state the present only: no dates, changelog "
         "headings, superseded-rule language, or provenance tags; "
-        "skills and docs carry no environment-binding shapes"
+        "skills and docs carry no environment-binding shapes; "
+        "every SKILL.md declares its temporal contract"
     ),
     run=scan,
 )

@@ -107,6 +107,7 @@ list, it reports nothing.
 | writer_uniqueness | state-shaped truncating writes and hand-rolled stage-then-rename sequences occur only at the designated writer home or under a declared seam; a seam whose file lost the pattern fails as stale |
 | adapter_mirror | every store-protocol class defines its whole method set, read from the protocol class itself; population is every adapter-tier module, derived from the tree — none declared; partial implementations need an allowlist entry; an entry covering a fully mirroring class fails as stale |
 | folder_density | no folder over the direct-child file cap the scanner's constant sets — all folders and tracked files count, no coverage register; the band below the cap lists every run as a notice; a band folder grown past its committed `HEAD` count is a finding. Compliance is by grouping along real seams; scattering a family or parking in the band are findings in substance |
+| skill_form | skill prose states the present only — no dates, changelog headings, superseded-rule language, or provenance tags; skills and docs carry no environment-binding shapes; every `SKILL.md` declares its temporal contract in its Governing rules component, a continuous or mixed contract declares rotation and stopping in its Procedure component, and a component structure the segmenter cannot map fails closed |
 
 Portability exceptions: only files named in the scanner's
 `EXCEPTION_FILES` registry may carry a directive line naming one
