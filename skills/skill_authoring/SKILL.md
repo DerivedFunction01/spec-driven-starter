@@ -5,13 +5,22 @@
 - Use when authoring a new skill, revising an existing one, reviewing a skill change packet, or compacting a skill that has accreted residue.
 - Do not use for the content a skill governs: this skill governs the skill file's form, never its subject.
 
+## Governing rules
+
+- Temporal contract: mixed by part. Authoring or revising one skill is once-and-done per commission, complete at that skill's landing verdict; stewardship of the standing catalog's form is continuous.
+
+## Procedure
+
+- Rotation: every catalogued skill stands re-read against the finalized form at its next revision or sync landing, oldest-unrevised first.
+- Stopping: a form pass over one skill ends at that skill's verdict and never extends into rewriting a skill no commission has opened.
+
 ## 2. The finalized form
 
 A finished skill file contains exactly these components, in this order of reading:
 
 - **Purpose and when to use.** What the skill does and the conditions that call for it, including what it does not cover and which sibling skill takes that work instead — the next user decides from this section alone whether the skill applies.
-- **Governing rules.** The standing constraints the work obeys, each stated as a requirement. A rule carries its reason in one line where the reason is load-bearing — where dropping it would let a reader comply with the letter and miss the point.
-- **Procedure.** The steps in the order the work runs, each step naming its input, its act, and the output that proves it happened.
+- **Governing rules.** The standing constraints the work obeys, each stated as a requirement. A rule carries its reason in one line where the reason is load-bearing — where dropping it would let a reader comply with the letter and miss the point. The rules declare the work's temporal contract: once-and-done, continuous, or mixed by part; a continuous part's rules name how the work rotates across its full item set and the per-item stopping rule that ends work on one item, and a contract stated nowhere is a form defect of the skill. The declaration stands as a bullet of the form "Temporal contract: <mode>." with the mode from the closed set.
+- **Procedure.** The steps in the order the work runs, each step naming its input, its act, and the output that proves it happened. A once-and-done procedure ends at the step whose output completes the work; a continuous procedure carries its rotation and its per-item stopping rule as steps, so the loop's coverage and its exits are executed, not implied. A continuous or mixed part's rotation and stopping rule stand as bullets headed "Rotation:" and "Stopping:" in this component.
 - **Verification.** How the finished work is checked: the measure, the bar, and what a failure looks like. A skill whose result cannot be checked states what judgment substitutes and who carries it.
 - **Anti-patterns.** The named failure forms the work must not take, each in one line — the shapes experience has already convicted, stated so the next user recognizes them on sight.
 
@@ -46,7 +55,7 @@ Every sentence in the file serves the skill's next user performing the work. Con
 
 ## 6. Verification
 
-- The skill-form scanner in the gate is the mechanical leg: it flags dates, changelog headings, superseded-rule language, and provenance tags across the skills tree, and environment-binding shapes — one environment's tool names, platform-connector labels, and platform, agent, and vendor names — across the skills and docs trees, with binding-home paths outside the population, and the trees pass clean.
+- The skill-form scanner in the gate is the mechanical leg: it flags dates, changelog headings, superseded-rule language, and provenance tags across the skills tree, and environment-binding shapes — one environment's tool names, platform-connector labels, and platform, agent, and vendor names — across the skills and docs trees, with binding-home paths outside the population, and the trees pass clean. The temporal-contract leg stands in the same mechanical leg: the scan fails a skill whose Governing rules component carries no temporal-contract declaration, and a continuous or mixed skill whose Procedure component carries no rotation or stopping declaration; the judgment leg treats an absent, implied, or inadequate contract as a form defect.
 - The judgment leg is a read-through against §2: every component present, every rule stated as a requirement, no sentence whose reader is the author's past self.
 - A revision is verified against the tree it lands in, not its own file alone: a form defect in a sibling skill the revision touches is cured in the same pass or named as standing residue with its owner.
 
