@@ -101,13 +101,12 @@ def test_uncatalogued_skill_is_a_finding():
 
 def test_own_skill_anatomy_checked():
     paths = BASE | {"skills/own_thing/SKILL.md"}
-    findings = _lc.check_carriage(paths, carriage(
-        own_skills=["skills/own_thing"]), CATALOG)
-    assert findings == [
-        "skill-missing: own skill at skills/own_thing lacks skill.yaml"]
-    paths |= {"skills/own_thing/skill.yaml"}
     assert _lc.check_carriage(paths, carriage(
         own_skills=["skills/own_thing"]), CATALOG) == []
+    findings = _lc.check_carriage(BASE, carriage(
+        own_skills=["skills/own_thing"]), CATALOG)
+    assert findings == [
+        "skill-missing: own skill at skills/own_thing lacks SKILL.md"]
 
 
 def test_representation_sweep_and_exemption():

@@ -77,10 +77,9 @@ def check_carriage(paths: set[str], carriage: dict,
     own = carriage.get("own_skills", [])
     for directory in own:
         dests.add(directory)
-        for leaf in ("SKILL.md", "skill.yaml"):
-            if f"{directory}/{leaf}" not in paths:
-                findings.append(
-                    f"skill-missing: own skill at {directory} lacks {leaf}")
+        if f"{directory}/SKILL.md" not in paths:
+            findings.append(
+                f"skill-missing: own skill at {directory} lacks SKILL.md")
     accounted = dests | set(own)
     if root:
         for path in sorted(paths):
