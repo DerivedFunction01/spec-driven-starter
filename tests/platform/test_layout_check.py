@@ -13,7 +13,8 @@ CATALOG = {
     "beta_skill": ["skills/coding/beta_skill/SKILL.md",
                    "skills/coding/beta_skill/skill.yaml"],
 }
-BASE = {"AGENTS.md", "skills/review/alpha_skill/SKILL.md",
+BASE = {"AGENTS.md", "docs/roles.md",
+        "skills/review/alpha_skill/SKILL.md",
         "skills/review/alpha_skill/skill.yaml"}
 
 
@@ -46,7 +47,8 @@ def test_declared_own_skill_accounted():
 
 
 def test_override_destination_honored():
-    paths = {"AGENTS.md", "elsewhere/alpha_skill/SKILL.md",
+    paths = {"AGENTS.md", "docs/roles.md",
+             "elsewhere/alpha_skill/SKILL.md",
              "elsewhere/alpha_skill/skill.yaml"}
     over = {"alpha_skill": "elsewhere/alpha_skill"}
     assert _lc.check_carriage(paths, carriage(
@@ -65,6 +67,14 @@ def test_gate_and_instance_forms():
     bad = paths | {"docs/instances/not_a_skill.json"}
     findings = _lc.check_carriage(bad, ok, CATALOG)
     assert any("not_a_skill" in f for f in findings)
+
+
+def test_roles_place_required_unless_waived():
+    paths = BASE - {"docs/roles.md"}
+    findings = _lc.check_carriage(paths, carriage(), CATALOG)
+    assert findings == ["roles-file: docs/roles.md missing"]
+    assert _lc.check_carriage(paths, carriage(roles=False),
+                               CATALOG) == []
 
 
 def test_missing_root_and_doc():

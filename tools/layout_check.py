@@ -37,6 +37,8 @@ def check_carriage(paths: set[str], carriage: dict,
     findings: list[str] = []
     if "AGENTS.md" not in paths:
         findings.append("root-file: AGENTS.md missing at repo root")
+    if carriage.get("roles", True) and "docs/roles.md" not in paths:
+        findings.append("roles-file: docs/roles.md missing")
     root = carriage.get("skill_root", "")
     overrides = carriage.get("skill_dest_overrides", {})
     dests: set[str] = set()
@@ -114,6 +116,7 @@ def main() -> int:
     ap.add_argument("--gate", action="store_true")
     ap.add_argument("--instance-root")
     ap.add_argument("--skill-root", default="skills")
+    ap.add_argument("--roles", action="store_true")
     args = ap.parse_args()
     reg = json.loads(Path(args.registry).read_text())
     catalog = reg["skill_catalog"]
@@ -131,7 +134,8 @@ def main() -> int:
                     "skills": [s for s in args.skills.split(",") if s],
                     "files": [], "gate": args.gate,
                     "gate_catalog": reg["gate_catalog"],
-                    "instance_root": args.instance_root}
+                    "instance_root": args.instance_root,
+                    "roles": args.roles}
         paths = tree_paths(Path(args.repo), args.ref, None)
         return report(args.repo, check_carriage(paths, carriage, catalog))
     targets = reg["targets"]
