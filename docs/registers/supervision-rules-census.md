@@ -17,18 +17,18 @@ Precedence: a unit naming both a measure and a clearance takes the gate class. A
 
 Declared age bound for this corpus: one census cycle. A ruling read prose-only at one census and still prose-only at the next stands past the bound and stands as a finding until it gains a mechanism or a retirement ruling retires it. Standing recurrence: owner, the spec seat; trigger, any landing that edits `docs/supervision-rules.md` recomputes this census in the same act, and every phase close recomputes it regardless; record home, this file, updated in place per cycle.
 
-Cycle: third census. The third recompute, fired by the landing that added the Review and generation balance section, re-enumerated the whole corpus against the second census's basis: every prior section's unit count reconciles to its rows, and the single delta is the added section, carried as Review and generation balance #1-11 (six measure-carrying, five prose-only). The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The new section's five prose-only units enter at this census and stand inside their first cycle.
+Cycle: fourth census. The fourth recompute, fired by the landing that added the Performance measures section and folded the starvation prices into the balance section's seam clauses, re-enumerated the whole corpus against the third census's basis: every prior section's unit count reconciles to its rows (the seam-clause fold-ins amend units in place and change no count), and the single delta is the added section, carried as Performance measures #1-7 (three measure-carrying, one gate-carrying, three prose-only). The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units enter at this census and stand inside their first cycle; the balance section's five stand at their second.
 
 ## Counts
 
 | Measure | Count |
 | --- | --- |
-| Sections | 20 |
-| Rulings | 152 |
-| Measure-carrying | 65 |
-| Gate-carrying | 40 |
-| Prose-only | 47 |
-| Sum check: 65 + 40 + 47 = 152 | 152 |
+| Sections | 21 |
+| Rulings | 159 |
+| Measure-carrying | 68 |
+| Gate-carrying | 41 |
+| Prose-only | 50 |
+| Sum check: 68 + 41 + 50 = 159 | 159 |
 
 ## The census
 
@@ -106,6 +106,13 @@ Cycle: third census. The third recompute, fired by the landing that added the Re
 | Review and generation balance | 9 | The trigger and the exhaustion guard are one rule; the seam record carries trigger and refill events | measure-carrying | the loop's seam record | the seam record |
 | Review and generation balance | 10 | The cadence gap is a diagnostic with a closed, owned cause list | measure-carrying | run records (start, end, cadence) | the layer-balance lint |
 | Review and generation balance | 11 | Detection: the lint warns, names the excess, never fails a gate | measure-carrying | the scheduling spec | the layer-balance lint |
+| Performance measures | 1 | The reward is verified coverage times within-cell quality; counts are never a reward | measure-carrying | the declared space and its cells | the measure's own computation |
+| Performance measures | 2 | The bar is the within-cell floor, never the reward or the stop | prose-only | this section | none |
+| Performance measures | 3 | Gain stands beside its remainder; the estimate's counts freeze at discovery | measure-carrying | discovery counts | the measure's own computation |
+| Performance measures | 4 | Stopping is three computed tests, all three, their constants carrying basis | gate-carrying | the measure's face | the stopping tests |
+| Performance measures | 5 | Verification is blind where reward rides; every reward stands paired with a counter-measure | prose-only | this section | none |
+| Performance measures | 6 | The form follows the space; effort is cost, a level is a label, self-grading never primary | prose-only | this section | none |
+| Performance measures | 7 | Starvation is measured on the seam record and cured upstream; an unpopulated surface reads blocked-unverified | measure-carrying | the seam record | the seam record |
 | Plan shape and fan-out | 1 | Every plan carries its parallelization as a ruling | prose-only | this section | none (adoption validation, unit 7, by pointer) |
 | Plan shape and fan-out | 2 | The fan-out's form: N editors over M worktrees | measure-carrying | the plan's declared counts | the plan record |
 | Plan shape and fan-out | 3 | One executor per plan | gate-carrying | the plan's header | the claim, read by any lane before building |

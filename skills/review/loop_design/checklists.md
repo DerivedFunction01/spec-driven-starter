@@ -43,6 +43,7 @@ The checklist that runs on the design record's artifacts, never on answers about
 
 - Recompute: the telemetry specification's formulas, run over a fixture ledger, produce the stated counts the specification carries (served and unserved per axis, totals, the oldest unserved item's age); a stated count the formulas do not produce leaves the act incomplete.
 - Every count the specification names carries its producing computation and the face it stands on.
+- The performance measure stands declared in the specification: its space, its within-cell quality floor, and its stopping tests, each named in the measure's own form.
 
 ## Act 9: Amendment constitution (judgment)
 
