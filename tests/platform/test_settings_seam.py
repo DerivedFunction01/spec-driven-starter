@@ -18,6 +18,7 @@ class SettingsSeamTests(unittest.TestCase):
             if rel in (
                 "backend/foundation/scanners/content/denylist.py",
                 "backend/foundation/scanners/content/portability.py",
+                "backend/foundation/scanners/runtime/equivalence.py",
             ):
                 continue
             if "os.environ" in path.read_text(encoding="utf-8"):

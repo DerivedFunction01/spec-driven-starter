@@ -161,7 +161,7 @@ recompressed; renditions are generated on ingest. Every asset
 carries a retention class, and expiry is a report-first sweep:
 the sweep reports what would expire before anything is
 deleted. Assets are manifest-referenced (imagery discipline,
-`docs/fundamentals.md`).
+`docs/method/fundamentals.md`).
 
 ### Form specification
 

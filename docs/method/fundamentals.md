@@ -248,7 +248,7 @@ intake record in the project's spec cites this section).
   answer to its field label, shows the respondent count per field,
   and keeps missing answers visible — never a total back-solved over
   silent gaps. (What a form may ask is the form specification
-  primitive in `docs/primitives.md`.)
+  primitive in `docs/method/primitives.md`.)
 - **Third-party integration record** — applies when the intake
   answers yes to *integrates third-party services*. Each service
   gets one record (template: `templates/integration-template.md`)
@@ -286,7 +286,7 @@ intake record in the project's spec cites this section).
   change, ruled as one. The proof is read on a drawn sample sized to
   the claim; a byte-for-byte comparison over the full output set runs
   only when the user stated it for that work. The
-  work runs as a named pass (see `docs/method.md`, post-landing
+  work runs as a named pass (see `docs/method/method.md`, post-landing
   passes): profile first, one variable at a time, identical output
   and measured gain in that order.
 - **Imagery discipline** — applies when the intake answers yes to
@@ -295,7 +295,7 @@ intake record in the project's spec cites this section).
   project's own library or recorded mechanical derivations of it.
   Every asset is manifest-referenced — an unregistered asset is
   a build error. User media uses the metadata/payload split of the
-  media contract in `docs/primitives.md`.
+  media contract in `docs/method/primitives.md`.
 
 ## Warrants
 

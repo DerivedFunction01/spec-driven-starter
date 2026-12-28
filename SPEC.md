@@ -17,7 +17,7 @@ extracted from, and the rule for disagreements (observed
 behavior wins over documents, and the extraction says so).
 A conversion project declares `Mode: conversion` below and
 follows the characterization-first track in
-`docs/conversion.md`.
+`docs/method/conversion.md`.
 
 ## Layout and gates
 
@@ -103,7 +103,7 @@ of these hold:
     drills cover rungs 3–8 by name.
 
 The kit in `ops/` is this contract's reference
-implementation; `docs/fundamentals.md` (Supervision)
+implementation; `docs/method/fundamentals.md` (Supervision)
 carries its conformance stamp. A pattern change amends
 this section first and bumps the version; conforming repos
 re-conform against the delta and restamp. No repo edits
@@ -239,11 +239,11 @@ conforming registry and checker hold all of these:
    the format unilaterally.
 8. **The seed list is a ruling, not a default.** Which
    files are critical enough to register first is a named
-   decision in `docs/file-registry.md`, taken when the
+   decision in `docs/registers/file-registry.md`, taken when the
    first checker is commissioned; the candidates named
    there are examples, not a list in force.
 
-`docs/file-registry.md` is this contract's full text: the
+`docs/registers/file-registry.md` is this contract's full text: the
 manifest format field by field, the check contract, and
 the seed-list decision. A format change amends this
 section first and bumps the version.

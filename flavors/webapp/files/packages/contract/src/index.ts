@@ -1,6 +1,6 @@
 // The shared contract: the types both sides of the API seam
 // compile against, so a shape exists exactly once (the web-stack
-// standards in docs/web-stack-standards.md). The wire contract
+// standards in docs/method/web-stack-standards.md). The wire contract
 // itself is still API.md — this package is its typed face.
 
 export const CONTRACT_VERSION = "api/1";

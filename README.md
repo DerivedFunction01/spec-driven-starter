@@ -15,7 +15,7 @@ Two modes: **greenfield** (the default — declare it in
 `SPEC.md` and follow the method as written) and **conversion**,
 for replacing a working predecessor: characterization,
 golden-fixture parity, and a verified swap, in
-`docs/conversion.md`.
+`docs/method/conversion.md`.
 
 ## Create a fresh instance
 
@@ -58,7 +58,7 @@ curl http://127.0.0.1:8797/health
 # open frontend/index.html directly and point it at the server.
 
 # 7. Or run it always-on, supervised (the kit in ops/ — see
-#    "Supervision kit" in docs/primitives.md). The installer
+#    "Supervision kit" in docs/method/primitives.md). The installer
 #    writes a system unit onto the host:
 bash ops/install-unit.sh   # render + install the unit
 bash ops/serve.sh start    # delegates to the supervisor
@@ -97,7 +97,7 @@ tools/             the instance birth and registration
 flavors/           per-shape overlays over the shared core:
                    service, tool, full-stack, webapp (TypeScript)
 ops/               the supervision kit: unit template, installer,
-                   serve script, watchdog (docs/primitives.md),
+                   serve script, watchdog (docs/method/primitives.md),
                    and the stack-dump reference sketch
 connector/         the harness-connector client stub + caller
                    registration (harness/connector-setup.md)
@@ -140,4 +140,4 @@ lands them. An approved mockup is an exact specification, not
 inspiration; anything in it that real data cannot reproduce
 returns as an explicit exception before a substitute ships.
 
-Full method: `docs/method.md`.
+Full method: `docs/method/method.md`.

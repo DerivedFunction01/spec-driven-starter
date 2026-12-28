@@ -7,7 +7,7 @@
   version, and the environment identity, with no store access
   — a supervisor can probe it before data exists.
 - **§1.3 Store.** Kits persist through the store seam
-  (`docs/primitives.md`). The sample ships a memory store seeded
+  (`docs/method/primitives.md`). The sample ships a memory store seeded
   with fictional data and a JSON file store for real use.
   Persistence classes: the memory store is the test fake
   (regenerable from its seed); the file store is local-durable.

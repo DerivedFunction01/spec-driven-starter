@@ -49,7 +49,7 @@ def scan(root: Path) -> list[Finding]:
                 line=None,
                 message=(
                     "performance leg unconfigured: no frontend/budgets.json; "
-                    "the budget is a spec decision (docs/fundamentals.md)"
+                    "the budget is a spec decision (docs/method/fundamentals.md)"
                 ),
             )
         ]

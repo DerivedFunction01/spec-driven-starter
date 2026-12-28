@@ -6,7 +6,7 @@ the process wiring, not new code.
 
 ## Two tracks, two gates
 
-- Backend track: `spec/backend/` + `docs/fundamentals.md`,
+- Backend track: `spec/backend/` + `docs/method/fundamentals.md`,
   gate 1B. No backend application code before 1B is ruled.
 - Frontend track: `spec/frontend/`, gate 1F. The frontend is
   built against the model `API.md` serves; a value it needs
@@ -22,7 +22,7 @@ the process wiring, not new code.
 green, contract version matches on both sides, frontend served
 from the backend (or published by the deploy contract), honest
 empty states present, no control rendered without a served
-behavior behind it (see `docs/mockup-approval.md`).
+behavior behind it (see `docs/method/mockup-approval.md`).
 
 ## Frontend gate battery (when a project grows a build)
 

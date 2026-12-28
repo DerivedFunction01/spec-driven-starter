@@ -21,7 +21,7 @@ starts with them instead of growing each piece repo-side.
   here, never copied per side.
 - `apps/web/` — the sample app: one typed server (node:http,
   no framework — the framework is the project's choice, kept
-  to the conventions in `docs/web-stack-standards.md`) serving
+  to the conventions in `docs/method/web-stack-standards.md`) serving
   the contract's health and problem-details shapes.
 - `packages/ui-kit/` — the starter UI kit, seeded as a
   copied package the project owns (`@starter/ui-kit`):
@@ -75,7 +75,7 @@ side, and a landing needs both green.
 
 ## Contracts a project supplies
 
-- **Standards:** `docs/web-stack-standards.md` binds the stack
+- **Standards:** `docs/method/web-stack-standards.md` binds the stack
   (validation at boundaries, route rules, token-only styling).
 - **Tokens:** the seeded UI kit (`packages/ui-kit`) is the
   token file, seeded before features, so no feature invents

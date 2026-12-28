@@ -2,9 +2,9 @@
 
 Read in order: `SPEC.md` (index only), your track's files under
 `spec/`, `API.md` (the only backend/frontend seam), then
-`docs/fundamentals.md`. The method itself is `docs/method.md`.
+`docs/method/fundamentals.md`. The method itself is `docs/method/method.md`.
 When `SPEC.md` declares `Mode: conversion`, read
-`docs/conversion.md` after the spec files, before code.
+`docs/method/conversion.md` after the spec files, before code.
 
 This file is the repo's one instruction source. Any other
 harness's file (a bridge file, an editor-rules entry) is a
@@ -30,4 +30,4 @@ Hard rules:
   or refused, and no authority crosses the connector — it
   never approves a permission.
 - Gate before landing: `python3 check.py` green (ruff format+lint, policy scanners, tests); on a project whose flavor carries the Node gate, `node tools/gate/check.mjs` green as well. Never invent a command for this file.
-- Living docs stay current in the same act: a landing that changes a fact a doc in `docs/doc-register.md` states updates that doc before it lands.
+- Living docs stay current in the same act: a landing that changes a fact a doc in `docs/registers/doc-register.md` states updates that doc before it lands.

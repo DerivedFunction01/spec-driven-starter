@@ -19,7 +19,7 @@ from backend.services.model import build_model
 
 FRONTEND_DIR = REPO_ROOT / "frontend"
 
-# Security baseline (docs/fundamentals.md): set once here, at
+# Security baseline (docs/method/fundamentals.md): set once here, at
 # the shell, so every route — API and static — inherits them.
 SECURITY_HEADERS = {
     "Content-Security-Policy": "default-src 'self'",

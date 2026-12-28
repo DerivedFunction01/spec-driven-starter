@@ -66,7 +66,7 @@ question in the file's own format, and invent nothing the record does
 not contain.* A draft the record cannot support is a finding about the
 conversation, never a detail to improvise.
 
-Conversion projects run the counterpart intake in `docs/conversion.md`;
+Conversion projects run the counterpart intake in `docs/method/conversion.md`;
 the questions and the declaration are the same.
 
 ## Wishes and specs
@@ -100,7 +100,7 @@ A project declares its mode in `SPEC.md` — `greenfield` (the default) or
 `conversion`. Conversion adds a characterization-first track on top of
 this move: the predecessor is inventoried, its failure modes catalogued,
 and its behavior captured as golden fixtures before the track specs are
-extracted. Read `docs/conversion.md` first.
+extracted. Read `docs/method/conversion.md` first.
 
 The spec is many small files behind an index (`SPEC.md`) carrying no
 content of its own. No file grows past the gate's length cap;
@@ -134,7 +134,7 @@ Each track keeps a fundamentals document: its layering, seams,
 conventions, and the predecessor evidence each rule answers.
 
 Shared building blocks are named once in a primitives document
-(`docs/primitives.md`): the settings seam, the store interface, the
+(`docs/method/primitives.md`): the settings seam, the store interface, the
 model builder, the gate, the plan file. Features are composed from
 primitives; a feature needing a new primitive adds it there first.
 
@@ -191,7 +191,7 @@ behavior — a button no backend serves is not drawn. Anything in an approved mo
 reproduce returns as an explicit exception *before* a substitute ships;
 honest absence (an empty state, a null) is a legitimate rendering, a
 fabricated value never is. The same test governs the live UI. Full
-standard: `docs/mockup-approval.md`.
+standard: `docs/method/mockup-approval.md`.
 
 The six moves assume the standing rules that follow. Each names where
 its record lives; a practice with no record did not happen.
@@ -229,7 +229,7 @@ record. Record: the deletion lands with the implementation it specified.
 ## Post-landing passes
 
 **Performance pass.** A result-preserving improvement runs without a
-separate approval (the standing rule sits in `docs/fundamentals.md`); as
+separate approval (the standing rule sits in `docs/method/fundamentals.md`); as
 a pass: profile first, change one variable at a time, then prove
 identical output and the measured gain, in that order.
 
@@ -322,7 +322,7 @@ Build once; promote the same artifact through every environment — only
 injected configuration differs. A release is an immutable, addressable
 unit (artifact plus config) whose rollback is prepared *before* it
 ships: previous artifact retained, migrations backward-compatible with
-the previous release (expand–contract, `docs/primitives.md`), rollback
+the previous release (expand–contract, `docs/method/primitives.md`), rollback
 rehearsed in staging. A failed post-deploy smoke or symptom alert
 triggers the prepared rollback, not an improvised fix forward. Record:
 the release entry in the run record, naming artifact, config, and the

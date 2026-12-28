@@ -24,7 +24,7 @@ Characterization (below) establishes what the predecessor
 *does*; the intake establishes what the successor is *for*.
 Before the spec extraction, the conversion runs the same
 intake as a greenfield project (the pre-build conversation in
-`docs/method.md`), with three conversion-specific rules:
+`docs/method/method.md`), with three conversion-specific rules:
 
 - The **audience-and-persistence declaration** is re-asked,
   never inherited: a successor whose audience or persistence

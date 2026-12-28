@@ -57,7 +57,7 @@ def scan(root: Path) -> list[Finding]:
                             line=lineno,
                             message=(
                                 "the security baseline bans this pattern in "
-                                "backend code (docs/fundamentals.md)"
+                                "backend code (docs/method/fundamentals.md)"
                             ),
                         )
                     )

@@ -242,7 +242,7 @@ Periodically — and whenever a surface gains committing controls —
 inventory every committing control and classify it by reversibility:
 **A**, one tap and irreversible, or bulk; **B**, costly to reverse;
 **C**, safe. The inventory lives with the frontend spec; class A and
-B controls route through the guard kit (`docs/primitives.md`) or
+B controls route through the guard kit (`docs/method/primitives.md`) or
 carry a written exemption. Seed finding, recorded before any
 inventory exists: no confirm dialog on a committing surface is
 itself the headline — "no guards found" is the first row, not a pass.
@@ -303,7 +303,7 @@ finding: rule, path, line — the literal and the line's content are
 never printed, and the list file itself is never scanned; with no
 list, nothing is reported. In conversion mode the denylist
 is provisioned from the predecessor's personal literals at conversion
-time (see `docs/conversion.md`).
+time (see `docs/method/conversion.md`).
 
 ## Repository-set provisioning
 
