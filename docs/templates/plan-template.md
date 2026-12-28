@@ -21,7 +21,8 @@ worktree population the plan will stand at.>
 
 ## Rulings
 - <Each settled decision the implementation must honor, with
-  its date and source. Rulings bind; a step that contradicts
+  its source: the pointer to the ruling's own record, which
+  carries its date. Rulings bind; a step that contradicts
   one stops and surfaces instead of improvising.>
 
 ## Steps
