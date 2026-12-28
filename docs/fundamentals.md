@@ -117,7 +117,14 @@ rules below bind only on a yes intake answer.
   its source's value is a proof, not a copy; an external standard's
   named level is a name, not a tunable — the tunable numbers under it
   live in the config source. The gate's restated-value scan
-  enforces this over the docs.
+  enforces this over the docs. The discipline covers every dynamic
+  fact, not only constants: an enumeration, a count, or a number
+  whose owner is a module, a register, or a check's output is
+  pointed at, never restated, in any contract or living document —
+  a restatement stands only where the site states its need, and a
+  dated record quoting the value as evidence is a record, not a
+  restatement. The wider class stands as a named item in the
+  governance hygiene scan.
 - **Environment separation for state.** Production, development,
   and test resolve to distinct state roots and distinct
   credentials through the settings seam. A dev or test

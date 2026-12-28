@@ -11,6 +11,7 @@ The draft-residue scan that runs with the constant parity scan, the census rotat
 - Sequential section numbering: zero duplicate section numbers, no restarted numbering artifacts, and no skipped required section labels after merges.
 - Replaced terminology carries its marker: a term a ruling has replaced carries an inline marker naming its replacement at every remaining legacy mention; an unmarked legacy mention is residue.
 - Banned separator hygiene: zero banned formatting characters per the programme instance declaration (em-dash, en-dash, middot, Unicode bullet, vertical pipe, triple-dash rule where banned); the banned set is instance-declared, never stated in this core list.
+- Restated dynamic facts: zero restatements of an enumeration, a count, or a dynamic value whose owner is a module, a register, or a check's output, in any contract or living document, except a restatement whose site states its need; a dated record quoting the value as evidence is a record, not a restatement, and stands.
 
 ## Census rotation (per pass, answered from the scan-state record at close)
 
