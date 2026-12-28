@@ -236,9 +236,7 @@ conforming registry and checker hold all of these:
    runs a conforming checker over the registries anchored
    in its own domain; a registry written for one parses
    under any conforming checker, and no checker extends
-   the format unilaterally. The scheduler, the workspace
-   harness, and the session venue are the binding instance:
-   each runs one under this contract.
+   the format unilaterally.
 8. **The seed list is a ruling, not a default.** Which
    files are critical enough to register first is a named
    decision in `docs/file-registry.md`, taken when the

@@ -74,7 +74,7 @@ const shapes = [
   longLine,
   manyShort,
   mixed,
-  "exec bash -c echo \"base staged_by_name: $(git grep -c staged_by_name b3aff8a9 -- packages/services/src/catalog/admin/catalog-admin-view.ts 2>/dev/null || echo 0)\"; echo \"form staged_by_name: $(git grep -c staged_by_name 0ffd980a -- packages/services/src/catalog/admin/catalog-admin-view.ts 2>/dev/null || echo 0)\" by steampower — ok exit 0",
+  "exec bash -c echo \"base staged_by_name: $(git grep -c staged_by_name c1a2b3d4 -- packages/services/src/orders/admin/order-admin-view.ts 2>/dev/null || echo 0)\"; echo \"form staged_by_name: $(git grep -c staged_by_name e5f6a7b8 -- packages/services/src/orders/admin/order-admin-view.ts 2>/dev/null || echo 0)\" by exampleco — ok exit 0",
 ];
 for (const [i, s] of shapes.entries()) {
   const c = clampLogPayload(s);

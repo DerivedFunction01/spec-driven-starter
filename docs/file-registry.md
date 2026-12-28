@@ -109,11 +109,6 @@ against this contract; the contract lands first, and no
 checker extends the format — a needed extension amends
 `SPEC.md` and bumps the version.
 
-Binding instance: three workhorses hold must-exist files
-under this contract — the scheduler (its registry and job
-state), the workspace harness (its tracking and viewer
-state), and the session venue (its lease and run records).
-
 ## Open decision: the seed list
 
 Which files are critical enough to register first is

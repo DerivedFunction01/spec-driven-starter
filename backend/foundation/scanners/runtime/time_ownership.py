@@ -1,7 +1,7 @@
 """Time-ownership scanner: one home owns date/time derivation.
 
-Shape-based AST scan in the superapp leg's form: a thin
-wrapper performing one family's intent is a private copy.
+Shape-based AST scan: a thin wrapper performing one
+family's intent is a private copy.
 The family map below is data; extend it, not the rules.
 """
 

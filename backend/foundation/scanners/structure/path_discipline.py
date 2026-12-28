@@ -1,8 +1,8 @@
 """Path-discipline scanner: path derivation has one spine.
 
-Text-level scan in the superapp leg's form: root climbs,
-cwd roots, hardcoded home roots, and hardcoded PATH
-literals in shell outside the paths spine are findings.
+Text-level scan: root climbs, cwd roots, hardcoded home
+roots, and hardcoded PATH literals in shell outside the
+paths spine are findings.
 """
 
 from __future__ import annotations

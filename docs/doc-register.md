@@ -21,7 +21,7 @@ A landing that changes a fact a living doc states updates that doc in the same a
 | `docs/specimen-apps.md` | The specimen register: shipped products usable as design references | Actual use as a reference, per the register's own discipline |
 | `docs/primitives.md`, `docs/web-stack-standards.md`, `docs/study-rounds.md`, `docs/mockup-approval.md`, `docs/conversion.md` | The kit's component, stack, study, approval, and conversion standards | The kit material each governs |
 | `docs/file-registry.md` | The file-registry contract's full text | The contract stamped in `SPEC.md` |
-| `docs/check-adoption-census.md`, `docs/estimate-evidence-register.md` | The check system's adoption state; the evidence behind stated estimates | The censuses and measurements they record, refreshed when their subject is re-measured |
+| `docs/estimate-evidence-register.md` | The evidence behind stated estimates | The measurements it records, refreshed when their subject is re-measured |
 
 ## Records, not living docs
 

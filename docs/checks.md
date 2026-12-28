@@ -136,9 +136,9 @@ the table above.
 ## Standing check practices
 
 Checks that run on a cadence or on a trigger, above the gate's
-per-change legs. The adoption census for checks proven in the Steam
-Power and Workhorse superapp repos is
-`docs/check-adoption-census.md`; a candidate joins that census
+per-change legs. An adoption census for checks proven in a
+deployment's repos is kept with that deployment's own
+records; a candidate joins that census
 before it joins the starter.
 
 ### The catch-net pair

@@ -1,8 +1,8 @@
 """Writer-uniqueness scanner: one homed stage+rename writer.
 
-AST scan in the superapp leg's form: truncate-writes to
-state-shaped paths and re-implemented stage+rename
-protocols outside the writer home are findings.
+AST scan: truncate-writes to state-shaped paths and
+re-implemented stage+rename protocols outside the writer
+home are findings.
 """
 
 from __future__ import annotations
