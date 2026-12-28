@@ -1,6 +1,6 @@
 # Autonomous Improvement Loop: standing registers
 
-The loop's standing registers, under the governing rules in `SKILL.md`. Each register names its owner, the other registers its rows join or an explicit disclaimer of joins, and the independent-challenge route for its own completeness and consistency claims; a register whose only verifier is its producer carries its claims as unverified. The acts these registers require are dispatched work: they ride the forced-gate consolidation class with capacity reserved in `declared_bounds`, never as unstaffed intentions beside the queue.
+The loop's standing registers, under the governing rules in `SKILL.md`. Each register names its owner, the other registers its rows join or an explicit disclaimer of joins, and the independent-challenge route for its own completeness and consistency claims; a register whose only verifier is its producer carries its claims as unverified. Each register declares its validity-affecting fields and its derivation kind (`computation` or `judgment`), which the join discipline in `spec_governance_and_hygiene`'s contracts module consumes. The acts these registers require are dispatched work: they ride the forced-gate consolidation class with capacity reserved in `declared_bounds`, never as unstaffed intentions beside the queue.
 
 ## Dimension challenge
 
@@ -21,3 +21,7 @@ Draw priority over seeds and long-untouched items carries an inactivity weight i
 ## Generation register
 
 Every generated surface the loop maintains stands in one register, one row per surface: the surface; its generator with its version and command; its inputs; the fingerprint stamp the surface carries; the drift check that guards it; and its owner. A surface enters the register only after its generator passes the determinism test (run twice in a clean checkout, outputs identical); a generator that cannot be made deterministic is carried on the register's face as a named exception with its reason, never silently absent. The drift check is regeneration followed by a diff that includes untracked outputs; a diff over tracked files alone does not answer for newly generated files.
+
+## Join register and reconciliation
+
+The joins between the loop's registers stand in a join register under the contract in `spec_governance_and_hygiene`'s contracts module: typed joins with declared referential actions, suspicion fired only by edits to validity-affecting fields, clearing by re-derivation or recorded judgment under spot audit, and states read against each claim's own pin. The operating acts are the loop's: firings ride the change that triggers them, clearings are keeper work inside the round that owes them, and the reconciliation pass runs inside the forced-gate consolidation round, re-deriving the join register from the registers themselves, classifying and aging every break, and carrying the open-break balance, with its denominator and its identifier-only scope, on the round's record.
