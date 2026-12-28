@@ -87,6 +87,16 @@ def test_personas_place_only_when_declared():
                               CATALOG) == []
 
 
+def test_loop_flow_place_only_when_declared():
+    assert _lc.check_carriage(set(BASE), carriage(), CATALOG) == []
+    findings = _lc.check_carriage(set(BASE), carriage(loop_flow=True),
+                                  CATALOG)
+    assert findings == ["loop-flow-file: docs/loop-flow.md missing"]
+    paths = set(BASE) | {"docs/loop-flow.md"}
+    assert _lc.check_carriage(paths, carriage(loop_flow=True),
+                              CATALOG) == []
+
+
 def test_missing_root_and_doc():
     findings = _lc.check_carriage(set(), carriage(
         files=[{"source": "docs/x.md"}]), CATALOG)

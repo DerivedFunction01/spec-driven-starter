@@ -41,6 +41,8 @@ def check_carriage(paths: set[str], carriage: dict,
         findings.append("roles-file: docs/roles.md missing")
     if carriage.get("personas") and "docs/personas.md" not in paths:
         findings.append("personas-file: docs/personas.md missing")
+    if carriage.get("loop_flow") and "docs/loop-flow.md" not in paths:
+        findings.append("loop-flow-file: docs/loop-flow.md missing")
     root = carriage.get("skill_root", "")
     overrides = carriage.get("skill_dest_overrides", {})
     dests: set[str] = set()
@@ -91,6 +93,7 @@ def carriage_of(reg: dict, target: dict) -> dict:
             "skills": target.get("skills", []),
             "files": target.get("files", []),
             "personas": bool(target.get("personas")),
+            "loop_flow": bool(target.get("loop_flow")),
             "gate": bool(target.get("gate")),
             "gate_catalog": reg["gate_catalog"],
             "instance_root": target.get("instance_root")}
@@ -121,6 +124,7 @@ def main() -> int:
     ap.add_argument("--skill-root", default="skills")
     ap.add_argument("--roles", action="store_true")
     ap.add_argument("--personas", action="store_true")
+    ap.add_argument("--loop-flow", action="store_true")
     args = ap.parse_args()
     reg = json.loads(Path(args.registry).read_text())
     catalog = reg["skill_catalog"]
@@ -140,7 +144,8 @@ def main() -> int:
                     "gate_catalog": reg["gate_catalog"],
                     "instance_root": args.instance_root,
                     "roles": args.roles,
-                    "personas": args.personas}
+                    "personas": args.personas,
+                    "loop_flow": args.loop_flow}
         paths = tree_paths(Path(args.repo), args.ref, None)
         return report(args.repo, check_carriage(paths, carriage, catalog))
     targets = reg["targets"]
