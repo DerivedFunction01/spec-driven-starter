@@ -21,7 +21,7 @@ The checklist that runs on the design record's artifacts, never on answers about
 
 ## Act 4: Dispatch discipline and sizing (recompute)
 
-- Recompute: the scheduling declaration parses (every declared field present and of its declared kind), and its sizing arithmetic recomputes: `checkpoint_interval` equals `checkpoint_fraction` of `horizon_read`, `round_length` is a whole multiple of `checkpoint_interval` covering `task_length_p90` and stands at or under `horizon_read`, and `task_length_p50` stands at or under `task_length_p90`.
+- Recompute: the scheduling declaration parses (every declared field present and of its declared kind), and its sizing arithmetic recomputes: `checkpoint_interval` equals `checkpoint_fraction` of `horizon_read`, `round_length` is a whole multiple of `checkpoint_interval` covering `task_length_p90` and stands at or under `horizon_read`, and `task_length_p50` stands at or under `task_length_p90`. `review_share` recomputes from the role roster: the sum of declared wakes over review-layer roles divided by the sum over all roles.
 - The declaration names its aging function, its axis weights with their derivation, its debt unit, its starvation bound, and its per-item stopping rule.
 
 ## Act 5: Memory tiers (judgment)
@@ -36,7 +36,7 @@ The checklist that runs on the design record's artifacts, never on answers about
 
 ## Act 7: Role separation (judgment)
 
-- The roster names producer, verifier, and chair as distinct identities and records their independence; the judge's rubric visibility stands decided on the roster.
+- The roster names producer, verifier, and chair as distinct identities and records their independence; each role's layer stands recorded beside its identity; the judge's rubric visibility stands decided on the roster.
 - Judgment stands recorded in the roster: the independence ruling and its author, named in the roster's ruling field. A roster whose verifier is its producer fails the design entire.
 
 ## Act 8: Observability outputs (recompute)

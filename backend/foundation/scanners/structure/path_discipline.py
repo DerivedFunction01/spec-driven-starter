@@ -91,6 +91,11 @@ EXCEPTIONS: tuple[dict[str, str], ...] = (
         "root before any spine is importable",
     },
     {
+        "path": "tools/layer_balance.py",
+        "kind": "standalone layer-balance entry: derives its repo "
+        "root before any spine is importable",
+    },
+    {
         "path": "skill:ppt_design/repair_pptx.py",
         "kind": "standalone skill script: derives its repo "
         "root to load the unified argv contract by location; "

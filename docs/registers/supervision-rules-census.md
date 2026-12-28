@@ -17,18 +17,18 @@ Precedence: a unit naming both a measure and a clearance takes the gate class. A
 
 Declared age bound for this corpus: one census cycle. A ruling read prose-only at one census and still prose-only at the next stands past the bound and stands as a finding until it gains a mechanism or a retirement ruling retires it. Standing recurrence: owner, the spec seat; trigger, any landing that edits `docs/supervision-rules.md` recomputes this census in the same act, and every phase close recomputes it regardless; record home, this file, updated in place per cycle.
 
-Cycle: second census. The second recompute, fired by the landing that added the combination-pricing passage to the Staffing span, re-enumerated the whole corpus against the first census's basis: every section's unit count reconciles to its rows, and the single delta is the added passage, carried as Staffing #16. The prose-only set stands unchanged and, at the second census, past the one-cycle age bound; its follow-on entry below carries it.
+Cycle: third census. The third recompute, fired by the landing that added the Review and generation balance section, re-enumerated the whole corpus against the second census's basis: every prior section's unit count reconciles to its rows, and the single delta is the added section, carried as Review and generation balance #1-11 (six measure-carrying, five prose-only). The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The new section's five prose-only units enter at this census and stand inside their first cycle.
 
 ## Counts
 
 | Measure | Count |
 | --- | --- |
-| Sections | 19 |
-| Rulings | 141 |
-| Measure-carrying | 59 |
+| Sections | 20 |
+| Rulings | 152 |
+| Measure-carrying | 65 |
 | Gate-carrying | 40 |
-| Prose-only | 42 |
-| Sum check: 59 + 40 + 42 = 141 | 141 |
+| Prose-only | 47 |
+| Sum check: 65 + 40 + 47 = 152 | 152 |
 
 ## The census
 
@@ -95,6 +95,17 @@ Cycle: second census. The second recompute, fired by the landing that added the 
 | Gap closure | 7 | The actuator ladder, in order | measure-carrying | the program's own plan and records | the sweep's actuation and utilization accounting |
 | Gap closure | 8 | An idle venue is a defect, not a state | measure-carrying | Staffing | the sweep's placement actuation |
 | Gap closure | 9 | The sweep's limits are the hard-stop floor | gate-carrying | Hard-stop floor | the hard-stop floor |
+| Review and generation balance | 1 | Layers are declared, by the primary-output test | prose-only | this section | none |
+| Review and generation balance | 2 | The budget: wake cap, role share, span bounds, over-cap item actuated | measure-carrying | the scheduling spec | the layer-balance lint |
+| Review and generation balance | 3 | Cadence decoupling; safety-class per-event mechanisms carved out | prose-only | this section | none |
+| Review and generation balance | 4 | One reviewer seat; episodic panels are acts of the role | prose-only | this section | none |
+| Review and generation balance | 5 | Dispatch precedence: governance capped, never reserved | prose-only | this section | none |
+| Review and generation balance | 6 | Sunset: an empty class retires its layer at the declared or default count | measure-carrying | the class's standing count on the layer's face | none |
+| Review and generation balance | 7 | Builder count is a per-run dispatch decision with a stated derivation | measure-carrying | the run's face | none |
+| Review and generation balance | 8 | The review charter is edge cases; the empty register is a seam | prose-only | this section | none (the idle and staffing measures, by pointer) |
+| Review and generation balance | 9 | The trigger and the exhaustion guard are one rule; the seam record carries trigger and refill events | measure-carrying | the loop's seam record | the seam record |
+| Review and generation balance | 10 | The cadence gap is a diagnostic with a closed, owned cause list | measure-carrying | run records (start, end, cadence) | the layer-balance lint |
+| Review and generation balance | 11 | Detection: the lint warns, names the excess, never fails a gate | measure-carrying | the scheduling spec | the layer-balance lint |
 | Plan shape and fan-out | 1 | Every plan carries its parallelization as a ruling | prose-only | this section | none (adoption validation, unit 7, by pointer) |
 | Plan shape and fan-out | 2 | The fan-out's form: N editors over M worktrees | measure-carrying | the plan's declared counts | the plan record |
 | Plan shape and fan-out | 3 | One executor per plan | gate-carrying | the plan's header | the claim, read by any lane before building |
