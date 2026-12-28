@@ -1,1 +1,14 @@
-[{"against":"2625da8ef91d8963488681b7bacc1984022b0da0b976044e309f69e17a091f89","anchor":{"item":"Execution-shape pass","module":"SKILL.md"},"basis":"Owner direction 2026-12-27 (main chat), recorded in the conditional register (~/memory/conditional.md, execution-shape activation entry): the pass stands ON for the deployment's heavy programmes, the starter's own programme among them.","kind":"declare","sentinel":"execution-shape-pass","summary":"Execution-shape pass active for the starter programme's promoted baselines","value":"The execution-shape pass runs for every candidate baseline the starter programme promotes (skill cores, spec text, and gate and scanner changes), at the promotion verdict for each candidate."}]
+[
+ {
+  "against": "2625da8ef91d8963488681b7bacc1984022b0da0b976044e309f69e17a091f89",
+  "anchor": {
+   "item": "Execution-shape pass",
+   "module": "SKILL.md"
+  },
+  "basis": "Owner direction 2026-12-27 (main chat), recorded in the deployment's conditional register (execution-shape activation entry): the pass stands ON for the deployment's heavy programmes, the starter's own programme among them.",
+  "kind": "declare",
+  "sentinel": "execution-shape-pass",
+  "summary": "Execution-shape pass active for the starter programme's promoted baselines",
+  "value": "The execution-shape pass runs for every candidate baseline the starter programme promotes (skill cores, spec text, and gate and scanner changes), at the promotion verdict for each candidate."
+ }
+]

@@ -11,10 +11,12 @@ The checklist that runs on the design record's artifacts, never on answers about
 
 - Recompute: the set register's per-state counts sum to the register's stated total; a sum that differs leaves the act incomplete.
 - The register states its item identity rule and its intake rule on its face, beside the counts.
+- The dimension record stands in the register: the dimensions named, the external source the enumeration was seeded from, every candidate dimension adopted or refused with the refusal's reason, and a staleness date or re-derivation trigger; an enumeration seeded from the programme's own history alone leaves the act incomplete.
 
 ## Act 3: State schema (judgment)
 
 - The schema names every state, every transition, the identity permitted to move an item, and the evidence each transition requires, with closed vocabularies for state and outcome fields.
+- Every class carries a `work_mode` value beside its temporal mode, the two never conflated; a `parked` class names its debt figure, interest measure, and unparking rule (a class whose only interest measure is age names no debt), a `bounded` class its reopen triggers, a `discovery` class its cadence and per-pass artifact, an `augmentation` class its staleness date and its exclusion from exhaustion and saturation claims.
 - Judgment stands recorded in the schema: the adequacy ruling and its author, named in the schema's ruling field.
 
 ## Act 4: Dispatch discipline and sizing (recompute)
@@ -59,4 +61,5 @@ The checklist that runs on the design record's artifacts, never on answers about
 ## Act 12: Steady-state handoff (judgment)
 
 - The design record names the operating skill the loop passes to, the re-baselining cadence its artifacts stand under, and carries all twelve per-act verdicts with the closing design verdict.
+- The artifact inventory stands complete: every standing register the design creates is named with its owner, its joins or their disclaimer, and its independent-challenge route; a register with no challenge route named carries its claims as unverified, and the inventory says so.
 - Judgment stands recorded in the design record: the handoff ruling and its author, named in the record's closing field.

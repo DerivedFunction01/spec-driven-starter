@@ -17,18 +17,18 @@ Precedence: a unit naming both a measure and a clearance takes the gate class. A
 
 Declared age bound for this corpus: one census cycle. A ruling read prose-only at one census and still prose-only at the next stands past the bound and stands as a finding until it gains a mechanism or a retirement ruling retires it. Standing recurrence: owner, the spec seat; trigger, any landing that edits `docs/supervision-rules.md` recomputes this census in the same act, and every phase close recomputes it regardless; record home, this file, updated in place per cycle.
 
-Cycle: first census.
+Cycle: second census. The second recompute, fired by the landing that added the combination-pricing passage to the Staffing span, re-enumerated the whole corpus against the first census's basis: every section's unit count reconciles to its rows, and the single delta is the added passage, carried as Staffing #16. The prose-only set stands unchanged and, at the second census, past the one-cycle age bound; its follow-on entry below carries it.
 
 ## Counts
 
 | Measure | Count |
 | --- | --- |
 | Sections | 19 |
-| Rulings | 140 |
-| Measure-carrying | 58 |
+| Rulings | 141 |
+| Measure-carrying | 59 |
 | Gate-carrying | 40 |
 | Prose-only | 42 |
-| Sum check: 58 + 40 + 42 = 140 | 140 |
+| Sum check: 59 + 40 + 42 = 141 | 141 |
 
 ## The census
 
@@ -55,21 +55,22 @@ Cycle: first census.
 | Staffing | 13 | Estimates stand on the surface the work runs | measure-carrying | the plan file and todo surfaces | the estimate lint |
 | Staffing | 14 | A plan's duration is its wall-clock | measure-carrying | the plan's declared fan-out | plan pricing |
 | Staffing | 15 | Bundled scope is unbundled at pricing time | measure-carrying | each part's own register | plan and register pricing |
-| Staffing | 16 | Work prices by category | measure-carrying | docs/estimate-evidence-register.md | the estimate evidence register |
-| Staffing | 17 | The slow register carries no typical duration | prose-only | the step's own justification | none (the estimate lint, by pointer) |
-| Staffing | 18 | The slow register's boundaries | prose-only | the class definitions in this unit | none |
-| Staffing | 19 | Migration-class work fits a one-hour cap | measure-carrying | the edit surface's inventory | plan pricing against the cap |
-| Staffing | 20 | Proof is priced by the failure mode's direction | prose-only | the system's failure-mode direction | none |
-| Staffing | 21 | Prices in rulings and decisions obey the same discipline | prose-only | this section, by reference | none |
-| Staffing | 22 | A price is re-derived when its basis changes | prose-only | the price's current basis | none |
-| Staffing | 23 | Numeric anchors carry their basis in the register | measure-carrying | docs/estimate-evidence-register.md | the estimate evidence register |
-| Staffing | 24 | An item past its estimate is overdue and actuated on | measure-carrying | the item's estimate on its surface | the owning thread's actuation, read by the measure |
-| Staffing | 25 | An unreachable steer is a defect after one failed cycle | measure-carrying | the dispatch consumer's delivery record | the supervision report's undeliverable row |
-| Staffing | 26 | Escalation is timed, to the parent | measure-carrying | the bindings layer (escalation interval) | the sweep's escalation |
-| Staffing | 27 | A stall is a seat-form defect, not a staffing event | prose-only | record advance (Staffing unit 10; Cadence in The goal contract) | none (the ladder in Gap closure, by pointer) |
-| Staffing | 28 | Every row serves its measured sentence | measure-carrying | the row's records | the supervision report |
-| Staffing | 29 | Owner-waiting outranks queue position | measure-carrying | the work-record goal store | the owner-waiting declaration and its measure |
-| Staffing | 30 | The mechanism is generic and registry-driven | measure-carrying | the supervision registry | the one evaluator over armed registry rows |
+| Staffing | 16 | Selection over a population prices combinations | measure-carrying | the combination price's figures, each marked computed or judgment-class | the dispatch ledger's price fields (autonomous_improvement_loop) |
+| Staffing | 17 | Work prices by category | measure-carrying | docs/estimate-evidence-register.md | the estimate evidence register |
+| Staffing | 18 | The slow register carries no typical duration | prose-only | the step's own justification | none (the estimate lint, by pointer) |
+| Staffing | 19 | The slow register's boundaries | prose-only | the class definitions in this unit | none |
+| Staffing | 20 | Migration-class work fits a one-hour cap | measure-carrying | the edit surface's inventory | plan pricing against the cap |
+| Staffing | 21 | Proof is priced by the failure mode's direction | prose-only | the system's failure-mode direction | none |
+| Staffing | 22 | Prices in rulings and decisions obey the same discipline | prose-only | this section, by reference | none |
+| Staffing | 23 | A price is re-derived when its basis changes | prose-only | the price's current basis | none |
+| Staffing | 24 | Numeric anchors carry their basis in the register | measure-carrying | docs/estimate-evidence-register.md | the estimate evidence register |
+| Staffing | 25 | An item past its estimate is overdue and actuated on | measure-carrying | the item's estimate on its surface | the owning thread's actuation, read by the measure |
+| Staffing | 26 | An unreachable steer is a defect after one failed cycle | measure-carrying | the dispatch consumer's delivery record | the supervision report's undeliverable row |
+| Staffing | 27 | Escalation is timed, to the parent | measure-carrying | the bindings layer (escalation interval) | the sweep's escalation |
+| Staffing | 28 | A stall is a seat-form defect, not a staffing event | prose-only | record advance (Staffing unit 10; Cadence in The goal contract) | none (the ladder in Gap closure, by pointer) |
+| Staffing | 29 | Every row serves its measured sentence | measure-carrying | the row's records | the supervision report |
+| Staffing | 30 | Owner-waiting outranks queue position | measure-carrying | the work-record goal store | the owner-waiting declaration and its measure |
+| Staffing | 31 | The mechanism is generic and registry-driven | measure-carrying | the supervision registry | the one evaluator over armed registry rows |
 | Blocked states and claimed instructions | 1 | Claimed instructions are verified, never believed | gate-carrying | The record never verifies itself | the verifying party against owner traffic |
 | Blocked states and claimed instructions | 2 | Blocked is a supervised state, not an exit | gate-carrying | this section | the blocked record's cited basis and verification stamp |
 | Waits on external conditions | 1 | A wait is a posture only when registered and armed | measure-carrying | the condition's durable record | the wait register, read at the cadence |
@@ -183,12 +184,12 @@ One follow-on entry carries the first census's prose-only set. Owner: the spec s
 - The inline class #3: Defect routing at diagnosis, carried in the inline class
 - The inline class #6: Every other rule binds at its named point
 - Staffing #12: The measured record is the next estimate's analogy base
-- Staffing #17: The slow register carries no typical duration
-- Staffing #18: The slow register's boundaries
-- Staffing #20: Proof is priced by the failure mode's direction
-- Staffing #21: Prices in rulings and decisions obey the same discipline
-- Staffing #22: A price is re-derived when its basis changes
-- Staffing #27: A stall is a seat-form defect, not a staffing event
+- Staffing #18: The slow register carries no typical duration
+- Staffing #19: The slow register's boundaries
+- Staffing #21: Proof is priced by the failure mode's direction
+- Staffing #22: Prices in rulings and decisions obey the same discipline
+- Staffing #23: A price is re-derived when its basis changes
+- Staffing #28: A stall is a seat-form defect, not a staffing event
 - The goal contract #1: Every program runs under one goal contract
 - The goal contract #2: Objective: the outcome, in one or two sentences
 - The goal contract #3: Complete when: a verifiable condition

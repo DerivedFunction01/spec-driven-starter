@@ -38,6 +38,10 @@ verdict: ""
 |  | 0 |
 
 - `register_total`: the stated total the per-state counts sum to.
+- Dimension record: the dimensions the set is classified on; the
+  external source the enumeration was seeded from; every candidate
+  dimension adopted or refused, with the reason for each refusal;
+  the enumeration's staleness date or re-derivation trigger.
 
 ```yaml
 verdict: ""
@@ -48,6 +52,12 @@ verdict: ""
 - States, transitions, the identity permitted to move an item, and
   the evidence each transition requires, with closed vocabularies for
   every state and outcome field.
+- Work modes: per class, a `work_mode` value (`bounded`, `parked`,
+  `discovery`, `augmentation`) stated beside the class's temporal
+  mode, never in its place; for `parked`, the debt figure, its
+  interest measure, and the unparking selection rule; for
+  `bounded`, the reopen triggers; for `discovery`, the cadence and
+  the per-pass artifact; for `augmentation`, the staleness date.
 
 ```yaml
 schema_home: ""
@@ -192,6 +202,20 @@ rebaselining_cadence: ""
 handoff_ruling: ""
 ruled_by: ""
 verdict: ""
+```
+
+## Artifact inventory
+
+The standing registers this design creates, one row each: the
+completeness map, the seed register (where the loop expands from
+reference material), and the generation register. Per register:
+its owner, the other registers its rows join (or an explicit
+disclaimer of joins), and the independent-challenge route for its
+own completeness and consistency claims. A register with no
+challenge route named is recorded here as unverified.
+
+```yaml
+registers: []
 ```
 
 ## Closing verdict
