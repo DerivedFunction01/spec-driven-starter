@@ -87,8 +87,21 @@ one). Any deviation from the recompute is named here with its reason.
 - Approved patches/addenda not yet merged into canonical baseline:
   - Addendum ID, approval timestamp, age (hours), conflicting canonical clause
 
-## 7. Final Disposition
+## 7. Execution-Shape Pass (only where the programme declares the pass)
 
-- Verdict rationale (1 to 3 crisp sentences tied strictly to Sections 1 through 6):
+Omit this section entirely when no `execution-shape-pass` declaration
+stands for the programme; its absence is the undeclared form, not an
+omission.
+
+- Declaration cited (instance spec, entry, refinement set):
+- Decomposition: held, or convicted as register row(s):
+- Fan-out fidelity: held, or convicted as register row(s):
+- Verify fidelity: held, or convicted as register row(s):
+- Venue sharding: held, or convicted as register row(s):
+- Wall-clock accounting: held, or convicted as register row(s) (delta and its attribution):
+
+## 8. Final Disposition
+
+- Verdict rationale (1 to 3 crisp sentences tied strictly to Sections 1 through 7):
 - Blocking items required before next promotion gate:
 - Next cycle falsification target recommendation:
