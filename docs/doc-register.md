@@ -22,6 +22,7 @@ A landing that changes a fact a living doc states updates that doc in the same a
 | `docs/primitives.md`, `docs/web-stack-standards.md`, `docs/study-rounds.md`, `docs/mockup-approval.md`, `docs/conversion.md` | The kit's component, stack, study, approval, and conversion standards | The kit material each governs |
 | `docs/file-registry.md` | The file-registry contract's full text | The contract stamped in `SPEC.md` |
 | `docs/estimate-evidence-register.md` | The evidence behind stated estimates | The measurements it records, refreshed when their subject is re-measured |
+| `docs/repo-layout.md` | The canonical repo layout: skills, docs, and scanners form, carriage derivation, and the adoption form | The sync registry and the sync tooling — the machinery that applies the layout |
 
 ## Records, not living docs
 

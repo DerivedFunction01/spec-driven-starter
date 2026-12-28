@@ -1,0 +1,74 @@
+"""Layout check: structure verdicts over fabricated path sets."""
+import importlib.util
+from pathlib import Path
+
+_spec = importlib.util.spec_from_file_location(
+    "layout_check", Path(__file__).parents[2] / "tools" / "layout_check.py")
+_lc = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_lc)
+
+CATALOG = {
+    "alpha_skill": ["skills/review/alpha_skill/SKILL.md",
+                    "skills/review/alpha_skill/skill.yaml"],
+    "beta_skill": ["skills/coding/beta_skill/SKILL.md",
+                   "skills/coding/beta_skill/skill.yaml"],
+}
+BASE = {"AGENTS.md", "skills/review/alpha_skill/SKILL.md",
+        "skills/review/alpha_skill/skill.yaml"}
+
+
+def carriage(**over):
+    base = {"skill_root": "skills", "skills": ["alpha_skill"],
+            "files": [], "gate": False, "gate_catalog": [],
+            "instance_root": None}
+    base.update(over)
+    return base
+
+
+def test_grouped_carriage_clean():
+    assert _lc.check_carriage(set(BASE), carriage(), CATALOG) == []
+
+
+def test_flat_placement_convicts():
+    paths = (BASE - {"skills/review/alpha_skill/SKILL.md"}) | {
+        "skills/alpha_skill/SKILL.md"}
+    findings = _lc.check_carriage(paths, carriage(), CATALOG)
+    assert any(f.startswith("skill-missing") for f in findings)
+    assert any(f.startswith("unaccounted-skill") for f in findings)
+
+
+def test_declared_own_skill_accounted():
+    paths = BASE | {"skills/own_thing/SKILL.md"}
+    assert _lc.check_carriage(paths, carriage(
+        own_skills=["skills/own_thing"]), CATALOG) == []
+    findings = _lc.check_carriage(paths, carriage(), CATALOG)
+    assert findings == ["unaccounted-skill: skills/own_thing"]
+
+
+def test_override_destination_honored():
+    paths = {"AGENTS.md", "elsewhere/alpha_skill/SKILL.md",
+             "elsewhere/alpha_skill/skill.yaml"}
+    over = {"alpha_skill": "elsewhere/alpha_skill"}
+    assert _lc.check_carriage(paths, carriage(
+        skill_dest_overrides=over), CATALOG) == []
+
+
+def test_gate_and_instance_forms():
+    paths = BASE | {"tools/gate/check.mjs",
+                    "docs/instances/alpha_skill.json"}
+    ok = carriage(gate=True, gate_catalog=["tools/gate/check.mjs"],
+                  instance_root="docs/instances")
+    assert _lc.check_carriage(paths, ok, CATALOG) == []
+    findings = _lc.check_carriage(BASE, ok, CATALOG)
+    assert any(f.startswith("gate-missing") for f in findings)
+    assert any(f.startswith("instance-form") for f in findings)
+    bad = paths | {"docs/instances/not_a_skill.json"}
+    findings = _lc.check_carriage(bad, ok, CATALOG)
+    assert any("not_a_skill" in f for f in findings)
+
+
+def test_missing_root_and_doc():
+    findings = _lc.check_carriage(set(), carriage(
+        files=[{"source": "docs/x.md"}]), CATALOG)
+    assert "root-file: AGENTS.md missing at repo root" in findings
+    assert "doc-missing: docs/x.md" in findings
