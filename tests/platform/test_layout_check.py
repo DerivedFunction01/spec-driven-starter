@@ -136,6 +136,35 @@ def test_override_without_consumer_is_a_finding():
         CATALOG) == []
 
 
+def test_gate_delta_accounts_a_repo_own_gate():
+    assert _lc.check_carriage(
+        set(BASE), carriage(gate_delta="repo-own gate runner"),
+        CATALOG) == []
+
+
+def test_instance_area_views_escape_the_sweep():
+    paths = BASE | {"docs/instances/alpha_skill.json",
+                    "docs/instances/autonomous_improvement_loop"
+                    ".extensions.md"}
+    contents = {"docs/instances/alpha_skill.json": "[]"}
+    assert _lc.check_carriage(paths, carriage(
+        instance_root="docs/instances",
+        instance_extensions=["alpha_skill"]), CATALOG, contents) == []
+
+
+def test_instance_spec_form_decides():
+    paths = BASE | {"docs/instances/regression_cases.json",
+                    "docs/instances/beta_skill.json"}
+    contents = {"docs/instances/regression_cases.json": "{}",
+                "docs/instances/beta_skill.json": "[]"}
+    findings = _lc.check_carriage(paths, carriage(
+        instance_root="docs/instances", instance_extensions=[]),
+        CATALOG, contents)
+    assert findings == [
+        "instance-form: undeclared spec stands: "
+        "docs/instances/beta_skill.json"]
+
+
 def test_tasks_place_form():
     paths = BASE | {"tasks/manager/TASK.md"}
     assert _lc.check_carriage(paths, carriage(tasks=True),

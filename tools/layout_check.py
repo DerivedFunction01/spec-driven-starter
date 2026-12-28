@@ -42,8 +42,18 @@ def tree_paths(repo: Path, ref: str, fetch_branch: str | None) -> set[str]:
     return set(out.stdout.splitlines())
 
 
+def tree_blobs(repo: Path, ref: str, wanted: list[str]) -> dict[str, str]:
+    blobs = {}
+    for path in wanted:
+        out = subprocess.run(["git", "show", f"{ref}:{path}"],
+                             cwd=repo, capture_output=True, text=True)
+        blobs[path] = out.stdout if out.returncode == 0 else ""
+    return blobs
+
+
 def check_carriage(paths: set[str], carriage: dict,
-                   catalog: dict) -> list[str]:
+                   catalog: dict,
+                   contents: dict | None = None) -> list[str]:
     findings: list[str] = []
     if "AGENTS.md" not in paths:
         findings.append("root-file: AGENTS.md missing at repo root")
@@ -88,9 +98,12 @@ def check_carriage(paths: set[str], carriage: dict,
                     findings.append(
                         f"unaccounted-skill: {posixpath.dirname(path)}")
     exempt = set(carriage.get("representation_exemptions", []))
+    inst_root = carriage.get("instance_root")
     for path in sorted(paths):
         base = posixpath.basename(path).lower()
         if path in exempt:
+            continue
+        if inst_root and path.startswith(f"{inst_root}/"):
             continue
         if any(path.startswith(f"{d}/") for d in accounted):
             continue
@@ -147,6 +160,13 @@ def check_carriage(paths: set[str], carriage: dict,
                     f"{inst}/{skill}.json")
         for path in sorted(paths):
             if path.startswith(f"{inst}/") and path.endswith(".json"):
+                if contents is not None:
+                    try:
+                        parsed = json.loads(contents.get(path, ""))
+                    except json.JSONDecodeError:
+                        parsed = None
+                    if not isinstance(parsed, list):
+                        continue
                 stem = posixpath.basename(path)[:-5]
                 if stem not in catalog:
                     findings.append(
@@ -173,6 +193,8 @@ def carriage_of(reg: dict, target: dict) -> dict:
             "personas": target.get("personas", True),
             "loop_flow": target.get("loop_flow", True),
             "tasks": target.get("tasks", False),
+            "gate_delta": target.get("gate_delta"),
+            "vendored": target.get("vendored", False),
             "instance_extensions": target.get("instance_extensions")}
 
 
@@ -218,8 +240,10 @@ def main() -> int:
                     "roles": True, "personas": True, "loop_flow": True,
                     "tasks": False,
                     "instance_extensions": ["adversarial_challenger"]}
-        return report("starter (self)", check_carriage(paths, carriage,
-                                                       catalog))
+        wanted = [p for p in paths if p.startswith("docs/instances/")
+                  and p.endswith(".json")]
+        return report("starter (self)", check_carriage(
+            paths, carriage, catalog, tree_blobs(STARTER, "HEAD", wanted)))
     if args.repo:
         carriage = {"skill_root": args.skill_root,
                     "skills": [s for s in args.skills.split(",") if s],
@@ -234,7 +258,13 @@ def main() -> int:
                     "loop_flow": args.loop_flow,
                     "tasks": args.tasks}
         paths = tree_paths(Path(args.repo), args.ref, None)
-        return report(args.repo, check_carriage(paths, carriage, catalog))
+        wanted = [p for p in paths
+                  if args.instance_root
+                  and p.startswith(f"{args.instance_root}/")
+                  and p.endswith(".json")]
+        return report(args.repo, check_carriage(
+            paths, carriage, catalog,
+            tree_blobs(Path(args.repo), args.ref, wanted)))
     targets = reg["targets"]
     if args.all:
         chosen = targets
@@ -246,10 +276,15 @@ def main() -> int:
         ap.error("one of --target, --all, --self, --repo is required")
     for target in chosen:
         branch = target.get("branch", "main")
-        paths = tree_paths(Path(target["repo"]), f"origin/{branch}", branch)
+        ref = f"origin/{branch}"
+        paths = tree_paths(Path(target["repo"]), ref, branch)
+        inst = target.get("instance_root")
+        wanted = [p for p in paths if inst
+                  and p.startswith(f"{inst}/") and p.endswith(".json")]
+        contents = tree_blobs(Path(target["repo"]), ref, wanted)
         rc |= report(target["name"],
                      check_carriage(paths, carriage_of(reg, target),
-                                    catalog))
+                                    catalog, contents))
     return rc
 
 

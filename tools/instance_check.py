@@ -159,6 +159,12 @@ def check_target(registry: dict, target_name: str,
         return [f"{target_name}: no extension specs at {root_rel}"]
     out = []
     for spec in specs:
+        try:
+            parsed = json.loads(spec.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            parsed = None
+        if parsed is not None and not isinstance(parsed, list):
+            continue
         skill = spec.stem
         rows, problems = check_spec(canonical, catalog, skill, spec)
         counts = {s: 0 for s in STATES}

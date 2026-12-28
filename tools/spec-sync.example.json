@@ -53,6 +53,8 @@
    "gate": true,
    "name": "field-kit-app",
    "branch": "main",
+   "gate_delta": "<one line naming a repo-own gate runner and the catalog element it stands in place of; stands in place of the gate flag where the gate is the repo's own>",
+   "vendored": false,
    "instance_root": "docs/instances",
    "instance_extensions": [
     "harsh_ui_critic"

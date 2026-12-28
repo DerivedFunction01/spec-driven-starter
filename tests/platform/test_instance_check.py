@@ -46,6 +46,15 @@ def registry(tmp_path, specs):
                          "instance_root": "instances"}]}
 
 
+def test_non_spec_json_in_area_is_skipped(tmp_path):
+    reg = registry(tmp_path, {"fictional": []})
+    root = Path(reg["targets"][0]["repo"]) / "instances"
+    (root / "regression_cases.json").write_text('{"cases": []}')
+    lines = MOD.check_target(reg, "proj", write_views=False)
+    assert lines == ["proj fictional: 0 current, 0 redundant, "
+                     "0 overridden, 0 orphaned"]
+
+
 def test_four_states(tmp_path):
     alpha = stamp(CORE, "widget-alpha")
     entries = [
