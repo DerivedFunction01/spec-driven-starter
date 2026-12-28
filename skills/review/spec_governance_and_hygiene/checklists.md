@@ -1,4 +1,4 @@
-# Spec Governance and Hygiene — checklists
+# Spec Governance and Hygiene: checklists
 
 The draft-residue scan that runs with the constant parity scan, the census rotation the pass closes on, and the rulings census over a standing ruling corpus, under the governing rules in `SKILL.md`. The rules state the law; these lists are what the pass answers, item by item, on the audited specification's record. An item left unanswered is an item not run, and the audit that rests on it does not stand.
 

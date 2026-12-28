@@ -1,4 +1,4 @@
-# pptx-stdlib — coverage matrix
+# pptx-stdlib: coverage matrix
 
 The machine-readable registry is `pptx_stdlib/coverage.py`; the
 wrapper's `coverage` verb prints it. Each row carries the class the
@@ -8,7 +8,7 @@ it.
 Counts: 29 core-supported,
 5 adapter-supported,
 11 deferred-complex,
-9 out-of-scope — 54 use
+9 out-of-scope, 54 use
 cases in total.
 
 | ID | Use case | Class | Evidence / seam |

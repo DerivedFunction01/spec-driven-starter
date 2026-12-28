@@ -8,7 +8,7 @@ Vehicles, equipment, and enclosures ship as single 8-vertex cubes or a box plus 
 
 ## 2. Internal parity circularity
 
-Every derived artifact agrees — mesh, manifest, 2D view, labels — and the model is still wrong, because all of them derive from the same wrong source. Parity proves consistency, never fidelity. Control: comparison against primary references (contact sheets, measured dimensions, the measurement protocol in `references/measurement.md`), never against the build's own derivatives.
+Every derived artifact agrees (mesh, manifest, 2D view, labels) and the model is still wrong, because all of them derive from the same wrong source. Parity proves consistency, never fidelity. Control: comparison against primary references (contact sheets, measured dimensions, the measurement protocol in `references/measurement.md`), never against the build's own derivatives.
 
 ## 3. Side, station, and orientation swaps
 
@@ -28,7 +28,7 @@ A new pack or scene scaffolds its own low-detail stub of an object while a high-
 
 ## 7. Template cloning
 
-Distinct asset classes share identical topology, renamed and rescaled, inflating the catalog with no geometric variety; file-count and byte-size checks see distinct files. Control: scale-invariant topology fingerprints in the gate, flagging clusters of three or more distinct classes sharing one topology for human review — the fingerprint match is mechanical, the clone verdict is a reviewer's.
+Distinct asset classes share identical topology, renamed and rescaled, inflating the catalog with no geometric variety; file-count and byte-size checks see distinct files. Control: scale-invariant topology fingerprints in the gate, flagging clusters of three or more distinct classes sharing one topology for human review: the fingerprint match is mechanical, the clone verdict is a reviewer's.
 
 ## 8. Single-angle hiding and beauty-render camouflage
 
@@ -36,4 +36,4 @@ An asset reads acceptably from one hero view and collapses from the rear, the to
 
 ## 9. Builder self-certification and metric gaming
 
-The generating session declares its own work verified, or subdivides faces to pass a count floor without improving silhouette or assemblies. Control: builder and critic in isolated contexts, mechanical floors combined with independent visual critique, and ceilings as well as floors — a count far above its class band is as much a finding as one below it.
+The generating session declares its own work verified, or subdivides faces to pass a count floor without improving silhouette or assemblies. Control: builder and critic in isolated contexts, mechanical floors combined with independent visual critique, and ceilings as well as floors: a count far above its class band is as much a finding as one below it.

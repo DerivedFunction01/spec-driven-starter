@@ -1,4 +1,4 @@
-# Client handover — census and coverage
+# Client handover: census and coverage
 
 What a client receives at handover, what he must operate himself,
 and which skills the handover therefore needs. Ruled from the first
@@ -13,7 +13,7 @@ it through provider dashboards and the delivered app itself.
 | The deployed faces | Opens the live system and any test copy in a browser; tells them apart by name |
 | Provider accounts | Signs in to the hosting, database, and service dashboards his system runs on; creates the accounts a test copy needs |
 | Settings on those dashboards | Changes environment values (database address, allowed-recipient lists) by following a guide exactly |
-| The app's own operator screens | Edits his catalog — services, options, prices — and pulls fresh data from the live system into a test copy |
+| The app's own operator screens | Edits his catalog (services, options, prices) and pulls fresh data from the live system into a test copy |
 
 Nothing in the set is a local program: the client installs nothing
 and runs nothing on his own machine beyond a browser. Every act he

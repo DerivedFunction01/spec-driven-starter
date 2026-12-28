@@ -1,4 +1,4 @@
-# Adversarial Challenger — checklists
+# Adversarial Challenger: checklists
 
 ## Execution-shape checklist (per candidate, only under a programme declaration)
 

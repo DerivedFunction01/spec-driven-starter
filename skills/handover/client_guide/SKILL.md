@@ -32,8 +32,8 @@ skills stand in or out, and why.
   embedded; PDF joins it when LibreOffice is present on the
   building machine, and its absence is reported plainly.
 - Guide text names only what the reader sees: the pages, buttons,
-  and values on his screens. Internal names — repos, branches,
-  services' machinery, the builder's own terms — never appear.
+  and values on his screens. Internal names (repos, branches,
+  services' machinery, the builder's own terms) never appear.
 
 ## Procedure
 
@@ -66,7 +66,7 @@ skills stand in or out, and why.
 - The package validates against `guide-package.schema.json`; an
   invalid package is refused before any rendering, with the
   failing path named. A declared image missing from `assets/`
-  is a build error naming the part, step, and file — never a
+  is a build error naming the part, step, and file, never a
   warning.
 - A clean package builds warning-free. The fixture package under
   `fixtures/sample-package/` plants one prose run over budget,

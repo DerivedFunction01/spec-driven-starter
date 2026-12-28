@@ -4,8 +4,8 @@ What published practice grounds, what it does not, and the rules this skill stat
 
 ## Ceilings are grounded; floors are sanity checks
 
-- Published practice sets **ceilings and frame budgets**, and prescribes the minimum geometry necessary — it does not publish per-class minimum detail floors. Context-matched ceilings a programme may adopt: a widely used web/AR viewer recommends 100k triangles per model with 30–50k ideal and a small material count; a mobile AR/catalog publishing target stands at 150k triangles and a desktop-web target at 250k, both under tight file-size caps. A programme names its delivery context and adopts its ceiling in the contract.
-- The gate's per-class floors are therefore **sanity floors, declared as owner determinations**: they exist to convict stubs and blockouts masquerading as finished assets, not to certify detail. A floor is set low — an order of magnitude below a real asset of its class — and a build near its floor is a finding for the critic, not a pass to celebrate. Counts far above the class band are findings too (wasted density is a defect class, and subdivision gaming is named in the failure modes).
+- Published practice sets **ceilings and frame budgets**, and prescribes the minimum geometry necessary: it does not publish per-class minimum detail floors. Context-matched ceilings a programme may adopt: a widely used web/AR viewer recommends 100k triangles per model with 30-50k ideal and a small material count; a mobile AR/catalog publishing target stands at 150k triangles and a desktop-web target at 250k, both under tight file-size caps. A programme names its delivery context and adopts its ceiling in the contract.
+- The gate's per-class floors are therefore **sanity floors, declared as owner determinations**: they exist to convict stubs and blockouts masquerading as finished assets, not to certify detail. A floor is set low (an order of magnitude below a real asset of its class), and a build near its floor is a finding for the critic, not a pass to celebrate. Counts far above the class band are findings too (wasted density is a defect class, and subdivision gaming is named in the failure modes).
 - Group and part counts are capped from above in practice (part counts and draw calls), never floored; the gate checks them as ceilings where the contract declares them.
 
 ## Dimensional tolerance
@@ -14,7 +14,7 @@ What published practice grounds, what it does not, and the rules this skill stat
 
 ## LOD structure
 
-- Two to three LOD levels plus a culled state is the shipped norm; the reduction between levels is roughly half — LOD1 near 50% of LOD0, LOD2 near 25%, a third near 10%. The ratios are grounded; the level count is the programme's, declared per asset class.
+- Two to three LOD levels plus a culled state is the shipped norm; the reduction between levels is roughly half: LOD1 near 50% of LOD0, LOD2 near 25%, a third near 10%. The ratios are grounded; the level count is the programme's, declared per asset class.
 - **Reduction order is ruled:** interior and hidden detail reduces first, then flat-area detail; silhouette and defining features are protected last. A reduction that spends the silhouette to keep interior detail has produced a different object at distance.
 - **A derivative is authored, never decimated by default:** a lower LOD or a simplified variant is built by applying the reduction order under the same contract, and is verified as its own asset. Automatic decimation may draft a derivative; it never ships one unverified. The clone-fingerprint check and this rule reconcile thus: derivatives of one asset share a contract and a name lineage, which is legitimate; distinct asset classes sharing one topology is the cloning the gate flags.
 

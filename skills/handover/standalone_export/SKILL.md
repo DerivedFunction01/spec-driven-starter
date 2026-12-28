@@ -6,8 +6,8 @@ Emit one self-contained HTML artifact of a page or a component set
 from a repo that carries a unified kit, in the study form: the real
 page as base, the kit styling inlined, each declared option a
 toggle in a collapsible control bar, off by default, with a plain
-effect line each. Use it when a reader — typically the client who
-owns the delivered system — must open, judge, and decide on a page
+effect line each. Use it when a reader (typically the client who
+owns the delivered system) must open, judge, and decide on a page
 or a proposed change without the workbench, a server, or a build
 step: the artifact is the decision surface, and it travels on its
 own.
@@ -77,7 +77,7 @@ own.
 
    `-o` is a plain path argument; omitted, the artifact lands in
    `<repo>/var/handover/` under the page's or the component set's
-   name — the folder the handover's guide packages live in.
+   name: the folder the handover's guide packages live in.
    `--title`, `--pages-dir`, and `--components-dir` override the
    derived title and the default `pages` / `components` folders.
 4. Read the run's face: it prints the artifact path with the
@@ -104,8 +104,8 @@ own.
   choice group's name, values, default, and per-choice effect
   lines), and the exporter must reproduce that census from a
   mirror input set derived from it. Behaviour specific to one
-  study's page — selector machinery, a band shown only under a
-  combined condition — is not part of the generic form and is
+  study's page (selector machinery, a band shown only under a
+  combined condition) is not part of the generic form and is
   not compared.
 - `tests/test_standalone_export.py` drills the CLI on a fixture
   repo (page export, component-set export, the named refusals)

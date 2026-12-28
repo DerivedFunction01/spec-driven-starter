@@ -1,4 +1,4 @@
-# Chart type catalogue — ppt_design
+# Chart type catalogue: ppt_design
 
 The inventory of chart forms available to the exhibit rules in `SKILL.md`. When the form test in Choosing the exhibit selects a chart, the comparison classification names the data relationship, and the group below for that relationship is the menu the form is chosen from. A form outside this catalogue is a new catalogue entry first, added with the same fields as the entries here, never an improvisation at build time.
 
@@ -530,4 +530,4 @@ Entries are grouped by the data relationship the slide answers. Groups map to th
 
 ## Not in this catalogue
 
-Do not use these forms: the ridgeline plot (stacked density curves per group), the horizon chart, circle packing, Voronoi treemaps, and the bar chart race and other animated forms — a slide is a static exhibit. A form not listed anywhere in this catalogue is added as a new entry first, with the same fields as the entries here, never improvised at build time.
+Do not use these forms: the ridgeline plot (stacked density curves per group), the horizon chart, circle packing, Voronoi treemaps, and the bar chart race and other animated forms: a slide is a static exhibit. A form not listed anywhere in this catalogue is added as a new entry first, with the same fields as the entries here, never improvised at build time.

@@ -26,7 +26,7 @@ The draft-residue and prose-sanity scan stands in `checklists.md`: scratchpad de
 
 ## Procedure
 
-- Rotation: each pass's scan set is computed from the scan-state record — the touched batch, union the never-scanned modules, union the oldest-scanned modules in ascending `last_scanned_cycle` order, in the count the programme's declared rotation window requires — so untouched modules enter the scan instead of aging past the window. The rulings census rotates over the whole corpus: every cycle re-enumerates every section and reclassifies every ruling, so no ruling ages outside the census between cycles.
+- Rotation: each pass's scan set is computed from the scan-state record (the touched batch, union the never-scanned modules, union the oldest-scanned modules in ascending `last_scanned_cycle` order, in the count the programme's declared rotation window requires), so untouched modules enter the scan instead of aging past the window. The rulings census rotates over the whole corpus: every cycle re-enumerates every section and reclassifies every ruling, so no ruling ages outside the census between cycles.
 - Stopping: new-finding generation throttles whenever the active queue grows across consecutive passes, holding arrival strictly below resolution; unmerged addenda past the programme's declared ceiling freeze point edits on that module until consolidation into the base module lands.
 
 1. **Filter open forks.** Input: list of open questions or blockers. Act: classify each item as either an answered seed, an unseeded engineering default, or a genuine taste/tone/user-feel fork. Output: routine defaults written directly into the specification; only genuine forks routed to the owner.
