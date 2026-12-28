@@ -91,11 +91,22 @@ def check_carriage(paths: set[str], carriage: dict,
     exempt = set(carriage.get("representation_exemptions", []))
     for path in sorted(paths):
         base = posixpath.basename(path).lower()
-        if not path.endswith(".md") or path in exempt:
+        if path in exempt:
             continue
         if any(path.startswith(f"{d}/") for d in accounted):
             continue
         if path.startswith("archive/"):
+            continue
+        if base == "task.md":
+            if path.startswith("tasks/"):
+                if path.count("/") != 2:
+                    findings.append(
+                        f"task-form: {path} is not at a task folder's "
+                        "own level")
+            else:
+                findings.append(f"unaccounted-representation: {path}")
+            continue
+        if not path.endswith(".md"):
             continue
         if "persona" in base and path != "docs/personas.md":
             findings.append(f"unaccounted-representation: {path}")
@@ -110,6 +121,15 @@ def check_carriage(paths: set[str], carriage: dict,
         for rel in carriage["gate_catalog"]:
             if rel not in paths:
                 findings.append(f"gate-missing: {rel}")
+    if carriage.get("tasks"):
+        folders = {p.split("/")[1] for p in paths
+                   if p.startswith("tasks/") and p.count("/") >= 2}
+        if not folders:
+            findings.append("task-form: tasks/ absent")
+        for folder in sorted(folders):
+            if f"tasks/{folder}/TASK.md" not in paths:
+                findings.append(
+                    f"task-form: tasks/{folder} lacks TASK.md")
     inst = carriage.get("instance_root")
     if inst:
         if not any(p.startswith(f"{inst}/") for p in paths):
@@ -137,7 +157,8 @@ def carriage_of(reg: dict, target: dict) -> dict:
             "instance_root": target.get("instance_root"),
             "roles": target.get("roles", True),
             "personas": target.get("personas", True),
-            "loop_flow": target.get("loop_flow", True)}
+            "loop_flow": target.get("loop_flow", True),
+            "tasks": target.get("tasks", False)}
 
 
 def report(name: str, findings: list[str]) -> int:
@@ -166,6 +187,7 @@ def main() -> int:
     ap.add_argument("--roles", action="store_true")
     ap.add_argument("--personas", action="store_true")
     ap.add_argument("--loop-flow", action="store_true")
+    ap.add_argument("--tasks", action="store_true")
     args = ap.parse_args()
     reg = json.loads(Path(args.registry).read_text())
     catalog = reg["skill_catalog"]
@@ -176,7 +198,8 @@ def main() -> int:
                     "files": [], "gate": True,
                     "gate_catalog": reg["gate_catalog"],
                     "instance_root": "docs/instances",
-                    "roles": True, "personas": True, "loop_flow": True}
+                    "roles": True, "personas": True, "loop_flow": True,
+                    "tasks": False}
         return report("starter (self)", check_carriage(paths, carriage,
                                                        catalog))
     if args.repo:
@@ -187,7 +210,8 @@ def main() -> int:
                     "instance_root": args.instance_root,
                     "roles": args.roles,
                     "personas": args.personas,
-                    "loop_flow": args.loop_flow}
+                    "loop_flow": args.loop_flow,
+                    "tasks": args.tasks}
         paths = tree_paths(Path(args.repo), args.ref, None)
         return report(args.repo, check_carriage(paths, carriage, catalog))
     targets = reg["targets"]

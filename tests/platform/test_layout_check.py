@@ -125,6 +125,27 @@ def test_override_without_consumer_is_a_finding():
         CATALOG) == []
 
 
+def test_tasks_place_form():
+    paths = BASE | {"tasks/manager/TASK.md"}
+    assert _lc.check_carriage(paths, carriage(tasks=True),
+                              CATALOG) == []
+    findings = _lc.check_carriage(BASE | {"tasks/manager/notes.md"},
+                                  carriage(tasks=True), CATALOG)
+    assert findings == ["task-form: tasks/manager lacks TASK.md"]
+    assert _lc.check_carriage(set(BASE), carriage(tasks=True),
+                              CATALOG) == ["task-form: tasks/ absent"]
+    stray = _lc.check_carriage(BASE | {"docs/TASK.md"},
+                               carriage(), CATALOG)
+    assert stray == ["unaccounted-representation: docs/TASK.md"]
+    nested = _lc.check_carriage(
+        BASE | {"tasks/manager/deep/TASK.md"},
+        carriage(tasks=True), CATALOG)
+    assert "task-form: tasks/manager/deep/TASK.md is not at a " \
+        "task folder's own level" in nested
+    inside = BASE | {"skills/review/alpha_skill/TASK.md"}
+    assert _lc.check_carriage(inside, carriage(), CATALOG) == []
+
+
 def test_personas_place_only_when_declared():
     assert _lc.check_carriage(set(BASE), carriage(), CATALOG) == []
     findings = _lc.check_carriage(set(BASE), carriage(personas=True),
