@@ -101,7 +101,7 @@ BOUND_CORE = """# Fictional instance core
 
 def bound_registry(tmp_path, entries):
     canonical = tmp_path / "canonical"
-    core_dir = canonical / "skills" / "instance_extension"
+    core_dir = canonical / "skills" / "review" / "instance_extension"
     core_dir.mkdir(parents=True)
     (core_dir / "SKILL.md").write_text(BOUND_CORE)
     repo = tmp_path / "proj"
@@ -110,7 +110,7 @@ def bound_registry(tmp_path, entries):
     (root / "instance_extension.json").write_text(json.dumps(entries))
     return {"canonical_root": str(canonical),
             "skill_catalog": {"instance_extension":
-                              ["skills/instance_extension/SKILL.md"]},
+                              ["skills/review/instance_extension/SKILL.md"]},
             "targets": [{"name": "proj", "repo": str(repo),
                          "instance_root": "instances"}]}
 
