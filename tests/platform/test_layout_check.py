@@ -62,7 +62,8 @@ def test_gate_and_instance_forms():
     paths = BASE | {"tools/gate/check.mjs",
                     "docs/instances/alpha_skill.json"}
     ok = carriage(gate=True, gate_catalog=["tools/gate/check.mjs"],
-                  instance_root="docs/instances")
+                  instance_root="docs/instances",
+                  instance_extensions=["alpha_skill"])
     assert _lc.check_carriage(paths, ok, CATALOG) == []
     findings = _lc.check_carriage(BASE, ok, CATALOG)
     assert any(f.startswith("gate-missing") for f in findings)
@@ -70,6 +71,17 @@ def test_gate_and_instance_forms():
     bad = paths | {"docs/instances/not_a_skill.json"}
     findings = _lc.check_carriage(bad, ok, CATALOG)
     assert any("not_a_skill" in f for f in findings)
+    undeclared = carriage(instance_root="docs/instances")
+    findings = _lc.check_carriage(paths, undeclared, CATALOG)
+    assert any("instance_extensions undeclared" in f for f in findings)
+    absent = carriage(instance_root="docs/instances",
+                      instance_extensions=["alpha_skill", "beta_skill"])
+    findings = _lc.check_carriage(paths, absent, CATALOG)
+    assert any("declared spec absent" in f for f in findings)
+    extra = carriage(instance_root="docs/instances",
+                     instance_extensions=[])
+    findings = _lc.check_carriage(paths, extra, CATALOG)
+    assert any("undeclared spec stands" in f for f in findings)
 
 
 def test_roles_place_required_unless_waived():

@@ -52,6 +52,11 @@
    ],
    "gate": true,
    "name": "field-kit-app",
+   "branch": "main",
+   "instance_root": "docs/instances",
+   "instance_extensions": [
+    "harsh_ui_critic"
+   ],
    "repo": "<absolute path of a repo carrying copies>",
    "skill_dest_overrides": {
     "harsh_ui_critic": "docs/qa/harsh-ui-critic"

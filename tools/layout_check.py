@@ -134,12 +134,27 @@ def check_carriage(paths: set[str], carriage: dict,
     if inst:
         if not any(p.startswith(f"{inst}/") for p in paths):
             findings.append(f"instance-form: {inst} absent")
+        declared = carriage.get("instance_extensions")
+        declared_stands = declared is not None
+        if not declared_stands:
+            findings.append(
+                "instance-form: instance_extensions undeclared; the "
+                "area's obligation is not determinable from the entry")
+            declared = []
+        for skill in declared:
+            if f"{inst}/{skill}.json" not in paths:
+                findings.append(
+                    f"instance-form: declared spec absent: "
+                    f"{inst}/{skill}.json")
         for path in sorted(paths):
             if path.startswith(f"{inst}/") and path.endswith(".json"):
                 stem = posixpath.basename(path)[:-5]
                 if stem not in catalog:
                     findings.append(
                         f"instance-form: {path} names no catalogued skill")
+                elif declared_stands and stem not in declared:
+                    findings.append(
+                        f"instance-form: undeclared spec stands: {path}")
     return findings
 
 
@@ -158,7 +173,8 @@ def carriage_of(reg: dict, target: dict) -> dict:
             "roles": target.get("roles", True),
             "personas": target.get("personas", True),
             "loop_flow": target.get("loop_flow", True),
-            "tasks": target.get("tasks", False)}
+            "tasks": target.get("tasks", False),
+            "instance_extensions": target.get("instance_extensions")}
 
 
 def report(name: str, findings: list[str]) -> int:
@@ -183,6 +199,8 @@ def main() -> int:
     ap.add_argument("--skills", default="")
     ap.add_argument("--gate", action="store_true")
     ap.add_argument("--instance-root")
+    ap.add_argument("--instance-extensions",
+                    help="comma-separated skill names")
     ap.add_argument("--skill-root", default="skills")
     ap.add_argument("--roles", action="store_true")
     ap.add_argument("--personas", action="store_true")
@@ -199,7 +217,8 @@ def main() -> int:
                     "gate_catalog": reg["gate_catalog"],
                     "instance_root": "docs/instances",
                     "roles": True, "personas": True, "loop_flow": True,
-                    "tasks": False}
+                    "tasks": False,
+                    "instance_extensions": ["adversarial_challenger"]}
         return report("starter (self)", check_carriage(paths, carriage,
                                                        catalog))
     if args.repo:
@@ -208,6 +227,9 @@ def main() -> int:
                     "files": [], "gate": args.gate,
                     "gate_catalog": reg["gate_catalog"],
                     "instance_root": args.instance_root,
+                    "instance_extensions": (
+                        args.instance_extensions.split(",")
+                        if args.instance_extensions else None),
                     "roles": args.roles,
                     "personas": args.personas,
                     "loop_flow": args.loop_flow,
