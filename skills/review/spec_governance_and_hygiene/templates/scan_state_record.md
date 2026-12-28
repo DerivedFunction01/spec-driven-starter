@@ -1,6 +1,6 @@
 # Scan-state record
 
-The standing record of scan state for one specification, opened from this form when a programme adopts `spec_governance_and_hygiene`. One record per specification, kept in the specification's home. The starter's own record stands at `docs/spec-scan-state.md`.
+The standing record of scan state for one specification, opened from this form when a programme adopts `spec_governance_and_hygiene`. One record per specification, kept in the specification's home. The starter's own record stands at `docs/records/spec-scan-state.md`.
 
 ## Producer and writing rule
 

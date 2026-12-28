@@ -26,4 +26,4 @@ A landing that changes a fact a living doc states updates that doc in the same a
 
 ## Records, not living docs
 
-`docs/ai-slop-critic-dossier.md` is a dated research record: it stands as written, and later work cites or supersedes it rather than editing it. Research reports live in the workspace research archive under the same rule.
+`docs/records/ai-slop-critic-dossier.md` is a dated research record: it stands as written, and later work cites or supersedes it rather than editing it. Research reports live in the workspace research archive under the same rule.

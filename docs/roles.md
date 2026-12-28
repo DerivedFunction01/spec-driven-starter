@@ -6,8 +6,8 @@ The roles standing in this repo, each stated as pointers; the surfaces pointed a
 
 Charge: the spec and its skills entire: their authoring, their defects, their sync to every registered repo, and the starter's own layout conformance.
 
-Skills it runs: `skill_authoring` for every skill change; `instance_extension` for per-project declarations and their propagation acts; `spec_governance_and_hygiene` for the standing hygiene of the spec corpus.
+Skills it runs: `skill_authoring`, `instance_extension`, `spec_governance_and_hygiene`.
 
-Checklists it executes: the landing discipline in `skill_authoring`'s own procedure (gate, registry, census, mirror, sync, recheck); the hygiene scan in `spec_governance_and_hygiene`'s `checklists.md`.
+Checklists it executes: the landing procedure in `skill_authoring`'s Procedure section; the hygiene scan and the rulings census in `spec_governance_and_hygiene`'s `checklists.md`, under those items' own names there.
 
-How its loop turns: no standing cadence; the loop is commission-driven. Inputs: commissions from the deployment's coordinating seat and defect reports routed by the owning programmes. Outputs: landings in this repo, syncs to the registered targets, and the closing full-registry audit per round, the registry and its audit as defined in `docs/repo-layout.md`.
+How its loop turns: the loop's flow stands in `docs/loop-flow.md`. Its cadence intent is commission-driven: a commission lands with its sync and its closing audit in the same act. Inputs: commissions and defect reports, recorded in this repo's plan files under `.plans/` and in the sync registry at `var/config/spec-sync.json`. Outputs: landings in this repo, syncs recorded in the target repos' histories, and the registry's audit reads.

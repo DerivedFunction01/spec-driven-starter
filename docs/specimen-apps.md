@@ -2,7 +2,7 @@
 
 A register of shipped, professionally built applications, kept by category, that anchor work needed a reference for: the critic's anchor legs, design intake's direction options, and any judgment of the form "what does a professional product do here." A specimen earns its row by being the served product itself — primary evidence for its observable mechanism, per the research family's tier rule; its self-reported outcomes are not evidence and are never cited from this register.
 
-Each row names the app, the surface class it anchors, and the families from `docs/ai-slop-critic-dossier.md` it is the reference for. A row is a pointer, not a verdict: the run renders or reads the specimen for the pattern in question, and a specimen that cannot be rendered in the run's environment anchors nothing in that run.
+Each row names the app, the surface class it anchors, and the families from `docs/records/ai-slop-critic-dossier.md` it is the reference for. A row is a pointer, not a verdict: the run renders or reads the specimen for the pattern in question, and a specimen that cannot be rendered in the run's environment anchors nothing in that run.
 
 ## Business and operations
 

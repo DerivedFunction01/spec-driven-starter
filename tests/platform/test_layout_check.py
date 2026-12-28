@@ -21,7 +21,7 @@ BASE = {"AGENTS.md", "docs/roles.md",
 def carriage(**over):
     base = {"skill_root": "skills", "skills": ["alpha_skill"],
             "files": [], "gate": False, "gate_catalog": [],
-            "instance_root": None}
+            "instance_root": None, "roles": True}
     base.update(over)
     return base
 
@@ -39,7 +39,8 @@ def test_flat_placement_convicts():
 
 
 def test_declared_own_skill_accounted():
-    paths = BASE | {"skills/own_thing/SKILL.md"}
+    paths = BASE | {"skills/own_thing/SKILL.md",
+                    "skills/own_thing/skill.yaml"}
     assert _lc.check_carriage(paths, carriage(
         own_skills=["skills/own_thing"]), CATALOG) == []
     findings = _lc.check_carriage(paths, carriage(), CATALOG)
@@ -52,7 +53,9 @@ def test_override_destination_honored():
              "elsewhere/alpha_skill/skill.yaml"}
     over = {"alpha_skill": "elsewhere/alpha_skill"}
     assert _lc.check_carriage(paths, carriage(
-        skill_dest_overrides=over), CATALOG) == []
+        skill_dest_overrides=over,
+        override_consumers={"alpha_skill": "the qa area"}),
+        CATALOG) == []
 
 
 def test_gate_and_instance_forms():
@@ -75,6 +78,51 @@ def test_roles_place_required_unless_waived():
     assert findings == ["roles-file: docs/roles.md missing"]
     assert _lc.check_carriage(paths, carriage(roles=False),
                                CATALOG) == []
+
+
+def test_uncatalogued_skill_is_a_finding():
+    findings = _lc.check_carriage(set(BASE), carriage(
+        skills=["alpha_skill", "ghost_skill"]), CATALOG)
+    assert findings == [
+        "carriage: skill ghost_skill is not in the catalog"]
+
+
+def test_own_skill_anatomy_checked():
+    paths = BASE | {"skills/own_thing/SKILL.md"}
+    findings = _lc.check_carriage(paths, carriage(
+        own_skills=["skills/own_thing"]), CATALOG)
+    assert findings == [
+        "skill-missing: own skill at skills/own_thing lacks skill.yaml"]
+    paths |= {"skills/own_thing/skill.yaml"}
+    assert _lc.check_carriage(paths, carriage(
+        own_skills=["skills/own_thing"]), CATALOG) == []
+
+
+def test_representation_sweep_and_exemption():
+    paths = BASE | {"docs/qa/persona-cases.md",
+                    "docs/LOOP-SPEC.md"}
+    findings = _lc.check_carriage(paths, carriage(), CATALOG)
+    assert "unaccounted-representation: docs/qa/persona-cases.md" \
+        in findings
+    assert "unaccounted-representation: docs/LOOP-SPEC.md" in findings
+    assert _lc.check_carriage(paths, carriage(
+        representation_exemptions=["docs/qa/persona-cases.md",
+                                   "docs/LOOP-SPEC.md"]), CATALOG) == []
+
+
+def test_override_without_consumer_is_a_finding():
+    over = {"alpha_skill": "elsewhere/alpha_skill"}
+    paths = {"AGENTS.md", "docs/roles.md",
+             "elsewhere/alpha_skill/SKILL.md",
+             "elsewhere/alpha_skill/skill.yaml"}
+    findings = _lc.check_carriage(paths, carriage(
+        skill_dest_overrides=over), CATALOG)
+    assert findings == [
+        "carriage: override for alpha_skill declares no consumer"]
+    assert _lc.check_carriage(paths, carriage(
+        skill_dest_overrides=over,
+        override_consumers={"alpha_skill": "the qa area"}),
+        CATALOG) == []
 
 
 def test_personas_place_only_when_declared():
