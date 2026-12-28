@@ -77,6 +77,16 @@ def test_roles_place_required_unless_waived():
                                CATALOG) == []
 
 
+def test_personas_place_only_when_declared():
+    assert _lc.check_carriage(set(BASE), carriage(), CATALOG) == []
+    findings = _lc.check_carriage(set(BASE), carriage(personas=True),
+                                  CATALOG)
+    assert findings == ["personas-file: docs/personas.md missing"]
+    paths = set(BASE) | {"docs/personas.md"}
+    assert _lc.check_carriage(paths, carriage(personas=True),
+                              CATALOG) == []
+
+
 def test_missing_root_and_doc():
     findings = _lc.check_carriage(set(), carriage(
         files=[{"source": "docs/x.md"}]), CATALOG)
