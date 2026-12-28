@@ -76,7 +76,7 @@ the rules, constraints, edge cases, and failure paths, and names its
 decisions. Nothing builds from a wish. A planning pass converts it: it
 works out the rules the outcome implies and ends in a **decision list**
 — the open questions, each owned by whoever has standing to answer it.
-The spec is adopted by a **dated ruling** on that list; only then does a
+The spec is adopted by a **ruling** on that list; only then does a
 build implement it. A provisional default offered during the pass is not
 a ruling, and silence is not one either. Unruled questions wait in the
 spec's register of open decisions, never settled by a builder's

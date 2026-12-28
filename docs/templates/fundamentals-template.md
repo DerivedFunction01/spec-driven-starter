@@ -39,7 +39,7 @@ only), and the file-size cap the gate enforces.>
 <The doctrine, in this project's words: a wish states an
 outcome without rules and nothing builds from one; a spec
 states rules, constraints, edge cases, and failure paths and
-is adopted by a dated ruling; a provisional default is not a
+is adopted by a ruling; a provisional default is not a
 ruling; undecided questions wait in the spec's register of
 open decisions. This section is never dropped in a generated
 fundamentals — it is how a later owner, coder or not, learns

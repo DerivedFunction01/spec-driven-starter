@@ -194,7 +194,8 @@ rules below bind only on a yes intake answer.
   rules; a spec states rules, constraints, edge cases, failure
   paths, and decisions. A wish becomes buildable
   only through a planning pass ending in a decision list, adopted
-  by a dated ruling; a provisional default is not a ruling.
+  by a ruling; the ruling's record carries its date, and no
+  document face states it. A provisional default is not a ruling.
   Undecided questions wait in the spec's register of open
   decisions, never in a builder's assumption.
 - **One interpreter.** All of a repo's automation executes under

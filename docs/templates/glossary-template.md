@@ -24,6 +24,7 @@ and cited by the spec. Copy this skeleton; one row per term.
 - The plain definition is written for the project's least
   technical reader; the technical name is exact and complete.
   Neither substitutes for the other.
-- When a term's meaning sharpens, the row is amended in place
-  and the amendment is dated in the project's spec record —
-  the glossary is a living file, not a founding document.
+- When a term's meaning sharpens, the row is amended in place;
+  the amendment's date and citation live in the change record,
+  never in the glossary — the glossary is a living file, not a
+  founding document.
