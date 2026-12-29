@@ -29,6 +29,7 @@ const DEFAULTS = {
   anchor_names: [],
   ignore: [],
   verb_surfaces: [],
+  value_parity: [],
 };
 
 function loadData(root) {
@@ -167,6 +168,57 @@ export function scan(root) {
       }
     }
   }
+  for (const parity of data.value_parity) {
+    const regFull = path.join(root, parity.register);
+    const regText = readTextSafe(regFull);
+    if (regText === null) {
+      findings.push(makeFinding({
+        rule: META.rule,
+        path: parity.register,
+        severity: "error",
+        category: "fail-closed",
+        detail: "declared parity register could not be read",
+      }));
+      continue;
+    }
+    const populated = new Set();
+    const rows = regText.trim().startsWith("[")
+      ? JSON.parse(regText)
+      : regText.split(/\r?\n/).filter((l) => l.trim()).map((l) => JSON.parse(l));
+    for (const row of rows) {
+      const v = row[parity.field];
+      if (v !== undefined && v !== null && v !== "") populated.add(String(v));
+    }
+    const valueRe = new RegExp(parity.pattern, "g");
+    const parityFiles = [
+      ...(parity.files || []).map((f) => path.join(root, f)),
+      ...(parity.roots || []).flatMap((r) => walkFiles(path.join(root, r), data.surface_extensions)),
+    ];
+    for (const full of parityFiles) {
+      const text = readTextSafe(full);
+      if (text === null) continue;
+      const fileLines = text.split(/\r?\n/);
+      const seen = new Set();
+      for (let i = 0; i < fileLines.length; i += 1) {
+        valueRe.lastIndex = 0;
+        let mm;
+        while ((mm = valueRe.exec(fileLines[i])) !== null) {
+          if (seen.has(mm[1])) continue;
+          seen.add(mm[1]);
+          if (!populated.has(mm[1])) {
+            findings.push(makeFinding({
+              rule: META.rule,
+              path: relPath(root, full),
+              line: i + 1,
+              severity: "error",
+              category: "unmatched-value",
+              detail: `value "${mm[1]}" is named on the dispatch surface and matches no row of ${parity.register} under field "${parity.field}"`,
+            }));
+          }
+        }
+      }
+    }
+  }
   return formatResult({
     name: META.name,
     population: { files: surfaceFiles.length, lines },
@@ -204,6 +256,24 @@ export function selfTest() {
     assert.equal(vres.errors, 1);
     assert.equal(vres.verdict, "FAIL");
     writeFile(dir, "payload.json", JSON.stringify({ run: "ledger.py status" }));
+    assert.equal(scan(dir).verdict, "PASS");
+    // Value parity: a filter value matching no register row is
+    // convicted; a populated value resolves.
+    writeFile(dir, "ledger.jsonl", "{\"finding_class\": \"drift\"}\n{\"finding_class\": \"form_mismatch\"}\n");
+    writeFile(dir, "payload.json", JSON.stringify({ priority: ["drift", "failing_invariant"] }));
+    writeFile(dir, "tools/gate/data/reference-resolution.json", JSON.stringify({
+      surface_files: ["payload.json"],
+      value_parity: [{
+        files: ["payload.json"],
+        pattern: "\"(failing_invariant|open_seam|drift|form_mismatch)\"",
+        register: "ledger.jsonl",
+        field: "finding_class",
+      }],
+    }));
+    const pres = scan(dir);
+    assert.equal(pres.errors, 1);
+    assert.equal(pres.verdict, "FAIL");
+    writeFile(dir, "payload.json", JSON.stringify({ priority: ["drift"] }));
     assert.equal(scan(dir).verdict, "PASS");
     return true;
   });

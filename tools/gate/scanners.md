@@ -203,6 +203,17 @@ form is the common case). A mandated verb with no definition
 in the tool's source is convicted at its mandate site; an
 unreadable declared tool fails closed.
 
+The same leg carries a third direction as value parity: a
+dispatch surface names filter values (a priority class list)
+that select from a register, and a value matching no row of
+that register selects nothing in silence. A target declares
+value parity in the same data file: the surface files or
+roots, a pattern whose first capture group is a filter value,
+the register file (JSON array or JSONL rows), and the field
+the values select by. A named value with no populated row
+under that field is convicted at its surface site; an
+unreadable declared register fails closed.
+
 Data (target-supplied, tools/gate/data/reference-resolution.json):
   { "surface_files": [],
     "surface_roots": [],
@@ -212,12 +223,39 @@ Data (target-supplied, tools/gate/data/reference-resolution.json):
     "anchor_pattern": "\\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\\b",
     "anchor_names": [],
     "ignore": [],
-    "verb_surfaces": [] }
+    "verb_surfaces": [],
+    "value_parity": [] }
 Defaults are as shown; a data file overrides any subset. A
 target with no data file declares no surface and the leg
 stands idle; a data file whose declared surface holds no
 files fails closed. Unreadable files in either population are
 skipped with a notice, never a crash.
+
+## register-population
+
+Scanner: register-population
+Rule: REGISTER-POPULATION
+
+Mechanism: a register's selection key is the field its
+consumers select by. A key populated on a minority of rows
+makes selection a partial mechanism in silence: consumers
+filter on a key most rows do not carry, and the unpopulated
+rows are unreachable by the selection that governs them. The
+scanner reads each declared register (a JSON array or JSONL
+rows) and convicts a declared key whose populated share of
+rows stands under its declared minimum (default: every row).
+The declaration is the schema's population duty made
+checkable: a register that lawfully stands partially
+populated declares its share and carries the selection
+behaviour over unpopulated rows on its own face, under the
+register contract in the governance skill.
+
+Data (target-supplied, tools/gate/data/register-population.json):
+  { "registers": [{ "file": "ledger.jsonl", "key": "owner",
+                    "min_share": 1 }] }
+A target with no data file declares no registers and the leg
+stands idle; a declared register that cannot be read or
+parsed fails closed.
 
 ## adapter-sniff
 

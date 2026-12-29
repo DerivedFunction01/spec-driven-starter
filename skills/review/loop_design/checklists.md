@@ -17,6 +17,7 @@ The checklist that runs on the design record's artifacts, never on answers about
 
 - The schema names every state, every transition, the identity permitted to move an item, and the evidence each transition requires, with closed vocabularies for state and outcome fields.
 - Every class carries a `work_mode` value beside its temporal mode, the two never conflated; a `parked` class names its debt figure, interest measure, and unparking rule (a class whose only interest measure is age names no debt), a `bounded` class its reopen triggers, a `discovery` class its cadence and per-pass artifact, an `augmentation` class its staleness date and its exclusion from exhaustion and saturation claims.
+- The schema names its selection keys, and each key's population duty stands declared: fully populated, or the populated share and the selection behaviour over unpopulated rows on the schema's face.
 - Judgment stands recorded in the schema: the adequacy ruling and its author, named in the schema's ruling field.
 
 ## Act 4: Dispatch discipline and sizing (recompute)
@@ -37,6 +38,7 @@ The checklist that runs on the design record's artifacts, never on answers about
 ## Act 7: Role separation (judgment)
 
 - The roster names producer, verifier, and chair as distinct identities and records their independence; each role's layer stands recorded beside its identity; the judge's rubric visibility stands decided on the roster.
+- The roster names each role's executed text, and the role's standing cadence and empty-queue act stand in that text; a role whose mandate stands only in config or skill text fails this item.
 - Judgment stands recorded in the roster: the independence ruling and its author, named in the roster's ruling field. A roster whose verifier is its producer fails the design entire.
 
 ## Act 8: Observability outputs (recompute)
