@@ -28,6 +28,7 @@ const DEFAULTS = {
   anchor_pattern: "\\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\\b",
   anchor_names: [],
   ignore: [],
+  verb_surfaces: [],
 };
 
 function loadData(root) {
@@ -122,6 +123,50 @@ export function scan(root) {
       }));
     }
   }
+  for (const surface of data.verb_surfaces) {
+    const toolFull = path.join(root, surface.tool);
+    const toolText = readTextSafe(toolFull);
+    if (toolText === null) {
+      findings.push(makeFinding({
+        rule: META.rule,
+        path: surface.tool,
+        severity: "error",
+        category: "fail-closed",
+        detail: "declared verb-surface tool could not be read",
+      }));
+      continue;
+    }
+    const defined = new Set();
+    const verbRe = new RegExp(surface.verb_pattern, "g");
+    let vm;
+    while ((vm = verbRe.exec(toolText)) !== null) defined.add(vm[1]);
+    const mandateRe = new RegExp(surface.mandate_pattern, "g");
+    const mandateFiles = [
+      ...(surface.files || []).map((f) => path.join(root, f)),
+      ...(surface.roots || []).flatMap((r) => walkFiles(path.join(root, r), data.surface_extensions)),
+    ];
+    for (const full of mandateFiles) {
+      const text = readTextSafe(full);
+      if (text === null) continue;
+      const fileLines = text.split(/\r?\n/);
+      for (let i = 0; i < fileLines.length; i += 1) {
+        mandateRe.lastIndex = 0;
+        let mm;
+        while ((mm = mandateRe.exec(fileLines[i])) !== null) {
+          if (!defined.has(mm[1])) {
+            findings.push(makeFinding({
+              rule: META.rule,
+              path: relPath(root, full),
+              line: i + 1,
+              severity: "error",
+              category: "unresolved-verb",
+              detail: `verb "${mm[1]}" is mandated for ${surface.tool}, whose source defines no such verb`,
+            }));
+          }
+        }
+      }
+    }
+  }
   return formatResult({
     name: META.name,
     population: { files: surfaceFiles.length, lines },
@@ -141,6 +186,24 @@ export function selfTest() {
     assert.equal(res.errors, 1);
     assert.equal(res.verdict, "FAIL");
     writeFile(dir, "docs/spec.md", "PRODUCER_STARVED and invoke_subagent both stand here.\n");
+    assert.equal(scan(dir).verdict, "PASS");
+    // Verb parity: a mandated verb the tool's source does not
+    // define is convicted; a defined one resolves.
+    writeFile(dir, "tools/ledger.py", "p.add_parser(\"append\")\np.add_parser(\"status\")\n");
+    writeFile(dir, "payload.json", JSON.stringify({ run: "ledger.py ready --owner x" }));
+    writeFile(dir, "tools/gate/data/reference-resolution.json", JSON.stringify({
+      surface_files: ["payload.json"],
+      verb_surfaces: [{
+        tool: "tools/ledger.py",
+        files: ["payload.json"],
+        mandate_pattern: "ledger\\.py (\\w+)",
+        verb_pattern: "add_parser\\(\"(\\w+)\"",
+      }],
+    }));
+    const vres = scan(dir);
+    assert.equal(vres.errors, 1);
+    assert.equal(vres.verdict, "FAIL");
+    writeFile(dir, "payload.json", JSON.stringify({ run: "ledger.py status" }));
     assert.equal(scan(dir).verdict, "PASS");
     return true;
   });

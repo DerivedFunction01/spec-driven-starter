@@ -191,6 +191,18 @@ by any document in the population resolves. The reverse
 direction (a document naming machinery no surface uses) is a
 census matter, not this leg's conviction.
 
+The same leg carries the code-ward direction as verb parity:
+a surface can mandate a CLI verb (`tool.py <verb>`) that the
+tool's own source does not define, and that reference dangles
+against code rather than docs. A target declares verb surfaces
+in the same data file: the tool, the files or roots whose
+mandates are read, a mandate pattern whose first capture group
+is the verb, and a verb pattern whose first capture group is
+a verb the tool's source defines (the argparse `add_parser`
+form is the common case). A mandated verb with no definition
+in the tool's source is convicted at its mandate site; an
+unreadable declared tool fails closed.
+
 Data (target-supplied, tools/gate/data/reference-resolution.json):
   { "surface_files": [],
     "surface_roots": [],
@@ -199,7 +211,8 @@ Data (target-supplied, tools/gate/data/reference-resolution.json):
     "doc_extensions": [".md", ".txt"],
     "anchor_pattern": "\\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\\b",
     "anchor_names": [],
-    "ignore": [] }
+    "ignore": [],
+    "verb_surfaces": [] }
 Defaults are as shown; a data file overrides any subset. A
 target with no data file declares no surface and the leg
 stands idle; a data file whose declared surface holds no
