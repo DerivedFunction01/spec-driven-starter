@@ -171,6 +171,41 @@ scope does not cross; the generic form scans the roots the
 target declares, defaulting to src/. The PROV-STAND-IN rule id
 and its provenance citation are the tracker's programme record.
 
+## reference-resolution
+
+Scanner: reference-resolution
+Rule: REFERENCE-RESOLUTION
+
+Mechanism: a programme's referencing surface (a payload, a
+schedule set) names anchors (machinery names, state names,
+capability identifiers) that its repo documents are supposed
+to carry. When the documents drop or rename an anchor and the
+surface keeps naming it, the reference dangles in silence:
+the surface dispatches against machinery no text stands
+behind. The scanner extracts the anchors a target declares
+(by pattern, and by an explicit name list for shapes a pattern
+cannot see) from the declared surface files and roots, and
+convicts every anchor the declared doc population does not
+carry, at the anchor's first surface site. An anchor carried
+by any document in the population resolves. The reverse
+direction (a document naming machinery no surface uses) is a
+census matter, not this leg's conviction.
+
+Data (target-supplied, tools/gate/data/reference-resolution.json):
+  { "surface_files": [],
+    "surface_roots": [],
+    "surface_extensions": [".json", ".md", ".txt"],
+    "doc_roots": ["docs"],
+    "doc_extensions": [".md", ".txt"],
+    "anchor_pattern": "\\b[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+\\b",
+    "anchor_names": [],
+    "ignore": [] }
+Defaults are as shown; a data file overrides any subset. A
+target with no data file declares no surface and the leg
+stands idle; a data file whose declared surface holds no
+files fails closed. Unreadable files in either population are
+skipped with a notice, never a crash.
+
 ## adapter-sniff
 
 Scanner: adapter-sniff
