@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
+  readBytesSafe,
   readJsonSafe,
   relPath,
   runScannerCli,
@@ -37,7 +38,8 @@ function loadData(root) {
 }
 
 function measureObj(full) {
-  const raw = fs.readFileSync(full);
+  const raw = readBytesSafe(full);
+  if (raw === null) return null;
   const text = raw.toString("utf8");
   let vertices = 0;
   let faces = 0;
@@ -130,6 +132,16 @@ export function scan(root) {
   };
   for (const { full, rel } of files) {
     const st = measureObj(full);
+    if (st === null) {
+      findings.push(makeFinding({
+        rule: META.rule,
+        path: rel,
+        severity: "notice",
+        category: "unreadable-skipped",
+        detail: "file could not be read; skipped",
+      }));
+      continue;
+    }
     const lod = classifyLod(rel, st.headerMeta);
     // Stub ban, at every class and level.
     if (st.vertices === 8 && st.faces <= 12) {

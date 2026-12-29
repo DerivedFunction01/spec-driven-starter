@@ -32,9 +32,14 @@ export function walkFiles(base, suffixes = null) {
   if (!fs.existsSync(base)) return [];
   const out = [];
   function visit(dir) {
-    const entries = fs
-      .readdirSync(dir, { withFileTypes: true })
-      .sort((a, b) => a.name.localeCompare(b.name));
+    let entries;
+    try {
+      entries = fs
+        .readdirSync(dir, { withFileTypes: true })
+        .sort((a, b) => a.name.localeCompare(b.name));
+    } catch {
+      return;
+    }
     for (const ent of entries) {
       if (SKIP_DIRS.has(ent.name)) continue;
       const full = path.join(dir, ent.name);
@@ -49,6 +54,25 @@ export function walkFiles(base, suffixes = null) {
   }
   visit(base);
   return out;
+}
+
+// A walked file that cannot be read (permissions, a race
+// with a writer) reads as null, never as a thrown error:
+// the calling scanner skips it with a notice.
+export function readTextSafe(full) {
+  try {
+    return fs.readFileSync(full, "utf8");
+  } catch {
+    return null;
+  }
+}
+
+export function readBytesSafe(full) {
+  try {
+    return fs.readFileSync(full);
+  } catch {
+    return null;
+  }
 }
 
 // Tracked files when the target is a git tree; the walk is the

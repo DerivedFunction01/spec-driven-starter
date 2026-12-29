@@ -9,6 +9,7 @@ import {
   formatResult,
   makeFinding,
   readJsonSafe,
+  readTextSafe,
   relPath,
   runScannerCli,
   walkFiles,
@@ -104,7 +105,18 @@ export function scan(root) {
     }
     for (const full of files) {
       filesScanned += 1;
-      const clean = stripCommentsKeepOffsets(fs.readFileSync(full, "utf8"));
+      const raw = readTextSafe(full);
+      if (raw === null) {
+        findings.push(makeFinding({
+          rule: META.rule,
+          path: relPath(root, full),
+          severity: "notice",
+          category: "unreadable-skipped",
+          detail: "file could not be read; skipped",
+        }));
+        continue;
+      }
+      const clean = stripCommentsKeepOffsets(raw);
       for (const p of banned) {
         p.re.lastIndex = 0;
         let m;

@@ -8,6 +8,7 @@ import {
   formatResult,
   makeFinding,
   readJsonSafe,
+  readTextSafe,
   relPath,
   runScannerCli,
   walkFiles,
@@ -57,7 +58,18 @@ export function scan(root) {
   let lines = 0;
   if (re) {
     for (const full of files) {
-      const text = fs.readFileSync(full, "utf8").split(/\r?\n/);
+      const rawText = readTextSafe(full);
+      if (rawText === null) {
+        findings.push(makeFinding({
+          rule: META.rule,
+          path: relPath(root, full),
+          severity: "notice",
+          category: "unreadable-skipped",
+          detail: "file could not be read; skipped",
+        }));
+        continue;
+      }
+      const text = rawText.split(/\r?\n/);
       for (let i = 0; i < text.length; i += 1) {
         lines += 1;
         if (re.test(text[i])) {

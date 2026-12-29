@@ -9,6 +9,7 @@ import {
   formatResult,
   makeFinding,
   readJsonSafe,
+  readTextSafe,
   relPath,
   runScannerCli,
   walkFiles,
@@ -234,11 +235,22 @@ export function scan(root) {
   for (const file of files) {
     const rel = relPath(root, file);
     const ext = path.extname(file).toLowerCase();
+    const rawText = readTextSafe(file);
+    if (rawText === null) {
+      findings.push(makeFinding({
+        rule: META.rule,
+        path: rel,
+        severity: "notice",
+        category: "unreadable-skipped",
+        detail: "file could not be read; skipped",
+      }));
+      continue;
+    }
     if (ext === ".json") {
       try {
-        scanJsonValue(JSON.parse(fs.readFileSync(file, "utf8")), rel, cfg, hits);
+        scanJsonValue(JSON.parse(rawText), rel, cfg, hits);
       } catch {
-        const rawLines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+        const rawLines = rawText.split(/\r?\n/);
         for (let i = 0; i < rawLines.length; i++) {
           for (const b of BANNED_CHARS) {
             if (rawLines[i].includes(b.ch)) {
@@ -254,7 +266,7 @@ export function scan(root) {
       continue;
     }
 
-    const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+    const lines = rawText.split(/\r?\n/);
     let inBlockComment = false;
     let inHtmlComment = false;
     for (let i = 0; i < lines.length; i++) {
