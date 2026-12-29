@@ -257,6 +257,47 @@ A target with no data file declares no registers and the leg
 stands idle; a declared register that cannot be read or
 parsed fails closed.
 
+## test-live-seams
+
+Scanner: test-live-seams
+Rule: TEST-LIVE-SEAMS
+
+Mechanism: tests run offline and isolated, on fakes: no real
+sleeps, no live servers, no socket connects, no network
+calls. A live seam inside a test source makes the suite's
+verdict depend on timing, ports, and the network, and the
+failure surfaces as flakiness rather than as a named defect.
+The scanner reads the repo's test sources (files named as
+tests: a test_ prefix, a _test or .test or .spec suffix, or
+conftest.py, anywhere in the tree outside the gate's own
+tree, runtime state, and any served directory) and convicts
+each hit of four classes: real-sleep (a sleep call in a
+Python test), live-server (a live HTTP server class, its
+serve call, or a server factory), socket-connect (a socket
+construction, a connection factory, or a connect call in a
+file that works with sockets), and network-call (a urlopen
+or fetch call). Helper files a suite invokes as tools are
+not test sources by name and stand outside the population;
+a suite that keeps test logic in a helper-named file
+declares it in the data file's extra_files. Live-requiring
+tests belong to a named tooling layer: a directory named
+served is that layer's home and stands outside the
+population.
+
+Data (target-supplied, tools/gate/data/test-live-seams.json):
+  { "allow": [{ "file": "tests/test_x.py",
+                "class": "real-sleep", "count": 2 }],
+    "extra_files": [] }
+An allowance names the exact number of hits of one class
+that stand in one file today (a specimen string a scanner
+test feeds its subject is the standing case). Hits beyond
+the count convict individually. The register is shrink-only:
+an allowance whose file's hits fall below its count, or
+whose file carries none, convicts as a stale allowance, so
+the count only ever moves down. A target with no data file
+declares no allowances. An unreadable test source is
+skipped with a notice, never a crash.
+
 ## adapter-sniff
 
 Scanner: adapter-sniff
