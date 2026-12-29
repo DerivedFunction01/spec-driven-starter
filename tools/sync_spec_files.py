@@ -122,8 +122,27 @@ def expand_targets(registry: dict):
                     continue
                 seen.add((source, source))
                 files.append({"source": source, "dest": source})
+        for decl in target.get("content_substitutions", []):
+            matched = False
+            for entry in files:
+                if entry["dest"] == decl["file"]:
+                    entry["substitutions"] = decl["replacements"]
+                    matched = True
+            if not matched:
+                problems.append(
+                    f"substitution-unmatched "
+                    f"{target['name']}:{decl['file']}")
         targets.append({**target, "files": files})
     return targets, problems
+
+
+def apply_substitutions(data: bytes, entry: dict) -> bytes:
+    """The bytes a target's copy of a file is expected to
+    carry: canonical bytes with the entry's declared
+    substitutions (literal pairs) applied in order."""
+    for pair in entry.get("substitutions", []):
+        data = data.replace(pair[0].encode(), pair[1].encode())
+    return data
 
 
 def pairs(registry: dict):
@@ -585,7 +604,8 @@ def main(argv: list[str]) -> int:
                     entry.get("marker", ""))
                 at_risk = state not in ("ok", "missing-markers")
             else:
-                at_risk = dest.read_bytes() != source.read_bytes()
+                at_risk = dest.read_bytes() != apply_substitutions(
+                    source.read_bytes(), entry)
             if at_risk:
                 problems.append(f"target-dirty {name}:{dest_rel}")
                 refused.add(tname)
@@ -620,7 +640,8 @@ def main(argv: list[str]) -> int:
             continue
         if not dest.is_file():
             state = "missing-dest"
-        elif source.read_bytes() == dest.read_bytes():
+        elif apply_substitutions(source.read_bytes(), entry) \
+                == dest.read_bytes():
             ok_count += 1
             continue
         else:
@@ -629,7 +650,8 @@ def main(argv: list[str]) -> int:
             continue
         if apply_mode:
             dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, dest)
+            dest.write_bytes(apply_substitutions(
+                source.read_bytes(), entry))
             changed += 1
             print(f"synced {label} (was {state})")
         else:
