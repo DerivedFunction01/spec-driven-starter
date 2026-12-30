@@ -17,16 +17,16 @@ Precedence: a unit naming both a measure and a clearance takes the gate class. A
 
 Declared age bound for this corpus: one census cycle. A ruling read prose-only at one census and still prose-only at the next stands past the bound and stands as a finding until it gains a mechanism or a retirement ruling retires it. Standing recurrence: owner, the spec seat; trigger, any landing that edits `docs/supervision-rules.md` recomputes this census in the same act, and every phase close recomputes it regardless; record home, this file, updated in place per cycle.
 
-Cycle: fourth census. The fourth recompute, fired by the landing that added the Performance measures section and folded the starvation prices into the balance section's seam clauses, re-enumerated the whole corpus against the third census's basis: every prior section's unit count reconciles to its rows (the seam-clause fold-ins amend units in place and change no count), and the single delta is the added section, carried as Performance measures #1-7 (three measure-carrying, one gate-carrying, three prose-only). The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units enter at this census and stand inside their first cycle; the balance section's five stand at their second.
+Cycle: fifth census. The fifth recompute, fired by the landing that added the removed-behavior tests rule to the Code and documentation patterns section, re-enumerated the whole corpus against the fourth census's basis: every prior section's unit count reconciles to its rows, and the single delta is the added unit, carried as Code and documentation patterns #8 (gate-carrying), renumbering that section's later units by one. The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their second cycle; the balance section's five stand at their third.
 
 ## Counts
 
 | Measure | Count |
 | --- | --- |
 | Sections | 21 |
-| Rulings | 159 |
+| Rulings | 160 |
 | Measure-carrying | 68 |
-| Gate-carrying | 41 |
+| Gate-carrying | 42 |
 | Prose-only | 50 |
 | Sum check: 68 + 41 + 50 = 159 | 159 |
 
@@ -188,11 +188,12 @@ Cycle: fourth census. The fourth recompute, fired by the landing that added the 
 | Code and documentation patterns | 5 | Every package README carries its three sections | prose-only | the repository's paths | none |
 | Code and documentation patterns | 6 | Comments and docstrings default to none | gate-carrying | the bindings layer (cap values) | the prose-length scanner |
 | Code and documentation patterns | 7 | Fixture discipline: offline, deterministic, fast | measure-carrying | the test's own stated premises | the determinism proof: repeated parallel runs |
-| Code and documentation patterns | 8 | Captured material generalizes at capture | prose-only | the deployment's untracked overlay | none |
-| Code and documentation patterns | 9 | One canonical synthetic fixture persona | prose-only | the persona | none |
-| Code and documentation patterns | 10 | Tracked surfaces are register-required | gate-carrying | the tracked register | the register scanner, in both directions |
-| Code and documentation patterns | 11 | Scheduler job registration is declarative and commit-free | gate-carrying | the tracked jobs enumeration | the register gate |
-| Code and documentation patterns | 12 | Test-tree mirroring | prose-only | the source tree | none |
+| Code and documentation patterns | 8 | Removed behavior takes its tests with it; absence is proven once at the removal's gate | gate-carrying | this section | the removal's gate, on the removal's own evidence |
+| Code and documentation patterns | 9 | Captured material generalizes at capture | prose-only | the deployment's untracked overlay | none |
+| Code and documentation patterns | 10 | One canonical synthetic fixture persona | prose-only | the persona | none |
+| Code and documentation patterns | 11 | Tracked surfaces are register-required | gate-carrying | the tracked register | the register scanner, in both directions |
+| Code and documentation patterns | 12 | Scheduler job registration is declarative and commit-free | gate-carrying | the tracked jobs enumeration | the register gate |
+| Code and documentation patterns | 13 | Test-tree mirroring | prose-only | the source tree | none |
 
 ## Prose-only findings, standing as follow-ons
 
@@ -237,6 +238,6 @@ One follow-on entry carries the first census's prose-only set. Owner: the spec s
 - Auto-rules #4: A performance clearance is served as information
 - Code and documentation patterns #1: No backward-compatibility shims, no barrel re-exports
 - Code and documentation patterns #5: Every package README carries its three sections
-- Code and documentation patterns #8: Captured material generalizes at capture
-- Code and documentation patterns #9: One canonical synthetic fixture persona
-- Code and documentation patterns #12: Test-tree mirroring
+- Code and documentation patterns #9: Captured material generalizes at capture
+- Code and documentation patterns #10: One canonical synthetic fixture persona
+- Code and documentation patterns #13: Test-tree mirroring
