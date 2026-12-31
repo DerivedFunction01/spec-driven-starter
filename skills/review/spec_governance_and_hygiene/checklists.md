@@ -24,7 +24,7 @@ The draft-residue scan that runs with the constant parity scan, the census rotat
 ## Rulings census (per cycle, answered from the rulings-census record at close)
 
 - Enumeration recomputed from the corpus text: the section count and the ruling count read from the corpus's own headings and blocks at this cycle, one census row per ruling, and no ruling carried into the record from a prior cycle's list.
-- Classification complete: every row carries one class from the closed set (measure-carrying, gate-carrying, prose-only), its basis pointer, and its mechanism home; a row missing any of the three stands unclassified, and a census with an unclassified row does not stand.
+- Classification complete: every row carries one class from the closed set (measure-carrying, gate-carrying, prose-only), its basis pointer, its mechanism home, and its apparatus (general, or the apparatus named); a row missing any of the four stands unclassified, and a census with an unclassified row does not stand.
 - Both-carrying rulings take the gate class: a ruling naming a measure and a clearance stands gate-carrying, never split across classes and never counted twice.
 - Counts sum: the class counts recomputed from the record's rows sum to the ruling count; a census whose counts do not sum stands as a finding against itself.
 - Prose-only findings carried as follow-ons: every prose-only ruling past the declared age bound stands in the record as a follow-on carrying a named owner, its record home, and its trigger; a prose-only ruling past the bound with no follow-on standing is a census gap.
