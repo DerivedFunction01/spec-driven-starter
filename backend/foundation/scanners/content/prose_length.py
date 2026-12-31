@@ -1,8 +1,7 @@
 """Prose-length scanner: docstring and comment caps.
-
-Python docstrings cap at 4 (module) / 3 (def), comment blocks
-at 3; script (TS/JS) blocks cap at 4 (file head) / 3, comment
-runs at 3 — tests tighter throughout. EXEMPT: CLI docstrings.
+Python docstrings cap at 4 (module) / 3 (def), comment blocks at 3;
+script blocks cap at 4 (head) / 3, runs at 3; tests tighter. Every
+over-cap block convicts: no baseline, no register. EXEMPT: CLI docstrings.
 """
 
 from __future__ import annotations

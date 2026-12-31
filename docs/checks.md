@@ -88,7 +88,7 @@ list, it reports nothing.
 | settings_seam | no environment access outside `backend/foundation/settings.py` (one named harness exemption: the denylist scanner) |
 | literal | no SSN-shaped, credential-shaped, or token-shaped literals in tracked content |
 | legacy_shims | no backward-compatibility wording in code or comments, no banned identifier parts, no bare CamelCase alias bindings |
-| prose_length | docstring caps (module 4, def/class 3; tests 3/2) and comment-block caps |
+| prose_length | docstring caps (module 4, def/class 3; tests 3/2) and comment-block caps; every over-cap block is a finding — the scanner carries no baseline or register, and a port that records a finding and passes it at that face has changed the contract, not implemented it |
 | clean_exit | no process exits in the library tiers; entry points and `__main__` guards excepted |
 | tracking | no tracked files under `var/` (git ls-files; degrades to a notice without git) |
 | tests_tracked_only | test strings reference no `var/` or frozen-snapshot paths |
