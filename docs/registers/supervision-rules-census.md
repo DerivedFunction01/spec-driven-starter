@@ -19,19 +19,19 @@ Precedence: a unit naming both a measure and a clearance takes the gate class. A
 
 Declared age bound for this corpus: one census cycle. A ruling read prose-only at one census and still prose-only at the next stands past the bound and stands as a finding until it gains a mechanism or a retirement ruling retires it. Standing recurrence: owner, the spec seat; trigger, any landing that edits `docs/supervision-rules.md` recomputes this census in the same act, and every phase close recomputes it regardless; record home, this file, updated in place per cycle.
 
-Cycle: seventh census. The seventh recompute, fired by the landing that generalized the corpus's vacuous-binding declaration in the front matter, declared the wholly-bound sections' apparatus at their heads, and added the applicability axis to this register, re-enumerated the whole corpus against the sixth census's basis: every section's unit count and mechanism classes reconcile to the sixth census entire (163 rulings, 68 measure / 44 gate / 51 prose-only), and the delta is the axis itself, classified row by row: 111 general, 52 apparatus-bound (venue fleet 19, standing loops 11, measured search 7, auto-rule engine 7, handler registry 2, and one each of selection over a population, experiment series, job runner, job scheduler, compiled pattern evaluation, sentence-scoped text evaluation). The bound share is now recomputable from these rows at every cycle. The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their fourth cycle; the balance section's five stand at their fifth; Code and documentation patterns #16 stands at its second.
+Cycle: eighth census. The eighth recompute, fired by the landing that added the findings-cure unit to the Gates section (a scanner or guard finding blocks and is cured at detection; no register form passes a finding at a recorded face), re-enumerated the whole corpus against the seventh census's basis: every prior section's unit count and mechanism classes reconcile to the seventh census entire, the seventh census's applicability axis stands as classified (112 general, 52 apparatus-bound), and the delta is the one added unit, Gates #11, gate-carrying and general. The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their fifth cycle; the balance section's five stand at their sixth; Code and documentation patterns #16 stands at its third.
 
 ## Counts
 
 | Measure | Count |
 | --- | --- |
 | Sections | 21 |
-| Rulings | 163 |
+| Rulings | 164 |
 | Measure-carrying | 68 |
-| Gate-carrying | 44 |
+| Gate-carrying | 45 |
 | Prose-only | 51 |
-| Sum check: 68 + 44 + 51 = 163 | 163 |
-| General (applicability axis) | 111 |
+| Sum check: 68 + 45 + 51 = 164 | 164 |
+| General (applicability axis) | 112 |
 | Apparatus-bound | 52 |
 | of which: venue fleet | 19 |
 | of which: standing loops | 11 |
@@ -151,6 +151,7 @@ Cycle: seventh census. The seventh recompute, fired by the landing that generali
 | Gates | 8 | A gate job runs its scoped check once | gate-carrying | the fire's record | the fire's verdict (single run or re-proof) | general |
 | Gates | 9 | Fires dispatch only over authorized routes | gate-carrying | the runner's authorized routes | manifest validation and the fire's outcome class | job runner |
 | Gates | 10 | The disciplines bind in planless forms | prose-only | the planless form's own instruments | none | general |
+| Gates | 11 | Findings cured at detection, never registered as debt | gate-carrying | the gate's scanner and guard data contracts | the gate catalog's register contract (tools/gate/scanners.md) | general |
 | Venue use | 1 | Sessions are shared computers, not queues | measure-carrying | measured headroom (cores, memory) | the draw's sizing at placement | venue fleet |
 | Venue use | 2 | Reduced-tier work states its justification | prose-only | the point of choice | none | venue fleet |
 | Venue use | 3 | A venue's finite capacities are declared in its definition | prose-only | the venue definition | none (preflight, unit 8, by pointer) | venue fleet |

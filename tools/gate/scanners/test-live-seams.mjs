@@ -55,11 +55,11 @@ function skipped(rel) {
 
 function loadData(root) {
   const p = path.join(root, "tools", "gate", "data", `${META.name}.json`);
-  if (!fs.existsSync(p)) return { data: { allow: [], extra_files: [] }, badData: null };
+  if (!fs.existsSync(p)) return { data: { extra_files: [] }, badData: null };
   const parsed = readJsonSafe(p);
-  if (!parsed.ok) return { data: { allow: [], extra_files: [] }, badData: parsed.error };
+  if (!parsed.ok) return { data: { extra_files: [] }, badData: parsed.error };
   return {
-    data: { allow: [], extra_files: [], ...parsed.data },
+    data: { extra_files: [], ...parsed.data },
     badData: null,
   };
 }
@@ -116,39 +116,17 @@ export function scan(root) {
       });
     }
   }
-  const allowances = new Map();
-  for (const a of data.allow || []) {
-    allowances.set(`${a.file}${a.class}`, a);
-  }
   for (const [key, lineNos] of hits) {
     const cut = key.lastIndexOf("");
     const rel = key.slice(0, cut);
     const clsName = key.slice(cut + 1);
-    const allowance = allowances.get(key);
-    const allowed = allowance ? allowance.count : 0;
-    lineNos.forEach((lineNo, i) => {
-      if (i < allowed) return;
+    lineNos.forEach((lineNo) => {
       findings.push(makeFinding({
         rule: META.rule, path: rel, line: lineNo, severity: "error",
         category: clsName,
-        detail: `live seam (${clsName}) in a test source; tests run offline on fakes, live seams belong to a named tooling layer or a declared allowance`,
+        detail: `live seam (${clsName}) in a test source; tests run offline on fakes, live seams belong to a named tooling layer`,
       }));
     });
-    if (allowance && lineNos.length < allowance.count) {
-      findings.push(makeFinding({
-        rule: META.rule, path: rel, severity: "error",
-        category: "stale-allowance",
-        detail: `allowance declares ${allowance.count} ${clsName} hit(s) but ${lineNos.length} stand; the register is shrink-only, lower the count`,
-      }));
-    }
-    allowances.delete(key);
-  }
-  for (const [key, a] of allowances) {
-    findings.push(makeFinding({
-      rule: META.rule, path: a.file, severity: "error",
-      category: "stale-allowance",
-      detail: `allowance declares ${a.count} ${a.class} hit(s) but none stand; the register is shrink-only, remove the entry`,
-    }));
   }
   return formatResult({
     name: META.name,
@@ -163,23 +141,17 @@ export function selfTest() {
     let res = scan(dir);
     assert.equal(res.verdict, "FAIL");
     assert.equal(res.errors, 1);
-    writeFile(dir, "tools/gate/data/test-live-seams.json", JSON.stringify({
-      allow: [{ file: "tests/test_demo.py", class: "real-sleep", count: 1 }],
-    }));
-    assert.equal(scan(dir).verdict, "PASS");
-    writeFile(dir, "tools/gate/data/test-live-seams.json", JSON.stringify({
-      allow: [{ file: "tests/test_demo.py", class: "real-sleep", count: 2 }],
-    }));
-    res = scan(dir);
-    assert.equal(res.verdict, "FAIL");
-    assert.ok(res.findings.some((f) => f.category === "stale-allowance"));
     writeFile(dir, "tests/helper.py", "import time\ntime.sleep(1)\n");
     writeFile(dir, "tests/served/test_live.py",
       "from http.server import ThreadingHTTPServer\n");
+    assert.equal(scan(dir).verdict, "FAIL");
+    assert.equal(scan(dir).errors, 1);
     writeFile(dir, "tools/gate/data/test-live-seams.json", JSON.stringify({
-      allow: [{ file: "tests/test_demo.py", class: "real-sleep", count: 1 }],
+      extra_files: ["tests/helper.py"],
     }));
-    assert.equal(scan(dir).verdict, "PASS");
+    res = scan(dir);
+    assert.equal(res.verdict, "FAIL");
+    assert.equal(res.errors, 2);
     return true;
   });
 }

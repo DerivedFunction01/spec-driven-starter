@@ -1,1 +1,1 @@
-{"allow":[{"class":"real-sleep","count":2,"file":"tests/platform/test_supervision.py"},{"class":"socket-connect","count":1,"file":"tests/platform/test_supervision.py"},{"class":"network-call","count":2,"file":"tests/platform/test_supervision.py"},{"class":"live-server","count":2,"file":"tests/scanners/runtime/test_scanner_security_baseline.py"},{"class":"network-call","count":2,"file":"flavors/webapp/files/apps/web/src/server.test.ts"}],"extra_files":[]}
+{"extra_files":[]}

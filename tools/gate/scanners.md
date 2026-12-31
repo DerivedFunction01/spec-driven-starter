@@ -5,6 +5,20 @@ per scanner: its mechanism, its target-supplied data contract, and,
 for scanners lifted or adapted from a programme gate, the adaptation
 statement (what the generic form keeps, what it drops as domain).
 
+## The register contract
+
+The corpus states the rule (docs/supervision-rules.md,
+Gates: findings are cured at detection, never carried
+as debt). Its consequence for target-supplied data is
+the contract every scanner below stands under: a data
+file declares population, vocabulary, and form, and no
+data file records a measured instance of a convicted
+class and passes it at that face. Exact-count
+allowances and shrink-only baselines are the retired
+forms of that defect; a scanner whose data contract
+carries one is defective in form, and the cure retires
+the form rather than lowering the face.
+
 ## asset-detail
 
 Scanner: asset-detail
@@ -285,18 +299,15 @@ served is that layer's home and stands outside the
 population.
 
 Data (target-supplied, tools/gate/data/test-live-seams.json):
-  { "allow": [{ "file": "tests/test_x.py",
-                "class": "real-sleep", "count": 2 }],
-    "extra_files": [] }
-An allowance names the exact number of hits of one class
-that stand in one file today (a specimen string a scanner
-test feeds its subject is the standing case). Hits beyond
-the count convict individually. The register is shrink-only:
-an allowance whose file's hits fall below its count, or
-whose file carries none, convicts as a stale allowance, so
-the count only ever moves down. A target with no data file
-declares no allowances. An unreadable test source is
-skipped with a notice, never a crash.
+  { "extra_files": [] }
+The data file declares population only, under the
+register contract above: every hit in the population
+convicts individually, and no allowance form stands. A
+specimen string a scanner test feeds its subject is
+carried as data the test reads, outside the population.
+A target with no data file declares no extra files. An
+unreadable test source is skipped with a notice, never
+a crash.
 
 ## adapter-sniff
 
