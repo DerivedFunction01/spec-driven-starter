@@ -2,9 +2,10 @@
 
 This reference distills domain-agnostic engineering patterns supporting the `adversarial_challenger` hard gates.
 
-## 1. Why Single Metrics Decay (Goodhart's Law and Campbell's Law)
+## 1. Why Single Metrics Decay (Goodhart's Law and the Indicator-Corruption Law)
 
 - Goodhart's Law (generalized by Marilyn Strathern): "When a measure becomes a target, it ceases to be a good measure."
+- The indicator-corruption law, its social-indicator form: the more a quantitative indicator is used for decision-making, the more it is subject to corruption pressures, and the more it distorts and corrupts the very process it is intended to monitor.
 - Applied to automated review and spec correction loops: optimizing for raw closure counts (`closures > arrivals`) produces rational but destructive gaming behaviors:
   - **Low-hanging-fruit prioritization (trivia bias):** picking P3 wording or echo fixes to boost closure counts while P0/P1 structural blockers and missing-field seams age.
   - **Severity downgrading:** lowering critical/blocker labels to clear headline counts.
