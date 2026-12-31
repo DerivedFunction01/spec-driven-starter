@@ -39,6 +39,7 @@ The checklist that runs on the design record's artifacts, never on answers about
 
 - The roster names producer, verifier, and chair as distinct identities and records their independence; each role's layer stands recorded beside its identity; the judge's rubric visibility stands decided on the roster.
 - The roster names each role's executed text, and the role's standing cadence and empty-queue act stand in that text; a role whose mandate stands only in config or skill text fails this item.
+- A delivery carrying a role roster stands priced against this roster: every delivered role stands in the roster, every roster role stands delivered or named as not delivered; an undeclared delivered role fails this item and stands on the handoff's face as a defect.
 - Judgment stands recorded in the roster: the independence ruling and its author, named in the roster's ruling field. A roster whose verifier is its producer fails the design entire.
 
 ## Act 8: Observability outputs (recompute)

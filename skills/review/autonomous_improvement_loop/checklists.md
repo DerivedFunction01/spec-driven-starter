@@ -21,6 +21,7 @@ The loop's working checklists, under the governing rules in `SKILL.md`. The rule
 - Executed evidence stands reproducible on the record: the invocation, its exit status, and its assertion or case counts, read from the executed output rather than from a summary of it.
 - A check that could not be executed stands recorded unexercised with its blocker named; no prose assurance stands in its place, and no adoption or closure rests on it.
 - The verifier is not the producer, works in an isolated context on raw artifacts alone, and the record shows both identities; a verification whose independence the record cannot show is void.
+- No closure evidence is the loop's own verifier's verdict over its own builders' rows, in a round record or in a plan: a plan scheduling a self-verdict rollup as an act, opening or otherwise, fails this item; projected closures stand on an independent verifier or the receiving side's recompute.
 - Adoption evidence is not the amendment's justifying metric alone: the record carries at least one independent measure beside it, and any divergence between the measures stands recorded as a finding, not averaged away.
 - External evidence carries its source class and pointer under `gap-spec.md`, and a researched bar stands priced against an internal specimen before it binds; an unpriced external bar stands recorded as a candidate, never as the round's bar.
 - The rule and checklist versions in force stand fingerprinted on the round record beside the baseline reference and content hash, the fingerprint read from the round's telemetry record, so every outcome attributes to the generation that produced it.
@@ -37,6 +38,7 @@ The loop's working checklists, under the governing rules in `SKILL.md`. The rule
 - Lineage stands resolved by trigger and target, not by wording or content hash: a proposal whose trigger and target match a prior entry carries that entry as its lineage, and a reworded re-proposal without lineage fails this item.
 - The failure memory stands cited in the proposal: the prior attempts on the amendment's target and class stand read, their failure cases stand answered by the proposal's basis, or the entry records that no prior attempt stands.
 - The champion/challenger comparison stands executed: the amended rule ran as challenger against the incumbent on the identical regression set under the same judge, with no degradation on any critical slice and an improvement meeting the declared adoption threshold; a difference under the threshold stands recorded as no-change.
+- A strictness amendment states its convicted standing population on the entry: the count the amended check draws against the standing tree or register it binds, computed by running it; an unstated count fails this item.
 - The whole accumulated regression set stands replayed by the independent verifier, every historical triggering case in it, not only the case that triggered this amendment.
 - Adoption staging stands answered where the amendment's blast radius reaches the declared pilot bound: shadow first, then a canary slice, then full adoption, with the entry and exit criteria for each stage fixed in writing before the shadow stage began.
 - The cannot-undo list stands recorded with the adoption: the effects the amendment's generation may produce that a revert cannot reverse, named before adoption rather than discovered at revert.
@@ -45,6 +47,7 @@ The loop's working checklists, under the governing rules in `SKILL.md`. The rule
 ## Promotion
 
 - The candidate entered through an atomic `ready_for_audit` handoff: artifact manifest, content checksums, parent baseline reference, and passing automated gate summary, each present and read from the artifacts rather than from the producer's account.
+- The handoff states the candidate's gate state on its face: a blocking state stands as a defect with its count and composition by leg or class; a blocking figure standing as one line among verified checks, or a component omitted from the composition, fails this item.
 - Every required specialist audited in an isolated context on raw artifacts and rendered or executed surfaces alone, and each specialist's verdict stands on its own record; a panel collapsed into a single summary pass fails this item.
 - The wave verdict stands recorded as a value from the closed set (`promoted`, `reopened`); a candidate with any blocking finding at a declared blocking severity stands reopened, with every finding routed to `correction_loop` as a tracked row.
 - The checkpoint records its provenance in full: proposer, evidence, verifier identities, the named accountable owner who answers for the adoption, and the exact before and after of what was promoted.
