@@ -17,18 +17,18 @@ Precedence: a unit naming both a measure and a clearance takes the gate class. A
 
 Declared age bound for this corpus: one census cycle. A ruling read prose-only at one census and still prose-only at the next stands past the bound and stands as a finding until it gains a mechanism or a retirement ruling retires it. Standing recurrence: owner, the spec seat; trigger, any landing that edits `docs/supervision-rules.md` recomputes this census in the same act, and every phase close recomputes it regardless; record home, this file, updated in place per cycle.
 
-Cycle: fifth census. The fifth recompute, fired by the landing that added the removed-behavior tests rule to the Code and documentation patterns section, re-enumerated the whole corpus against the fourth census's basis: every prior section's unit count reconciles to its rows, and the single delta is the added unit, carried as Code and documentation patterns #8 (gate-carrying), renumbering that section's later units by one. The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their second cycle; the balance section's five stand at their third.
+Cycle: sixth census. The sixth recompute, fired by the landing that added the three compiled-evaluation rules to the Code and documentation patterns section (status enforcement on executable records, the no-positive-leg compile bar, abbreviation-aware segmentation), re-enumerated the whole corpus against the fifth census's basis: every prior section's unit count reconciles to its rows, and the delta is the three added units, carried as Code and documentation patterns #14 and #15 (gate-carrying) and #16 (prose-only, at its first cycle). The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their third cycle; the balance section's five stand at their fourth.
 
 ## Counts
 
 | Measure | Count |
 | --- | --- |
 | Sections | 21 |
-| Rulings | 160 |
+| Rulings | 163 |
 | Measure-carrying | 68 |
-| Gate-carrying | 42 |
-| Prose-only | 50 |
-| Sum check: 68 + 41 + 50 = 159 | 159 |
+| Gate-carrying | 44 |
+| Prose-only | 51 |
+| Sum check: 68 + 44 + 51 = 163 | 163 |
 
 ## The census
 
@@ -194,6 +194,9 @@ Cycle: fifth census. The fifth recompute, fired by the landing that added the re
 | Code and documentation patterns | 11 | Tracked surfaces are register-required | gate-carrying | the tracked register | the register scanner, in both directions |
 | Code and documentation patterns | 12 | Scheduler job registration is declarative and commit-free | gate-carrying | the tracked jobs enumeration | the register gate |
 | Code and documentation patterns | 13 | Test-tree mirroring | prose-only | the source tree | none |
+| Code and documentation patterns | 14 | A status or lifecycle field on an executable record is enforced against its closed vocabulary | gate-carrying | the record form's declared vocabulary | the compile-time validation; the executing path's status guard |
+| Code and documentation patterns | 15 | A compiled pattern carries at least one positive leg | gate-carrying | the compiled pattern set | the compiler's rejection at build |
+| Code and documentation patterns | 16 | Sentence segmentation for sentence-scoped evaluation is abbreviation-aware | prose-only | the abbreviation set carried beside the segmenter | none in this unit |
 
 ## Prose-only findings, standing as follow-ons
 
