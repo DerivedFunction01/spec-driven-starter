@@ -4,7 +4,7 @@ The standing register for the starter programme's own findings, in the form `cor
 
 Accounting, computed from the rows below: total 19; open 1; implemented-unverified 6; closed-verified 11; reopened 0; priced exceptions 1. Sum check: 1 + 6 + 11 + 0 + 1 = 19. Never-probed items: 6 of 19 (the cycle-1 intake rows). The face's first statement (total 14, implemented-unverified 13) did not recompute from its rows and was corrected at challenge-cycle-1's close; the rows were always 13 at that statement, 12 implemented-unverified and 1 priced exception.
 
-Promotion counter (the loop's self-firing trigger, per `docs/loop-design-record.md` Act 4): promotions since the last challenger pass: 1 (the challenge-cycle-1 close landing; the counter reset to 0 at that pass's close, and this landing is the first promotion since). Every landing's close increments it; at 4, or while a closed item stands never-probed past one cycle, the next round opens with the challenger pass the trigger fires.
+Promotion counter (the loop's self-firing trigger, per `docs/loop-design-record.md` Act 4): promotions since the last challenger pass: 2 (the challenge-cycle-1 close landing and the no-legacy-shims landing; the counter reset to 0 at challenge-cycle-1's close). Every landing's close increments it; at 4, or while a closed item stands never-probed past one cycle, the next round opens with the challenger pass the trigger fires.
 
 | ID | Finding (surface and state) | Reference | Severity | State | Evidence / landing |
 | --- | --- | --- | --- | --- | --- |
