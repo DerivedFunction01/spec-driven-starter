@@ -27,7 +27,8 @@
    ],
    "pilot_bound": "one target repo for a gate or carriage change before registry-wide sync",
    "adoption_threshold": "no degradation on any critical slice and a named improvement on the triggering case",
-   "cost_measure": "one landing act per item served; rounds priced in landing acts, not time"
+   "cost_measure": "one landing act per item served; rounds priced in landing acts, not time",
+   "reconciliation_cadence": "scriptable recompute at every landing carrying derived values; full pass at every challenge cycle"
   }
  }
 ]

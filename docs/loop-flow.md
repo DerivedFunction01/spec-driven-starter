@@ -23,3 +23,7 @@ flowchart TD
 ## The challenge stage and its firing rule
 
 The challenge stage is due when the correction register's promotion counter reaches the declared cadence (every 4th promotion), or while the probe-state record holds a closed item never probed past one cycle. It is fired by the loop itself at the due round's open, not by an external commission. Every third challenge cycle also fires a breadth audit and a gap-detection pass over the starter; their artifacts are the receipts the challenger's verdict prices. A promotion that closes while the stage stands due and unfired is visibly incomplete: the close report names the missing verdict artifact as an open item, and the register takes a row for the miss.
+
+## The reconciliation trigger
+
+The reconciliation pass (`spec_governance_and_hygiene` step 11, over the derived-value register at `docs/records/derived-values.md`) fires on two triggers, neither of them a reader's notice: every landing that carries derived values closes with the pass's scriptable leg over the register (the registered counts and pointers recomputed from their sources), and the full pass (recompute, cross-read, duplication census) runs at every challenge cycle, as the third receipt the challenger's verdict prices. The register's face counts are recomputed at every firing; a disagreement stands as a register row, not as a correction made silently in passing.

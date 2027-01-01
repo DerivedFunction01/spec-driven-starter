@@ -29,3 +29,12 @@ The draft-residue scan that runs with the constant parity scan, the census rotat
 - Counts sum: the class counts recomputed from the record's rows sum to the ruling count; a census whose counts do not sum stands as a finding against itself.
 - Prose-only findings carried as follow-ons: every prose-only ruling past the declared age bound stands in the record as a follow-on carrying a named owner, its record home, and its trigger; a prose-only ruling past the bound with no follow-on standing is a census gap.
 - Discharge by mechanism or retirement only: a follow-on closes when the ruling gains a mechanism, its row taking a mechanism class at the next recompute, or when a retirement ruling retires it; a follow-on closed by rewording alone stands reopened at the next census.
+
+## Reconciliation pass (per firing, answered from the derived-value register at close)
+
+- Register completeness: every derived value the covered surfaces carry stands in the register with its source of truth and its recompute method; a derived value found standing on a covered surface with no row is a finding against the register, entered as a row by this pass.
+- Recompute from source: every registered value is re-derived from its named source by its named method in this pass; a value checked against its own standing text or against another copy of itself stands unrecomputed, and the pass does not close over it.
+- Counts from sets: every count in the register is re-derived from the set it counts (the rows, the files, the members), never read from the stored figure it verifies.
+- Cross-read complete: every fact two or more covered surfaces name is compared across all of them in this pass; a disagreement stands as a finding naming every surface carrying the fact.
+- Duplication counted: repeated standing content across the covered surfaces is counted per block, each block's owner surface named, and every undeclared copy beyond the owner stands in the pass's record with the class count.
+- Closing act performed: every recomputed value's outcome and this pass's cycle stand in the register before the pass closes; the register's face counts are recomputed from its rows and sum to the row count.

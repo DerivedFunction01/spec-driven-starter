@@ -1,6 +1,6 @@
 [
  {
-  "against": "752c41b86e6a8c7c4acd044cf9c79369d9e9dbcc77112d63e461c4e1306b7393",
+  "against": "047fd7b92643143203027f94ea16b6cc0d39d0a82bd7c151c3024b90b5bd84d2",
   "anchor": {
    "item": "Standing census rotation over the module inventory.",
    "module": "SKILL.md"
@@ -12,7 +12,7 @@
   "value": "Every module in the inventory is scanned within every 4 governance passes; never-scanned modules are selected first."
  },
  {
-  "against": "752c41b86e6a8c7c4acd044cf9c79369d9e9dbcc77112d63e461c4e1306b7393",
+  "against": "047fd7b92643143203027f94ea16b6cc0d39d0a82bd7c151c3024b90b5bd84d2",
   "anchor": {
    "item": "Standing rulings census over the ruling corpus.",
    "module": "SKILL.md"
@@ -24,7 +24,7 @@
   "value": "2 census cycles: a prose-only ruling standing past 2 cycles stands as a follow-on finding with a named owner."
  },
  {
-  "against": "752c41b86e6a8c7c4acd044cf9c79369d9e9dbcc77112d63e461c4e1306b7393",
+  "against": "047fd7b92643143203027f94ea16b6cc0d39d0a82bd7c151c3024b90b5bd84d2",
   "anchor": {
    "item": "Addenda stand under a merge ceiling.",
    "module": "SKILL.md"
@@ -35,6 +35,27 @@
   "summary": "Addenda merge ceiling for the starter specification",
   "value": {
    "merge_ceiling_per_base_module": 3
+  }
+ },
+ {
+  "against": "047fd7b92643143203027f94ea16b6cc0d39d0a82bd7c151c3024b90b5bd84d2",
+  "anchor": {
+   "item": "Derived values stand in a register.",
+   "module": "SKILL.md"
+  },
+  "basis": "Reconciliation act landing: the starter programme declares its register, surfaces, and cadence.",
+  "kind": "declare",
+  "sentinel": "Derived values stand in a register.",
+  "summary": "Derived-value register, covered surfaces, and reconciliation cadence for the starter programme",
+  "value": {
+   "register": "docs/records/derived-values.md",
+   "surfaces": [
+    "docs/",
+    "var/config/spec-sync.json",
+    "docs/instances/"
+   ],
+   "external_documents": [],
+   "cadence": "scriptable recompute at every landing carrying derived values; full pass at every challenge cycle"
   }
  }
 ]
