@@ -17,6 +17,7 @@ EXEMPT_NAMES = frozenset(
     {
         "test_scanner_denylist.py",
         "test_scanner_portability.py",
+        "test_scanner_programme_tokens.py",
         "test_scanner_tests_tracked_only.py",
         "test_scanner_tracking.py",
     }

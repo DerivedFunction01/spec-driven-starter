@@ -480,7 +480,25 @@ file. STARTER_DENYLIST_FILE wins, never falling back;
 else the default under var/config/ applies when present.
 No list, no findings; matching is the shared semantics:
 a line matches when it contains a provisioned literal in
-any case variant of either side.
+any case variant of either side. Scope, on the leg's
+face: the whole tracked surface against the
+personal-literal class only; the tracked-code class is
+the programme_tokens leg's, and a clean result here is a
+clean literal leg, never a clean tree.
+
+## programme_tokens
+
+Programme-token scanner (Node twin of the Python
+registry's programme_tokens scanner): programme contract
+tokens (env prefixes, input names, state homes) from an
+untracked file. STARTER_PROGRAMME_TOKENS_FILE wins,
+never falling back; else the default under var/config/
+applies when present. No inventory, no findings; matching
+is exact containment, never case-folded. Scope, on the
+leg's face: the tracked text surface entire, against the
+provisioned token inventory; combination content that
+names no token is the census population's surface, not
+this leg's.
 
 ## living_dates
 

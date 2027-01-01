@@ -19,6 +19,7 @@ EXEMPT_PATHS = frozenset(
         SETTINGS_PATH,
         "backend/foundation/scanners/content/denylist.py",
         "backend/foundation/scanners/content/portability.py",
+        "backend/foundation/scanners/content/programme_tokens.py",
         "backend/foundation/scanners/runtime/equivalence.py",
     }
 )

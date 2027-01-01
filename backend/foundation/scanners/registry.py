@@ -20,6 +20,9 @@ from backend.foundation.scanners.content.living_dates import (
 from backend.foundation.scanners.content.portability import (
     SCANNER as PORTABILITY_SCANNER,
 )
+from backend.foundation.scanners.content.programme_tokens import (
+    SCANNER as PROGRAMME_TOKENS_SCANNER,
+)
 from backend.foundation.scanners.content.prose_length import (
     SCANNER as PROSE_LENGTH_SCANNER,
 )
@@ -92,6 +95,7 @@ ALL_SCANNERS: tuple[Scanner, ...] = (
     LENGTH_SCANNER,
     PORTABILITY_SCANNER,
     DENYLIST_SCANNER,
+    PROGRAMME_TOKENS_SCANNER,
     LAYERS_SCANNER,
     NO_REEXPORT_SCANNER,
     SETTINGS_SEAM_SCANNER,

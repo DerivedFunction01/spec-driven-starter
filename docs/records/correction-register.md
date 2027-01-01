@@ -4,7 +4,7 @@ The standing register for the starter programme's own findings, in the form `cor
 
 Accounting, computed from the rows below: total 14; open 0; implemented-unverified 13; closed-verified 0; reopened 0; priced exceptions 1. Sum check: 0 + 13 + 0 + 0 + 1 = 14.
 
-Promotion counter (the loop's self-firing trigger, per `docs/loop-design-record.md` Act 4): promotions since the last challenger pass: 3 (the challenge-cure, reconciliation, and machinery-declaration landings). Every landing's close increments it; at 4, or while a closed item stands never-probed past one cycle, the next round opens with the challenger pass the trigger fires.
+Promotion counter (the loop's self-firing trigger, per `docs/loop-design-record.md` Act 4): promotions since the last challenger pass: 4 (the challenge-cure, reconciliation, machinery-declaration, and class-leg landings). The counter stands at the declared cadence: the challenge stage is due, and the next round opens with the challenger pass the trigger fires.. Every landing's close increments it; at 4, or while a closed item stands never-probed past one cycle, the next round opens with the challenger pass the trigger fires.
 
 | ID | Finding (surface and state) | Reference | Severity | State | Evidence / landing |
 | --- | --- | --- | --- | --- | --- |

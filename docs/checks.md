@@ -83,9 +83,10 @@ list, it reports nothing.
 | length | no tracked code file over the cap the scanner's constant sets — all count by default, no coverage register; the creep band below the cap lists every run as a notice; a band file grown past its committed `HEAD` count is a finding |
 | portability | tracked text references only what a fresh clone resolves: no absolute or home-anchored paths, owner's name, or specific untracked plan files; with a repo set provisioned, tracked code names no other repository |
 | denylist | no personal literals from the denylist where one is provisioned (below); with none, the scanner reports nothing |
+| programme_tokens | no provisioned programme contract tokens (env prefixes, input names, state homes) in tracked content where an inventory is provisioned (below); with none, the scanner reports nothing |
 | layers | backend imports point downward only across foundation < domain < infra < services < apps (AST) |
 | no_reexport | no import statements in any `backend/**/__init__.py` |
-| settings_seam | no environment access outside `backend/foundation/settings.py` (one named harness exemption: the denylist scanner) |
+| settings_seam | no environment access outside `backend/foundation/settings.py` (named harness exemptions: the provisioned-inventory scanners, denylist and programme_tokens) |
 | literal | no SSN-shaped, credential-shaped, or token-shaped literals in tracked content |
 | legacy_shims | no backward-compatibility wording in code or comments, no banned identifier parts, no bare CamelCase alias bindings |
 | prose_length | docstring caps (module 4, def/class 3; tests 3/2) and comment-block caps; every over-cap block is a finding — the scanner carries no baseline or register, and a port that records a finding and passes it at that face has changed the contract, not implemented it |
@@ -305,6 +306,43 @@ list, nothing is reported. In conversion mode the denylist
 is provisioned from the predecessor's personal literals at conversion
 time (see `docs/method/conversion.md`).
 
+Scope, stated on the leg's face: this leg reads the whole
+tracked surface against the personal-literal class only.
+It does not read the tracked-code class (content that
+fingerprints a programme's live work), which the
+programme-token leg below and the combination census
+carry. A clean result here is a clean literal leg, never
+a clean tree.
+
+## Programme contract tokens
+
+The tracked-code class leg. A programme's contract
+tokens — its env prefixes, its input names, its state
+homes: specific strings, never public words — live in an
+untracked plain-text file, one per line (blank lines and
+`#` comments ignored), provisioned per repo the way the
+denylist is: the file named by
+`STARTER_PROGRAMME_TOKENS_FILE` wins — set but unreadable
+resolves to no inventory and does **not** fall back;
+otherwise the default `var/config/programme-tokens.txt`
+applies when present. The inventory names the programmes
+whose live work must not stand in this repo's tracked
+tree, the repo's own programme's tokens among them where
+its machinery is generic: a token standing in tracked
+content is foreign content in that tree regardless of
+which programme it names. Matching is exact containment:
+a token is a specific string and matches as provisioned,
+never case-folded. With an inventory provisioned, every
+hit is an error finding: rule, path, line — the token and
+the line's content are never printed, and the inventory
+file itself is never scanned; with no inventory, nothing
+is reported. The leg's population is the tracked text
+surface entire; its exclusion, stated on its face, is
+combination content (a programme's term beside a specimen
+shape, neither a provisioned token), which the census
+population over tracked files carries as the detection
+surface, its findings escalating for classification.
+
 ## Repository-set provisioning
 
 The sibling repositories tracked code may not
@@ -330,10 +368,10 @@ Tracked fixtures, job definitions, registers, and seed/sample data
 carry generic placeholders only. Instance-shaped content in
 those populations — a real mailbox, a real run record, an instance's
 names and facts — is a finding of the same class as a literal in
-code, convicted by the same legs (denylist, repo set, path anchors,
-credential shapes), and none is exempt from a text scanner's
-population. A bare export of the tree, read cold, yields no profile
-of any instance or person.
+code, convicted by the same legs (denylist, programme tokens,
+repo set, path anchors, credential shapes), and none is exempt
+from a text scanner's population. A bare export of the tree, read
+cold, yields no profile of any instance or person.
 
 ## Example configs — patterns noted, not implemented
 

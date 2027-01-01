@@ -19,19 +19,19 @@ Precedence: a unit naming both a measure and a clearance takes the gate class. A
 
 Declared age bound for this corpus: one census cycle. A ruling read prose-only at one census and still prose-only at the next stands past the bound and stands as a finding until it gains a mechanism or a retirement ruling retires it. Standing recurrence: owner, the spec seat; trigger, any landing that edits `docs/supervision-rules.md` recomputes this census in the same act, and every phase close recomputes it regardless; record home, this file, updated in place per cycle.
 
-Cycle: ninth census. The ninth recompute, fired by the landing that added the machinery-declaration unit to the State is measured from records section (a programme declares an instrument to generic machinery by an untracked declaration in the machinery's state home, keyed by slug, references only), re-enumerated the whole corpus against the eighth census's basis: every prior section's unit count and mechanism classes reconcile to the eighth census entire, and the delta is the one added unit, State is measured from records #4, measure-carrying and apparatus-bound (machinery). The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their sixth cycle; the balance section's five stand at their seventh; Code and documentation patterns #16 stands at its fourth.
+Cycle: tenth census. The tenth recompute, fired by the landing that gave the tracked-code class its two surfaces (the programme-token gate leg at landing and the combination census over tracked files as the detection surface, with the whole tracked surface stated as every sanitation contract's scope), re-enumerated the whole corpus against the ninth census's basis: every prior section's unit count and mechanism classes reconcile to the ninth census entire, and the delta is the one added unit, Gates #12, gate-carrying and general. The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their seventh cycle; the balance section's five stand at their eighth; Code and documentation patterns #16 stands at its fifth.
 
 ## Counts
 
 | Measure | Count |
 | --- | --- |
 | Sections | 21 |
-| Rulings | 165 |
+| Rulings | 166 |
 | Measure-carrying | 69 |
-| Gate-carrying | 45 |
+| Gate-carrying | 46 |
 | Prose-only | 51 |
-| Sum check: 69 + 45 + 51 = 165 | 165 |
-| General (applicability axis) | 112 |
+| Sum check: 69 + 46 + 51 = 166 | 166 |
+| General (applicability axis) | 113 |
 | Apparatus-bound | 53 |
 | of which: venue fleet | 19 |
 | of which: standing loops | 11 |
@@ -153,6 +153,7 @@ Cycle: ninth census. The ninth recompute, fired by the landing that added the ma
 | Gates | 9 | Fires dispatch only over authorized routes | gate-carrying | the runner's authorized routes | manifest validation and the fire's outcome class | job runner |
 | Gates | 10 | The disciplines bind in planless forms | prose-only | the planless form's own instruments | none | general |
 | Gates | 11 | Findings cured at detection, never registered as debt | gate-carrying | the gate's scanner and guard data contracts | the gate catalog's register contract (tools/gate/scanners.md) | general |
+| Gates | 12 | The tracked surface a repo publishes is the whole surface | gate-carrying | this section | the token leg at landing; the combination census over tracked files | general |
 | Venue use | 1 | Sessions are shared computers, not queues | measure-carrying | measured headroom (cores, memory) | the draw's sizing at placement | venue fleet |
 | Venue use | 2 | Reduced-tier work states its justification | prose-only | the point of choice | none | venue fleet |
 | Venue use | 3 | A venue's finite capacities are declared in its definition | prose-only | the venue definition | none (preflight, unit 8, by pointer) | venue fleet |
