@@ -19,20 +19,20 @@ Precedence: a unit naming both a measure and a clearance takes the gate class. A
 
 Declared age bound for this corpus: one census cycle. A ruling read prose-only at one census and still prose-only at the next stands past the bound and stands as a finding until it gains a mechanism or a retirement ruling retires it. Standing recurrence: owner, the spec seat; trigger, any landing that edits `docs/supervision-rules.md` recomputes this census in the same act, and every phase close recomputes it regardless; record home, this file, updated in place per cycle.
 
-Cycle: eighth census. The eighth recompute, fired by the landing that added the findings-cure unit to the Gates section (a scanner or guard finding blocks and is cured at detection; no register form passes a finding at a recorded face), re-enumerated the whole corpus against the seventh census's basis: every prior section's unit count and mechanism classes reconcile to the seventh census entire, the seventh census's applicability axis stands as classified (112 general, 52 apparatus-bound), and the delta is the one added unit, Gates #11, gate-carrying and general. The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their fifth cycle; the balance section's five stand at their sixth; Code and documentation patterns #16 stands at its third.
+Cycle: ninth census. The ninth recompute, fired by the landing that added the machinery-declaration unit to the State is measured from records section (a programme declares an instrument to generic machinery by an untracked declaration in the machinery's state home, keyed by slug, references only), re-enumerated the whole corpus against the eighth census's basis: every prior section's unit count and mechanism classes reconcile to the eighth census entire, and the delta is the one added unit, State is measured from records #4, measure-carrying and apparatus-bound (machinery). The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their sixth cycle; the balance section's five stand at their seventh; Code and documentation patterns #16 stands at its fourth.
 
 ## Counts
 
 | Measure | Count |
 | --- | --- |
 | Sections | 21 |
-| Rulings | 164 |
-| Measure-carrying | 68 |
+| Rulings | 165 |
+| Measure-carrying | 69 |
 | Gate-carrying | 45 |
 | Prose-only | 51 |
-| Sum check: 68 + 45 + 51 = 164 | 164 |
+| Sum check: 69 + 45 + 51 = 165 | 165 |
 | General (applicability axis) | 112 |
-| Apparatus-bound | 52 |
+| Apparatus-bound | 53 |
 | of which: venue fleet | 19 |
 | of which: standing loops | 11 |
 | of which: measured search | 7 |
@@ -44,6 +44,7 @@ Cycle: eighth census. The eighth recompute, fired by the landing that added the 
 | of which: job scheduler | 1 |
 | of which: compiled pattern evaluation | 1 |
 | of which: sentence-scoped text evaluation | 1 |
+| of which: machinery | 1 |
 
 ## The census
 
@@ -187,6 +188,7 @@ Cycle: eighth census. The eighth recompute, fired by the landing that added the 
 | State is measured from records | 1 | No thread posts a status | measure-carrying | the program's records | state computed from records | general |
 | State is measured from records | 2 | The record sources, one per question | measure-carrying | the registry, the work record, the goal store | the record reads named per question | general |
 | State is measured from records | 3 | The surfaces that read records alone | prose-only | this section | none | general |
+| State is measured from records | 4 | A programme declares an instrument to generic machinery | measure-carrying | the machinery's state home | declarations read at run time; measures emitted per slug | machinery |
 | Surface structure | 1 | Separation is structural, never characters | prose-only | this section | none | general |
 | Hard-stop floor | 1 | The floor is not declarable | gate-carrying | this section | the floor; refusal at rule posting | general |
 | Hard-stop floor | 2 | A permission card is a registered hard-stop wait class | prose-only | the wait-class register | none (the missing self-poster stands named as residue) | general |
