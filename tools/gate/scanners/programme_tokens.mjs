@@ -133,6 +133,7 @@ function selfTest() {
       expect(scan(dir).verdict === "PASS", "the inventory itself is never scanned");
     });
     withTempDir("programme-tokens-", (dir) => {
+      delete process.env[TOKENS_ENV_VAR];
       writeFile(dir, "var/config/programme-tokens.txt", TOKEN + "\n");
       writeFile(dir, "note.md", `home is ${TOKEN}STATE\n`);
       expect(scan(dir).errors === 1, "default path provisions");

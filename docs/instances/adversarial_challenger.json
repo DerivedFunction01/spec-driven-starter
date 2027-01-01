@@ -1,6 +1,6 @@
 [
  {
-  "against": "f2680088e79f7147f1145bc95fd16c404c2913f65529d6979aabd184072915b4",
+  "against": "545a488f9d1f1837eef5b98852c9923b23304aed166006da942b1be516da75a7",
   "anchor": {
    "item": "Execution-shape pass",
    "module": "SKILL.md"
@@ -12,7 +12,7 @@
   "value": "The execution-shape pass runs for every candidate baseline the starter programme promotes (skill cores, spec text, and gate and scanner changes), at the promotion verdict for each candidate."
  },
  {
-  "against": "f2680088e79f7147f1145bc95fd16c404c2913f65529d6979aabd184072915b4",
+  "against": "545a488f9d1f1837eef5b98852c9923b23304aed166006da942b1be516da75a7",
   "anchor": {
    "item": "Stale handwaves become defects",
    "module": "SKILL.md"

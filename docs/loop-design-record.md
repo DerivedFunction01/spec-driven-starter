@@ -46,7 +46,7 @@ Dry round executed: the challenge-cure landing itself ran the loop end to end un
 
 ## Act 11. Canary scope
 
-First slice: the trigger governs promotions of skill cores and spec text. Gate and scanner changes join the slice at the second challenge cycle, when the counter's first firing has been read. Exit criterion for widening: one full trigger cycle completed with its verdict artifact on record. Verdict: judgment-closed.
+First slice: the trigger governs promotions of skill cores and spec text. Gate and scanner changes stand in every cycle's candidate set under the instance declaration (the activation instrument the challenger's rule reads), and cycle 1 ran over them on that basis; the earlier deferral of gate changes to the second cycle is struck, so the set has one statement, in the declaration. Exit criterion for widening: one full trigger cycle completed with its verdict artifact on record (met at cycle 1). Verdict: judgment-closed.
 
 ## Act 12. Handoff to steady state
 

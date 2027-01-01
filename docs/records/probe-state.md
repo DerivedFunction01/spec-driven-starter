@@ -5,24 +5,32 @@ The starter programme's standing probe-state record, in the form `skills/review/
 ```yaml
 register: "docs/records/correction-register.md"
 record_opened_cycle: "challenge-cure-1"
-last_updated_cycle: "challenge-cure-1"
+last_updated_cycle: "challenge-cycle-1"
 ```
 
 ## Probe state
 
 | item_id | last_probed_cycle | probe_count | last_probe_type | last_probe_outcome |
 |---|---|---|---|---|
-| GAP-01 |  | 0 |  |  |
-| GAP-02 |  | 0 |  |  |
-| GAP-03 |  | 0 |  |  |
-| GAP-04 |  | 0 |  |  |
-| GAP-05 |  | 0 |  |  |
-| GAP-06 |  | 0 |  |  |
-| GAP-08 |  | 0 |  |  |
-| GAP-10 |  | 0 |  |  |
-| GAP-11 |  | 0 |  |  |
-| GAP-12 |  | 0 |  |  |
-| GAP-13 |  | 0 |  |  |
-| GAP-14 |  | 0 |  |  |
+| GAP-01 | challenge-cycle-1 | 1 | stale-reference | HELD |
+| GAP-02 | challenge-cycle-1 | 1 | conflicting-constant | BROKEN_REOPENED |
+| GAP-03 | challenge-cycle-1 | 1 | boundary | HELD |
+| GAP-04 | challenge-cycle-1 | 1 | negative | HELD |
+| GAP-05 | challenge-cycle-1 | 1 | boundary | HELD |
+| GAP-06 | challenge-cycle-1 | 1 | negative | HELD |
+| GAP-08 | challenge-cycle-1 | 1 | stale-reference | HELD |
+| GAP-10 | challenge-cycle-1 | 1 | boundary | HELD |
+| GAP-11 | challenge-cycle-1 | 1 | conflicting-constant | HELD |
+| GAP-12 | challenge-cycle-1 | 1 | negative | HELD |
+| GAP-13 | challenge-cycle-1 | 1 | stale-reference | HELD |
+| GAP-14 | challenge-cycle-1 | 1 | conflicting-constant | HELD |
+| FRAME-01 | challenge-cycle-1 | 1 | conflicting-constant | BROKEN_REOPENED |
+| FRAME-02 | challenge-cycle-1 | 1 | conflicting-constant | BROKEN_REOPENED |
+| FRAME-03 | challenge-cycle-1 | 1 | conflicting-constant | HELD |
+| FRAME-04 | challenge-cycle-1 | 1 | boundary | HELD |
+| FRAME-05 | challenge-cycle-1 | 1 | conflicting-constant | HELD |
+| FRAME-06 | challenge-cycle-1 | 1 | negative | BROKEN_REOPENED |
 
-Population note at open: the twelve rows above stand implemented-unverified in the register, not yet closed; they enter the falsification population at the first cycle open after their closure, and stand listed now so the record's population is complete from its first day. No frame-claim rows stand yet; the first challenge cycle under the loop's cadence enters them under frame item IDs, in this same table.
+Population note: the register's implemented-unverified rows are this record's falsification population: the challenge cycle is the closure-verification act, and a row becomes eligible by standing implemented-unverified, not by standing closed (closure is the probe's product, and a population gated on closure could never be probed). The twelve register rows stood listed from the record's first day so its population was complete before the first cycle opened. Frame-claim rows stand in this same table under frame item IDs, entered by the cycle that first probes the stratum.
+
+Cycle note, challenge-cycle-1: the cycle probed all twelve register items (the closure-verification reading recorded in the verdict artifact's hypotheses matrix, FRAME-01) and entered the frame-claim stratum as FRAME-01 through FRAME-06 in this same table, under the same selection rule. GAP-02 stands BROKEN_REOPENED: the register's face accounting does not recompute from its rows (verdict artifact, `docs/records/run-logs/challenge-verdict-1.md`). The population now stands at 18 items, never-probed count 0.
