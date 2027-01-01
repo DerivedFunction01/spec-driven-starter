@@ -31,6 +31,11 @@ last_updated_cycle: ""
   eligible for falsification, excluding items standing
   blocked-unverified. An item enters the table at its first cycle open
   after it becomes eligible, with `probe_count` 0.
+- The population carries a second stratum: frame claims (census
+  criteria, checklist items, and the load-bearing clauses of the
+  skills the candidate carries, including the challenger's own text),
+  entered under frame item IDs in the same table and selected under
+  the same rule.
 - Selection reads this table: never-probed items first; within a
   probe-count stratum, least-recently-probed first; ties broken by
   oldest closure as read from the register, then by stable item ID.

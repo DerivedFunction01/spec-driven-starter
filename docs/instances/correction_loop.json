@@ -1,0 +1,35 @@
+[
+ {
+  "against": "0050e883310e8906666f9aaced5b00cae346d0501ce753f939bd861ad3475266",
+  "anchor": {
+   "item": "The register's accounting is computed from its rows",
+   "module": "SKILL.md"
+  },
+  "basis": "Spec-loop challenge cure (GAP-12).",
+  "kind": "declare",
+  "sentinel": "The register's accounting is computed from its rows",
+  "summary": "Severity weights and blocker age bound for the starter register",
+  "value": {
+   "severity_weights": {
+    "blocker": 8,
+    "critical": 4,
+    "major": 2,
+    "minor": 1
+   },
+   "blocker_age_bound": "14 days",
+   "active_register": "docs/records/correction-register.md"
+  }
+ },
+ {
+  "against": "8e70bb323c2ff409028c4186ff2ce863deb36ad8e8054bdce455a0221b07b043",
+  "anchor": {
+   "item": "Recurrence converts the cure.",
+   "module": "SKILL.md"
+  },
+  "basis": "Spec-loop challenge cure (GAP-12).",
+  "kind": "declare",
+  "sentinel": "Recurrence converts the cure.",
+  "summary": "Recurrence count for the starter programme",
+  "value": "2: the second recurrence of a finding class converts the cure to a class census (the skill default, declared)."
+ }
+]

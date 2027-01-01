@@ -1,6 +1,6 @@
 # Loop flow
 
-One standing loop stands in this repo: the spec seat's landing loop. Its governing surfaces are `docs/repo-layout.md` for the carriage it applies and the sync registry at `var/config/spec-sync.json` for the targets it reads.
+One standing loop stands in this repo: the spec seat's landing loop. Its governing surfaces are `docs/repo-layout.md` for the carriage it applies and the sync registry at `var/config/spec-sync.json` for the targets it reads. Its design record stands at `docs/loop-design-record.md`; the roles it names stand in `docs/roles.md`.
 
 ## The landing loop
 
@@ -9,9 +9,17 @@ flowchart TD
     A[Commission or defect report arrives] --> B[Author or cure in the starter tree]
     B --> C{Gate reads clean}
     C -- no --> B
-    C -- yes --> D[Commit and push the starter]
-    D --> E[Sync every affected target in the same act]
-    E --> F[Full-registry audit reads zero problems]
-    F -- no --> B
-    F -- yes --> G[Close: report the landing and its reads]
+    C -- yes --> D{Challenge stage due}
+    D -- yes --> E[Challenger pass over the promoted baselines: verdict artifact on record]
+    E -- verdict blocks --> B
+    E -- verdict stands --> F[Commit and push the starter]
+    D -- no --> F
+    F --> G[Sync every affected target in the same act]
+    G --> H[Full-registry audit reads zero problems]
+    H -- no --> B
+    H -- yes --> I[Close: report the landing and its reads; increment the promotion counter]
 ```
+
+## The challenge stage and its firing rule
+
+The challenge stage is due when the correction register's promotion counter reaches the declared cadence (every 4th promotion), or while the probe-state record holds a closed item never probed past one cycle. It is fired by the loop itself at the due round's open, not by an external commission. Every third challenge cycle also fires a breadth audit and a gap-detection pass over the starter; their artifacts are the receipts the challenger's verdict prices. A promotion that closes while the stage stands due and unfired is visibly incomplete: the close report names the missing verdict artifact as an open item, and the register takes a row for the miss.

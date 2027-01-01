@@ -1,0 +1,40 @@
+[
+ {
+  "against": "752c41b86e6a8c7c4acd044cf9c79369d9e9dbcc77112d63e461c4e1306b7393",
+  "anchor": {
+   "item": "Standing census rotation over the module inventory.",
+   "module": "SKILL.md"
+  },
+  "basis": "Spec-loop challenge cure (GAP-11, GAP-12).",
+  "kind": "declare",
+  "sentinel": "Standing census rotation over the module inventory.",
+  "summary": "Census rotation window for the starter specification",
+  "value": "Every module in the inventory is scanned within every 4 governance passes; never-scanned modules are selected first."
+ },
+ {
+  "against": "752c41b86e6a8c7c4acd044cf9c79369d9e9dbcc77112d63e461c4e1306b7393",
+  "anchor": {
+   "item": "Standing rulings census over the ruling corpus.",
+   "module": "SKILL.md"
+  },
+  "basis": "Spec-loop challenge cure (GAP-12).",
+  "kind": "declare",
+  "sentinel": "Standing rulings census over the ruling corpus.",
+  "summary": "Prose-only age bound for the supervision corpus census",
+  "value": "2 census cycles: a prose-only ruling standing past 2 cycles stands as a follow-on finding with a named owner."
+ },
+ {
+  "against": "752c41b86e6a8c7c4acd044cf9c79369d9e9dbcc77112d63e461c4e1306b7393",
+  "anchor": {
+   "item": "Addenda stand under a merge ceiling.",
+   "module": "SKILL.md"
+  },
+  "basis": "Spec-loop challenge cure (GAP-12).",
+  "kind": "declare",
+  "sentinel": "Addenda stand under a merge ceiling.",
+  "summary": "Addenda merge ceiling for the starter specification",
+  "value": {
+   "merge_ceiling_per_base_module": 3
+  }
+ }
+]

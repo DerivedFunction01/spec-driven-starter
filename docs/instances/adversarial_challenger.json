@@ -1,6 +1,6 @@
 [
  {
-  "against": "2625da8ef91d8963488681b7bacc1984022b0da0b976044e309f69e17a091f89",
+  "against": "f2680088e79f7147f1145bc95fd16c404c2913f65529d6979aabd184072915b4",
   "anchor": {
    "item": "Execution-shape pass",
    "module": "SKILL.md"
@@ -10,5 +10,17 @@
   "sentinel": "execution-shape-pass",
   "summary": "Execution-shape pass active for the starter programme's promoted baselines",
   "value": "The execution-shape pass runs for every candidate baseline the starter programme promotes (skill cores, spec text, and gate and scanner changes), at the promotion verdict for each candidate."
+ },
+ {
+  "against": "f2680088e79f7147f1145bc95fd16c404c2913f65529d6979aabd184072915b4",
+  "anchor": {
+   "item": "Stale handwaves become defects",
+   "module": "SKILL.md"
+  },
+  "basis": "Spec-loop challenge cure (GAP-12): the starter programme declares the bounds its skills presuppose, at the values its own cadence supports.",
+  "kind": "declare",
+  "sentinel": "Stale handwaves become defects",
+  "summary": "Deferral bound for the starter programme",
+  "value": "30 days: an open-ended deferral or placeholder standing past 30 days without a bounded range, a cited source, or an exit-path assertion is promoted to an active defect row."
  }
 ]

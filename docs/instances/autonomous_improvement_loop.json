@@ -1,0 +1,33 @@
+[
+ {
+  "against": "d9682217c228a478df1f8a9fc858aab1dbd31a64b6b4916ccd6606162da1e006",
+  "anchor": {
+   "item": "Governance records below the constitutional bar.",
+   "module": "SKILL.md"
+  },
+  "basis": "Spec-loop challenge cure (GAP-12, GAP-14): the landing loop instantiates the improvement loop machinery with these bounds, carried in its design record.",
+  "kind": "declare",
+  "sentinel": "Governance records below the constitutional bar.",
+  "summary": "Declared bounds for the starter landing loop",
+  "value": {
+   "aging_rate": 1,
+   "debt_unit": 1,
+   "challenge_cadence": "every 4th promotion, or any promotion while the probe-state record holds a never-probed closed item older than one cycle",
+   "breadth_gap_cadence": "every 3rd challenge cycle",
+   "forced_gate_cadence": "the challenge cadence, run as the forced gate",
+   "strike_thresholds": {
+    "recurring_defect": 2,
+    "false_positive_or_deadlock": 2
+   },
+   "blocker_age_bound": "14 days",
+   "blind_specialist_count": 1,
+   "blocking_severities": [
+    "blocker",
+    "critical"
+   ],
+   "pilot_bound": "one target repo for a gate or carriage change before registry-wide sync",
+   "adoption_threshold": "no degradation on any critical slice and a named improvement on the triggering case",
+   "cost_measure": "one landing act per item served; rounds priced in landing acts, not time"
+  }
+ }
+]

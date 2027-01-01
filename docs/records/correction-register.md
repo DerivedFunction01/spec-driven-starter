@@ -1,0 +1,25 @@
+# Correction register: the starter programme
+
+The standing register for the starter programme's own findings, in the form `correction_loop` carries: one row per finding, the register's accounting computed from its rows. Opened with the spec-loop challenge ledger's rows as its first population.
+
+Accounting, computed from the rows below: total 14; open 0; implemented-unverified 13; closed-verified 0; reopened 0; priced exceptions 1. Sum check: 0 + 13 + 0 + 0 + 1 = 14.
+
+Promotion counter (the loop's self-firing trigger, per `docs/loop-design-record.md` Act 4): promotions since the last challenger pass: 1 (the challenge-cure landing). Every landing's close increments it; at 4, or while a closed item stands never-probed past one cycle, the next round opens with the challenger pass the trigger fires.
+
+| ID | Finding (surface and state) | Reference | Severity | State | Evidence / landing |
+| --- | --- | --- | --- | --- | --- |
+| GAP-01 | The promotion-gate challenger stage does not exist in the landing loop or the landing procedure | `docs/instances/adversarial_challenger.json` execution-shape declaration; `docs/loop-flow.md` | blocker | implemented-unverified | Stage added to `docs/loop-flow.md` and to `skill_authoring` §7 in the challenge-cure landing |
+| GAP-02 | No standing correction register and no standing probe-state record for this programme | `adversarial_challenger` templates (probe-state form); `correction_loop` register form | blocker | implemented-unverified | This register and `docs/records/probe-state.md` stand them up |
+| GAP-03 | Frame claims unselectable under the challenger's selection rule | Reference-defect row form (this register's intake rule, `correction_loop`) | major | implemented-unverified | Frame-claim stratum added to `adversarial_challenger`'s selection rule and probe-state template |
+| GAP-04 | A gap in the reference set has no register row form | `correction_loop` three-things rule | major | implemented-unverified | Reference-defect row form added to `correction_loop`'s governing rules and intake step |
+| GAP-05 | The challenger verdict never prices the absence of its routed passes | `adversarial_challenger` Purpose routing paragraph | major | implemented-unverified | Routed-pass receipts added at intake; absence caps the verdict at pass with notes |
+| GAP-06 | The challenger has never been a challenge target; its load-bearing clauses carry no wrong-ifs | `adversarial_challenger` wrong-if rule | major | implemented-unverified | Wrong-ifs added to the evidence, selection, and verdict clauses; the skill's own text stands in the frame-claim stratum |
+| GAP-08 | Breadth-audit conversions have no durable home | `pillar_breadth_audit` Step 5; `component_gap_detection` miss-to-rule conversion | major | implemented-unverified | The taxonomy file named as the conversion home in `pillar_breadth_audit`'s governing rules and Step 5 |
+| GAP-10 | The gap matrix carries no process-stage row | `component_gap_detection` requirements-matrix template | major | implemented-unverified | REQ-016 Process-Stage Completeness added to the template |
+| GAP-11 | The governance module census stands never-scanned, six of six modules | `docs/records/spec-scan-state.md`; `spec_governance_and_hygiene` step 9 | major | implemented-unverified | First governance pass run over the six modules; outcomes written to the scan-state record |
+| GAP-12 | The instance root carries one declaration against the bounds four skills presuppose | `instance_extension` declaration form | blocker | implemented-unverified | Bounds declared in `docs/instances/` for `adversarial_challenger`, `correction_loop`, `spec_governance_and_hygiene`, `autonomous_improvement_loop` |
+| GAP-13 | The standing loop was never designed under `loop_design`; its challenger, breadth, and gap roles are unstaffed | `loop_design` Acts 7 and 12; `docs/loop-flow.md`; `docs/roles.md` | blocker | implemented-unverified | Design record at `docs/loop-design-record.md`; roles named in `docs/roles.md`; self-firing trigger in the loop flow |
+| GAP-14 | The improvement loop's machinery is uninstantiated for the landing loop | `autonomous_improvement_loop` governing rules | major | implemented-unverified | Machinery instantiated by the design record: this register as the dispatch face, the probe-state record, the declared bounds, the challenge cadence as the forced gate |
+| GAP-07/09 | Frame limits (commissioning provenance; seed-file coverage), recorded as designed-around, not rows | The challenge ledger's frame-limit class | minor | priced exception | Approver: the spec seat, on the owner's commission. Reason: the ledger classifies both as frame limits; the cure set designs around them (frame stratum, taxonomy conversion home). Risk accepted: a pillar in no taxonomy and no declared reference stays invisible to the breadth audit until an external catch converts it. Revisit: at the first breadth pass under the new cadence |
+
+Rows GAP-15 and GAP-16 from the same ledger stand already-routed and take no rows.
