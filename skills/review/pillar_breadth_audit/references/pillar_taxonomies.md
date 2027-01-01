@@ -18,11 +18,35 @@ Use this checklist during Step 1 of `pillar_breadth_audit` to seed an external, 
 ## Domain pack: Games and simulations
 
 - **Core loop and pacing rhythm:** macro progression, micro interaction loops, downtime, tension release, and endgame or steady-state closure.
+  - The macro loop names its entry condition, its repeat unit, and its exit or steady state; a loop with no stated exit grades on how a participant leaves it.
+  - Micro loops state their duration and reward cadence against the macro loop's horizon, so nested loops cannot out-reward the loop that contains them.
+  - Downtime and tension release are designed states with their own content, not gaps between loops; an unplanned dead interval is a pacing defect.
+  - Endgame or steady state is reachable from every macro state, and its closure conditions are stated where the loop is defined.
 - **Economy and resource sinks:** sources, transforms, faucets, sinks, inflation bounds, trade rules, and scarcity recovery paths.
+  - Every resource names its sources and sinks in one register; a resource with a source and no sink is graded as an inflation defect, not a tuning note.
+  - Faucet and sink rates are stated numerically with their bounds, and the net flow at minimum, nominal, and maximum activity is computable from the register.
+  - Trade rules state what may be exchanged, at whose price, and which conversions are forbidden; a conversion cycle that nets positive is an exploit row.
+  - Scarcity recovery names the path back from zero stock for every resource a participant can be locked out of, or states the lockout as an intended terminal condition.
 - **Spatial, temporal, and physical coherence:** movement, collision, timekeeping, simulation tick determinism, persistence across zone transitions, and save/load parity.
+  - Movement and collision rules are stated once, in one home, and every surface that moves or collides cites that home rather than restating values.
+  - The simulation tick is deterministic: identical inputs from an identical state produce identical outcomes, and any randomness names its seed source and its replay behavior.
+  - Zone transitions state what persists, what resets, and what is recomputed; an unlisted quantity defaults to a named rule, never to implementation accident.
+  - Save/load parity is testable: a saved state reloads to the same state, and the parity check is named with the state it covers.
 - **Agency, feedback, and affordances:** clear state legibility, reversible versus irreversible actions, causal consequence propagation, and failure-state recovery.
+  - Every state a participant can act on is legible before the action: the surface shows the values the decision depends on, at the moment of decision.
+  - Irreversible actions are marked as irreversible before commitment, and the set of irreversible actions is enumerable from the specification.
+  - A consequence propagates through named channels: an action's downstream effects are listed where the action is defined, not discovered by tracing consumers.
+  - Every failure state names its recovery path and its cost, or is declared terminal; a failure state with neither is a softlock row.
 - **AI, ecology, and world reactivity:** autonomous actor incentives, scheduling, memory persistence, faction or system response, and off-screen simulation bounds.
+  - Every autonomous actor names its incentive inputs and its decision cadence; an actor whose incentives are unstated grades as unreviewable, not as emergent.
+  - Actor memory states what is remembered, for how long, and what forgets it; persistence across sessions is stated separately from persistence within one.
+  - System response to participant action is bounded: the specification states which actor classes react, at what latency, and what never reacts.
+  - Off-screen simulation names its fidelity bound (full, abstracted, or frozen) per system, and the transition rule when a system re-enters the simulated foreground.
 - **Content scaling and extensibility:** modular data definitions, authoring validation, difficulty or complexity ramps, and regression safety across content additions.
+  - Content is data under a schema, not code paths per item; the schema names every field a content item may set and every field it may not.
+  - Authoring validation runs over content at intake: an item that violates the schema or a stated invariant fails before it enters the corpus, not at runtime.
+  - Difficulty or complexity ramps are stated as functions of a named progression variable, with the ramp's ceiling and its behavior past the ceiling.
+  - A content addition names its regression surface: the standing checks that re-run when content changes, and the checks that content changes cannot affect.
 
 ## Domain pack: Web platforms, software applications, and APIs
 
