@@ -104,10 +104,20 @@ def expand_targets(registry: dict):
                 seen.add((source, dest))
                 files.append({"source": source, "dest": dest})
         if target.get("gate"):
-            # The gate family lands at its canonical paths; the
-            # tool refuses tools/gate/data/ as catalog content, so
-            # target-local data can never propagate by registry edit.
+            # The gate family lands at its canonical paths; target-local
+            # data never propagates by registry edit. A gate_exclude entry
+            # stands only under a gate_delta naming its repo-own replacement.
+            exclude = set(target.get("gate_exclude", []))
+            if exclude and not target.get("gate_delta"):
+                problems.append(
+                    f"gate-exclude-without-delta {target['name']}")
+            for source in exclude:
+                if source not in gate_catalog:
+                    problems.append(
+                        f"gate-exclude-unknown {target['name']}:{source}")
             for source in gate_catalog:
+                if source in exclude:
+                    continue
                 if not source.startswith("tools/gate/"):
                     problems.append(
                         f"gate-catalog-path {target['name']}:{source}")
