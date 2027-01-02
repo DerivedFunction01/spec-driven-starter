@@ -19,19 +19,19 @@ Precedence: a unit naming both a measure and a clearance takes the gate class. A
 
 Declared age bound for this corpus: one census cycle. A ruling read prose-only at one census and still prose-only at the next stands past the bound and stands as a finding until it gains a mechanism or a retirement ruling retires it. Standing recurrence: owner, the spec seat; trigger, any landing that edits `docs/supervision-rules.md` recomputes this census in the same act, and every phase close recomputes it regardless; record home, this file, updated in place per cycle.
 
-Cycle: eleventh census. The eleventh recompute, fired by the landing that sharpened the no-legacy-shims rule into the Landing and records section (a migration is not landed while the code it supersedes still runs or can still be read as a source of truth, and a skip over it is itself a shim), re-enumerated the whole corpus against the tenth census's basis: every prior section's unit count and mechanism classes reconcile to the tenth census entire, and the delta is the one added unit, Landing and records #5, gate-carrying and general. The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their eighth cycle; the balance section's five stand at their ninth; Code and documentation patterns #16 stands at its sixth.
+Cycle: twelfth census. The twelfth recompute, fired by the landing that added the close-out rule to the Landing and records section (a lane closes the work item its completed work carried in the completion act itself, and an item standing open past its work's verified completion is a close-out defect of the owning lane), re-enumerated the whole corpus against the eleventh census's basis: every prior section's unit count and mechanism classes reconcile to the eleventh census entire, and the delta is the one added unit, Landing and records #6, measure-carrying and general. The standing prose-only set from the earlier censuses stands unchanged and past the one-cycle age bound; its follow-on entry below carries it. The Performance measures section's three prose-only units stand at their ninth cycle; the balance section's five stand at their tenth; Code and documentation patterns #16 stands at its seventh.
 
 ## Counts
 
 | Measure | Count |
 | --- | --- |
 | Sections | 21 |
-| Rulings | 167 |
-| Measure-carrying | 69 |
+| Rulings | 168 |
+| Measure-carrying | 70 |
 | Gate-carrying | 47 |
 | Prose-only | 51 |
-| Sum check: 69 + 47 + 51 = 167 | 167 |
-| General (applicability axis) | 114 |
+| Sum check: 70 + 47 + 51 = 168 | 168 |
+| General (applicability axis) | 115 |
 | Apparatus-bound | 53 |
 | of which: venue fleet | 19 |
 | of which: standing loops | 11 |
@@ -143,6 +143,7 @@ Cycle: eleventh census. The eleventh recompute, fired by the landing that sharpe
 | Landing and records | 3 | A landing is complete only on the target ref | gate-carrying | the target ref | the expected-value ref move and ancestry read-back | general |
 | Landing and records | 4 | Cleanup is part of the landing | gate-carrying | ancestry, or patch-equivalence after a rewrite | the provenance check before deletion | general |
 | Landing and records | 5 | A migration is not landed while superseded code stands | gate-carrying | the post-landing tree | the read for the superseded form at the landing | general |
+| Landing and records | 6 | Close-out is part of completion | measure-carrying | the work record's items against their work's completion | the sweep's idle measure | general |
 | Gates | 1 | A gate scopes to the change | gate-carrying | the delta's affected modules | the gate tool's change-aware selection | general |
 | Gates | 2 | Gate work shards across the available capacity | prose-only | the available parallel capacity | none | general |
 | Gates | 3 | Union once, gate once | gate-carrying | each delta's measured pre-state | union formation and the one gate on it | general |
