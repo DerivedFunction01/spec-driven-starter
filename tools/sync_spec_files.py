@@ -6,18 +6,18 @@ verbs answer dependency queries; --deregister removes a carriage."""
 
 from __future__ import annotations
 
-import ast
 import contextlib
 import io
 import json
 import posixpath
-import re
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 from sync_graph import graph_main
+from sync_imports import (
+    imported_modules, mjs_exports, mjs_imports)
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_REGISTRY = REPO_ROOT / "var" / "config" / "spec-sync.json"
@@ -176,139 +176,6 @@ def canonical_modules(canonical: Path) -> dict[str, str]:
             dotted = dotted[: -len(".__init__")]
         modules[dotted] = rel.as_posix()
     return modules
-
-
-def imported_modules(source: Path, package: str) -> set[str]:
-    try:
-        tree = ast.parse(source.read_text(encoding="utf-8"))
-    except (OSError, SyntaxError):
-        return set()
-    found = set()
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            found.update(alias.name for alias in node.names)
-        elif isinstance(node, ast.ImportFrom):
-            if node.level:
-                parts = package.split(".") if package else []
-                keep = len(parts) - (node.level - 1)
-                base = parts[:keep] if keep > 0 else []
-                if node.module:
-                    base += node.module.split(".")
-            elif node.module:
-                base = node.module.split(".")
-            else:
-                continue
-            if base:
-                found.add(".".join(base))
-                found.update(
-                    ".".join(base + [alias.name])
-                    for alias in node.names)
-    return found
-
-
-MJS_IMPORT_RE = re.compile(
-    r"import\s+(?:(?P<names>\{[^}]*\})[^\"']*?)?from\s*"
-    r"[\"'](?P<spec>\.[^\"']+)[\"']"
-    r"|import\s*[\"'](?P<side>\.[^\"']+)[\"']"
-    r"|export\s+(?:\{[^}]*\}|\*)\s+from\s*"
-    r"[\"'](?P<reexport>\.[^\"']+)[\"']")
-MJS_EXPORT_RE = re.compile(
-    r"export\s+(?:const|let|var|function|class)\s+([A-Za-z_$][\w$]*)"
-    r"|export\s*\{([^}]*)\}")
-
-
-def _literal_spans(text: str) -> list[tuple[int, int]]:
-    """Spans of string literals, template literals, and comments.
-
-    Matches starting inside a span are text, not code.
-    """
-    spans: list[tuple[int, int]] = []
-    i, n = 0, len(text)
-    while i < n:
-        ch = text[i]
-        if ch in "'\"`":
-            start, quote = i, ch
-            i += 1
-            depth: list[int] = []
-            while i < n:
-                c = text[i]
-                if c == "\\":
-                    i += 2
-                    continue
-                if quote == "`" and c == "$" and text[i + 1 : i + 2] == "{":
-                    depth.append(1)
-                    i += 2
-                    continue
-                if depth and c == "{":
-                    depth[-1] += 1
-                elif depth and c == "}":
-                    depth[-1] -= 1
-                    if depth[-1] == 0:
-                        depth.pop()
-                elif not depth and c == quote:
-                    i += 1
-                    break
-                i += 1
-            spans.append((start, i))
-        elif ch == "/" and text[i + 1 : i + 2] == "/":
-            end = text.find("\n", i)
-            end = n if end == -1 else end
-            spans.append((i, end))
-            i = end
-        elif ch == "/" and text[i + 1 : i + 2] == "*":
-            end = text.find("*/", i + 2)
-            end = n if end == -1 else end + 2
-            spans.append((i, end))
-            i = end
-        else:
-            i += 1
-    return spans
-
-
-def mjs_imports(source: Path) -> list[tuple[str, list[str]]]:
-    """Relative imports of an .mjs source: (specifier, names)."""
-    try:
-        text = source.read_text(encoding="utf-8")
-    except OSError:
-        return []
-    spans = _literal_spans(text)
-
-    def in_literal(pos: int) -> bool:
-        return any(start <= pos < end for start, end in spans)
-
-    found = []
-    for match in MJS_IMPORT_RE.finditer(text):
-        if in_literal(match.start()):
-            continue
-        spec = (match.group("spec") or match.group("side")
-                or match.group("reexport"))
-        names = []
-        if match.group("names"):
-            for part in match.group("names").strip("{}").split(","):
-                part = part.strip()
-                if part:
-                    names.append(part.split(" as ")[0].strip())
-        found.append((spec, names))
-    return found
-
-
-def mjs_exports(source: Path) -> set[str] | None:
-    """Exported names of an .mjs source, or None when the source
-    declares no exports the check can read."""
-    try:
-        text = source.read_text(encoding="utf-8")
-    except OSError:
-        return None
-    found = set()
-    for match in MJS_EXPORT_RE.finditer(text):
-        if match.group(1):
-            found.add(match.group(1))
-        elif match.group(2):
-            for part in match.group(2).split(","):
-                part = part.strip()
-                if part:
-                    found.add(part.split(" as ")[-1].strip())
-    return found or None
 
 
 def import_gaps(registry: dict) -> list[str]:
