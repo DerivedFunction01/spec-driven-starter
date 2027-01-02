@@ -1,9 +1,10 @@
 // Scanner: asset-detail (rule ASSET-DETAIL). Measures OBJ assets
 // against their declared class floors and basis; full mechanism,
 // data contract, and adaptation in tools/gate/scanners.md.
+
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -63,8 +64,8 @@ function measureObj(full) {
   const groupCount = groups.size > 0 ? groups.size : faces > 0 ? 1 : 0;
   // Bounding ratios need the vertex coordinates; a second pass over
   // the vertex lines only.
-  let min = [Infinity, Infinity, Infinity];
-  let max = [-Infinity, -Infinity, -Infinity];
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
   for (const line of text.split(/\r?\n/)) {
     const s = line.trim();
     if (!s.startsWith("v ")) continue;
@@ -97,7 +98,10 @@ function classifyLod(rel, headerMeta) {
 }
 
 function typeKey(rel) {
-  const fn = path.basename(rel).replace(/\.[^.]+$/, "").toLowerCase();
+  const fn = path
+    .basename(rel)
+    .replace(/\.[^.]+$/, "")
+    .toLowerCase();
   return fn.replace(/_iter-\d+$/i, "").replace(/-v\d+$/i, "");
 }
 
@@ -105,21 +109,28 @@ export function scan(root) {
   const { data, badData } = loadData(root);
   const findings = [];
   if (badData) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: "tools/gate/data/asset-detail.json",
-      severity: "error",
-      category: "invalid-data",
-      detail: `data file does not parse: ${badData}`,
-    }));
-    return formatResult({ name: META.name, population: { assets: 0, classed: 0, fingerprints: 0 }, findings });
+    findings.push(
+      makeFinding({
+        rule: META.rule,
+        path: "tools/gate/data/asset-detail.json",
+        severity: "error",
+        category: "invalid-data",
+        detail: `data file does not parse: ${badData}`,
+      }),
+    );
+    return formatResult({
+      name: META.name,
+      population: { assets: 0, classed: 0, fingerprints: 0 },
+      findings,
+    });
   }
   const classMatchers = data.classes.map((c) => ({ ...c, re: new RegExp(c.match, "i") }));
   const files = [];
   for (const r of data.assetRoots) {
     for (const f of walkFiles(path.join(root, r), data.extensions)) {
       const rel = relPath(root, f);
-      if (data.exempt.some((e) => rel === e || rel.startsWith(e.endsWith("/") ? e : `${e}/`))) continue;
+      if (data.exempt.some((e) => rel === e || rel.startsWith(e.endsWith("/") ? e : `${e}/`)))
+        continue;
       files.push({ full: f, rel });
     }
   }
@@ -133,25 +144,29 @@ export function scan(root) {
   for (const { full, rel } of files) {
     const st = measureObj(full);
     if (st === null) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: rel,
-        severity: "notice",
-        category: "unreadable-skipped",
-        detail: "file could not be read; skipped",
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: rel,
+          severity: "notice",
+          category: "unreadable-skipped",
+          detail: "file could not be read; skipped",
+        }),
+      );
       continue;
     }
     const lod = classifyLod(rel, st.headerMeta);
     // Stub ban, at every class and level.
     if (st.vertices === 8 && st.faces <= 12) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: rel,
-        severity: "error",
-        category: "stub-primitive",
-        detail: `bare primitive placeholder (${st.vertices}v/${st.faces}f/${st.groups}g, ${st.bytes}B) is not an asset`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: rel,
+          severity: "error",
+          category: "stub-primitive",
+          detail: `bare primitive placeholder (${st.vertices}v/${st.faces}f/${st.groups}g, ${st.bytes}B) is not an asset`,
+        }),
+      );
     } else {
       const cls = classMatchers.find((c) => c.re.test(rel));
       if (cls) {
@@ -168,34 +183,43 @@ export function scan(root) {
         if (fl.minGroups && st.groups < minG) reasons.push(`g=${st.groups}<${minG}`);
         if (fl.minBytes && st.bytes < minB) reasons.push(`bytes=${st.bytes}<${minB}`);
         if (reasons.length > 0) {
-          findings.push(makeFinding({
-            rule: META.rule,
-            path: rel,
-            severity: "error",
-            category: "below-floor",
-            detail: `below ${cls.name} LOD${lod} floor: ${reasons.join(", ")}`,
-          }));
+          findings.push(
+            makeFinding({
+              rule: META.rule,
+              path: rel,
+              severity: "error",
+              category: "below-floor",
+              detail: `below ${cls.name} LOD${lod} floor: ${reasons.join(", ")}`,
+            }),
+          );
         }
       }
     }
     // Basis honesty.
-    const rawBasis = (st.headerMeta[data.basisKey] || "").toLowerCase().split(/[|,;\s]+/)[0].trim();
+    const rawBasis = (st.headerMeta[data.basisKey] || "")
+      .toLowerCase()
+      .split(/[|,;\s]+/)[0]
+      .trim();
     if (!rawBasis) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: rel,
-        severity: "notice",
-        category: "missing-basis",
-        detail: `no ${data.basisKey} declared in the asset header`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: rel,
+          severity: "notice",
+          category: "missing-basis",
+          detail: `no ${data.basisKey} declared in the asset header`,
+        }),
+      );
     } else if (!data.basisValues.includes(rawBasis)) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: rel,
-        severity: "error",
-        category: "invalid-basis",
-        detail: `unrecognized basis value: "${rawBasis}"`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: rel,
+          severity: "error",
+          category: "invalid-basis",
+          detail: `unrecognized basis value: "${rawBasis}"`,
+        }),
+      );
     }
     const item = { path: rel, typeKey: typeKey(rel) };
     push(fpBuckets, `${st.vertices}v:${st.faces}f:${st.groups}g:${st.ratios.join("x")}`, item);
@@ -205,13 +229,15 @@ export function scan(root) {
     if (items.length < 2) continue;
     const distinct = [...new Set(items.map((x) => x.typeKey))];
     if (distinct.length > 1) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: items[0].path,
-        severity: "error",
-        category: "template-collapse",
-        detail: `${items.length} assets across ${distinct.length} distinct identities share identical topology ${key}: ${distinct.slice(0, 6).join(", ")}`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: items[0].path,
+          severity: "error",
+          category: "template-collapse",
+          detail: `${items.length} assets across ${distinct.length} distinct identities share identical topology ${key}: ${distinct.slice(0, 6).join(", ")}`,
+        }),
+      );
     }
   }
   return formatResult({
@@ -240,18 +266,38 @@ function gridObj(n, basis) {
 const CUBE_OBJ = [
   "# basis: proxy",
   "g cube",
-  "v 0 0 0", "v 1 0 0", "v 1 1 0", "v 0 1 0",
-  "v 0 0 1", "v 1 0 1", "v 1 1 1", "v 0 1 1",
-  "f 1 2 3 4", "f 5 6 7 8", "f 1 2 6 5",
-  "f 2 3 7 6", "f 3 4 8 7", "f 4 1 5 8",
+  "v 0 0 0",
+  "v 1 0 0",
+  "v 1 1 0",
+  "v 0 1 0",
+  "v 0 0 1",
+  "v 1 0 1",
+  "v 1 1 1",
+  "v 0 1 1",
+  "f 1 2 3 4",
+  "f 5 6 7 8",
+  "f 1 2 6 5",
+  "f 2 3 7 6",
+  "f 3 4 8 7",
+  "f 4 1 5 8",
   "",
 ].join("\n");
 
 export function selfTest() {
   return withTempDir("gate_assetdetail_", (dir) => {
-    writeFile(dir, "tools/gate/data/asset-detail.json", JSON.stringify({
-      classes: [{ name: "panel", match: "panel", floors: { minVertices: 50, minFaces: 100, minGroups: 1, minBytes: 500 } }],
-    }));
+    writeFile(
+      dir,
+      "tools/gate/data/asset-detail.json",
+      JSON.stringify({
+        classes: [
+          {
+            name: "panel",
+            match: "panel",
+            floors: { minVertices: 50, minFaces: 100, minGroups: 1, minBytes: 500 },
+          },
+        ],
+      }),
+    );
     writeFile(dir, "assets/panel-a.obj", gridObj(8, "documented"));
     assert.equal(scan(dir).verdict, "PASS");
     // A bare cube convicts under the stub ban.
@@ -269,7 +315,11 @@ export function selfTest() {
     fs.rmSync(path.join(dir, "assets/other-a.obj"));
     writeFile(dir, "assets/panel-a.obj", gridObj(8, "invented"));
     assert.equal(scan(dir).verdict, "FAIL");
-    writeFile(dir, "assets/panel-a.obj", gridObj(8, "documented").replace("# basis: documented\n", ""));
+    writeFile(
+      dir,
+      "assets/panel-a.obj",
+      gridObj(8, "documented").replace("# basis: documented\n", ""),
+    );
     const noticed = scan(dir);
     assert.equal(noticed.verdict, "PASS");
     assert.equal(noticed.notices, 1);

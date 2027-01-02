@@ -5,30 +5,61 @@
 const NAME_START = /[\p{L}_]/u;
 const NAME_PART = /[\p{L}\p{N}_]/u;
 const MULTI_OPS = [
-  "**=", "//=", "==", "!=", "<=", ">=", ":=", "->", "**", "//",
-  "<<", ">>", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "...",
+  "**=",
+  "//=",
+  "==",
+  "!=",
+  "<=",
+  ">=",
+  ":=",
+  "->",
+  "**",
+  "//",
+  "<<",
+  ">>",
+  "+=",
+  "-=",
+  "*=",
+  "/=",
+  "%=",
+  "&=",
+  "|=",
+  "^=",
+  "...",
 ];
 
-function decodeString(raw, prefix, quote, triple) {
+function decodeString(raw, prefix, _quote, _triple) {
   let body = raw;
   const isRaw = prefix.toLowerCase().includes("r");
   if (!isRaw) {
-    body = body.replace(/\\(x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[0-7]{1,3}|.)/gs, (m, g) => {
-      switch (g[0]) {
-        case "n": return "\n";
-        case "t": return "\t";
-        case "r": return "\r";
-        case "\\": return "\\";
-        case "'": return "'";
-        case '"': return '"';
-        case "x": return String.fromCharCode(parseInt(g.slice(1), 16));
-        case "u": return String.fromCharCode(parseInt(g.slice(1), 16));
-        case "U": return String.fromCodePoint(parseInt(g.slice(1), 16));
-        default:
-          if (/^[0-7]+$/.test(g)) return String.fromCharCode(parseInt(g, 8));
-          return "\\" + g;
-      }
-    });
+    body = body.replace(
+      /\\(x[0-9a-fA-F]{2}|u[0-9a-fA-F]{4}|U[0-9a-fA-F]{8}|[0-7]{1,3}|.)/gs,
+      (_m, g) => {
+        switch (g[0]) {
+          case "n":
+            return "\n";
+          case "t":
+            return "\t";
+          case "r":
+            return "\r";
+          case "\\":
+            return "\\";
+          case "'":
+            return "'";
+          case '"':
+            return '"';
+          case "x":
+            return String.fromCharCode(parseInt(g.slice(1), 16));
+          case "u":
+            return String.fromCharCode(parseInt(g.slice(1), 16));
+          case "U":
+            return String.fromCodePoint(parseInt(g.slice(1), 16));
+          default:
+            if (/^[0-7]+$/.test(g)) return String.fromCharCode(parseInt(g, 8));
+            return `\\${g}`;
+        }
+      },
+    );
   }
   return body;
 }
@@ -238,8 +269,11 @@ export function parseBlocks(lines) {
       const toks = ln.tokens;
       const isDef =
         (toks[0].t === "name" && toks[0].v === "def") ||
-        (toks[0].t === "name" && toks[0].v === "async" &&
-          toks[1] && toks[1].t === "name" && toks[1].v === "def");
+        (toks[0].t === "name" &&
+          toks[0].v === "async" &&
+          toks[1] &&
+          toks[1].t === "name" &&
+          toks[1].v === "def");
       const isClass = toks[0].t === "name" && toks[0].v === "class";
       if (toks[0].t === "op" && toks[0].v === "@") {
         pendingDecorators.push({ tokens: toks, line: ln.line });
@@ -247,9 +281,7 @@ export function parseBlocks(lines) {
         continue;
       }
       if (isDef || isClass) {
-        const kwIdx = toks.findIndex(
-          (t) => t.t === "name" && (t.v === "def" || t.v === "class"),
-        );
+        const kwIdx = toks.findIndex((t) => t.t === "name" && (t.v === "def" || t.v === "class"));
         const nameTok = toks.slice(kwIdx + 1).find((t) => t.t === "name");
         const child = {
           kind: isDef ? "def" : "class",

@@ -5,11 +5,28 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatResult, makeFinding, runScannerCli, withTempDir, writeFile } from "../common.mjs";
-import { CODE_SUFFIXES, readLinesStrict, relPosix, suffixOf, trackedPaths, walkTracked } from "../population.mjs";
+import {
+  CODE_SUFFIXES,
+  readLinesStrict,
+  relPosix,
+  trackedPaths,
+  walkTracked,
+} from "../population.mjs";
 
 const SCAN_SUFFIXES = [
-  ".py", ".md", ".toml", ".yaml", ".yml", ".json", ".ts",
-  ".tsx", ".js", ".mjs", ".sh", ".tmpl", ".txt",
+  ".py",
+  ".md",
+  ".toml",
+  ".yaml",
+  ".yml",
+  ".json",
+  ".ts",
+  ".tsx",
+  ".js",
+  ".mjs",
+  ".sh",
+  ".tmpl",
+  ".txt",
 ];
 const EXTRA_FILES = [".gitignore"];
 
@@ -25,7 +42,7 @@ export const EXCEPTION_FILES = ["tools/gate/capture-rendered.mjs"];
 
 const MARKER = "portability" + "-exception:";
 const EXCEPTION_DIRECTIVE_RE = new RegExp(
-  MARKER.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*(\\S+)\\s+—\\s+(\\S.*)$",
+  `${MARKER.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*(\\S+)\\s+—\\s+(\\S.*)$`,
 );
 
 // Python \w is Unicode-aware; this class is its JS form.
@@ -37,28 +54,19 @@ const PATH_TAIL = `${TAIL}+(?:/${TAIL}+)*`;
 // Pattern sources are built from fragments, as in the
 // Python form, so this file's own text never forms a
 // full match under its own legs.
-const ABS_HOME_RE = new RegExp(BOUNDARY + "/h" + "ome/" + PATH_TAIL, "gu");
-const ABS_USERS_RE = new RegExp(BOUNDARY + "/U" + "sers/" + PATH_TAIL, "gu");
-const ABS_OPT_RE = new RegExp(BOUNDARY + "/o" + "pt/" + PATH_TAIL, "gu");
-const ABS_TMP_RE = new RegExp(BOUNDARY + "/t" + "mp/" + PATH_TAIL, "gu");
-const DRIVE_RE = new RegExp(
-  `(?<!${W})[A-Za-z]` + ":" + "\\\\" + `|(?<=[\\s"'(=])[A-Za-z]` + ":" + "/",
-  "gu",
-);
-const TILDE_RE = new RegExp(
-  BOUNDARY + "~/" + TAIL + `(?:${W}|[./-])*`,
-  "gu",
-);
+const ABS_HOME_RE = new RegExp(`${BOUNDARY}/home/${PATH_TAIL}`, "gu");
+const ABS_USERS_RE = new RegExp(`${BOUNDARY}/Users/${PATH_TAIL}`, "gu");
+const ABS_OPT_RE = new RegExp(`${BOUNDARY}/opt/${PATH_TAIL}`, "gu");
+const ABS_TMP_RE = new RegExp(`${BOUNDARY}/tmp/${PATH_TAIL}`, "gu");
+const DRIVE_RE = new RegExp(`(?<!${W})[A-Za-z]:\\\\|(?<=[\\s"'(=])[A-Za-z]:/`, "gu");
+const TILDE_RE = new RegExp(`${BOUNDARY}~/${TAIL}(?:${W}|[./-])*`, "gu");
 const PLAN_FILE_RE = new RegExp(
   "\\.plans/(?!finished/)[\\w.-]+\\.(?:md|json|ya?ml)" +
     "|\\.plans/(?!finished/)[\\w.-]+/" +
     "|\\.plans/finished/[\\w.-]+\\.(?:md|json|ya?ml)",
   "g",
 );
-const DATED_MEMORY_RE = new RegExp(
-  BOUNDARY + "mem" + "ory/\\d{4}-\\d{2}-\\d{2}",
-  "gu",
-);
+const DATED_MEMORY_RE = new RegExp(`${BOUNDARY}memory/\\d{4}-\\d{2}-\\d{2}`, "gu");
 
 const GENERIC_LEGS = [
   ["portability/abs-path", ABS_HOME_RE],
@@ -77,9 +85,7 @@ const DEFAULT_REPO_SET_PATH = "var/config/repo-set.txt";
 // The one literal-parsing home's semantics (denylist_match
 // in the Python form): strip, skip blanks and comments.
 export function parseLiterals(lines) {
-  return lines
-    .map((l) => l.trim())
-    .filter((l) => l.length > 0 && !l.startsWith("#"));
+  return lines.map((l) => l.trim()).filter((l) => l.length > 0 && !l.startsWith("#"));
 }
 
 // The tracked file set the text scanners share, sans the
@@ -256,10 +262,7 @@ function selfTest() {
       JSON.stringify(["portability/untracked-ref"]),
     "specific plan file",
   );
-  expect(
-    scanText("plans live under .plans/ here\n").verdict === "PASS",
-    "bare plans directory",
-  );
+  expect(scanText("plans live under .plans/ here\n").verdict === "PASS", "bare plans directory");
   expect(
     JSON.stringify(rulesOf(scanText("logged in memory/" + "2026-01-01\n"))) ===
       JSON.stringify(["portability/untracked-ref"]),
@@ -283,8 +286,7 @@ function selfTest() {
     writeFile(dir, "notes.md", "the other-repo gate runs nightly\n");
     const res = scan(dir);
     expect(
-      JSON.stringify(rulesOf(res)) ===
-        JSON.stringify(["portability/external-repo-ref"]),
+      JSON.stringify(rulesOf(res)) === JSON.stringify(["portability/external-repo-ref"]),
       "repo-set code reference",
     );
     expect(res.findings[0].path === "tool.py", "repo-set finding path");
@@ -300,7 +302,9 @@ function selfTest() {
     writeFile(
       dir,
       "tool.py",
-      "# " + "portability" + "-exception: other-repo — programme declarations\n" +
+      "# " +
+        "portability" +
+        "-exception: other-repo — programme declarations\n" +
         "TARGET = 'other-repo'\n",
     );
     const rs = rulesOf(scan(dir));
@@ -313,7 +317,9 @@ function selfTest() {
     writeFile(
       dir,
       "registry.py",
-      "# " + "portability" + "-exception: other-repo — programme declarations\n" +
+      "# " +
+        "portability" +
+        "-exception: other-repo — programme declarations\n" +
         "PROGRAMMES = ('other-repo',)\n",
     );
     const res = scan(dir, { exceptionFiles: ["registry.py"] });

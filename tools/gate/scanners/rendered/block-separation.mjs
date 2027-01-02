@@ -1,8 +1,9 @@
 // Rendered snapshot consumer: block-separation. Grades the family's
 // recorded evidence under the capture contract; see
 // tools/gate/rendered-contract.md for the family form.
-import { gradeRendered, renderedSelfTest } from "../../rendered-snapshot.mjs";
+
 import { runScannerCli } from "../../common.mjs";
+import { gradeRendered, renderedSelfTest } from "../../rendered-snapshot.mjs";
 
 export const META = {
   name: "block-separation",

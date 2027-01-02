@@ -1,10 +1,10 @@
 #!/usr/bin/env node
+import assert from "node:assert/strict";
 // Scanner: duplicate-labels (rule DUPLICATE-LABELS).
 // Full mechanism, data contract, and lift notes in
 // tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -46,13 +46,15 @@ export function scan(root) {
     }
     for (const [lbl, cnt] of counts.entries()) {
       if (cnt > 1) {
-        findings.push(makeFinding({
-          rule: META.rule,
-          path: relPath(root, full),
-          severity: "notice",
-          category: "duplicate-aria-label",
-          detail: `aria-label "${lbl}" appears ${cnt} times in one file`,
-        }));
+        findings.push(
+          makeFinding({
+            rule: META.rule,
+            path: relPath(root, full),
+            severity: "notice",
+            category: "duplicate-aria-label",
+            detail: `aria-label "${lbl}" appears ${cnt} times in one file`,
+          }),
+        );
       }
     }
   }
@@ -65,9 +67,17 @@ export function scan(root) {
 
 export function selfTest() {
   return withTempDir("gate_duplbl_", (dir) => {
-    writeFile(dir, "src/shell/ok.tsx", "<button aria-label=\"Open menu\"/><button aria-label=\"Close menu\"/>\n");
+    writeFile(
+      dir,
+      "src/shell/ok.tsx",
+      '<button aria-label="Open menu"/><button aria-label="Close menu"/>\n',
+    );
     assert.equal(scan(dir).notices, 0);
-    writeFile(dir, "src/shell/dup.tsx", "<button aria-label=\"Close\"/><button aria-label=\"Close\"/>\n");
+    writeFile(
+      dir,
+      "src/shell/dup.tsx",
+      '<button aria-label="Close"/><button aria-label="Close"/>\n',
+    );
     assert.equal(scan(dir).notices, 1);
     return true;
   });

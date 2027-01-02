@@ -19,6 +19,46 @@ forms of that defect; a scanner whose data contract
 carries one is defective in form, and the cure retires
 the form rather than lowering the face.
 
+## The biome leg and the gate tree's lint contract
+
+The runner carries one lint leg beside its scanner
+legs: a target carrying a biome contract (a biome.json
+at its root and the pinned binary in its node_modules)
+is linted whole-tree by that contract, PASS only on
+exit code 0, warnings riding as notices; a target
+carrying neither has no biome leg. The binary is the
+target's own, never a global install.
+
+The gate tree's own lint contract is the overrides
+entry below, which every biome-carrying target applies
+verbatim to its own biome.json (the config file is the
+repo's own; the entry's text is the machinery's). The
+two rules it disables are the machinery's legitimate
+idioms: assignment inside a global regex's exec loop,
+and control characters in the population module's
+line-boundary regex, whose subject is control
+characters.
+
+```json
+"overrides": [
+  {
+    "includes": ["tools/gate/**"],
+    "linter": {
+      "rules": {
+        "suspicious": {
+          "noAssignInExpressions": "off",
+          "noControlCharactersInRegex": "off"
+        }
+      }
+    }
+  }
+]
+```
+
+Per-site classes narrower than a rule (a literal that
+is test data, a deliberate RegExp construction) ride
+biome-ignore comments at the site, never this entry.
+
 ## asset-detail
 
 Scanner: asset-detail

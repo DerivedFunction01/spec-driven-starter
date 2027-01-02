@@ -1,9 +1,10 @@
 // Shared base for the rendered snapshot family: load,
 // validate, and grade one family's evidence snapshot under
 // the capture contract (rendered-contract.md). Pure stdlib.
+
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import {
   formatResult,
@@ -70,9 +71,7 @@ export function validateSnapshot(familyName, data) {
     );
   }
   if (data.scanner !== familyName) {
-    problems.push(
-      `envelope: scanner is ${JSON.stringify(data.scanner)}, expected "${familyName}"`,
-    );
+    problems.push(`envelope: scanner is ${JSON.stringify(data.scanner)}, expected "${familyName}"`);
   }
   if (data.facts && typeof data.facts === "object") {
     checkFields(data.facts, fam.facts_required, "facts", problems);
@@ -103,10 +102,7 @@ export function validateSnapshot(familyName, data) {
 }
 
 export function snapshotRel(familyName) {
-  return path.posix.join(
-    SNAPSHOT_SCHEMA.snapshot_dir,
-    SNAPSHOT_SCHEMA.families[familyName].file,
-  );
+  return path.posix.join(SNAPSHOT_SCHEMA.snapshot_dir, SNAPSHOT_SCHEMA.families[familyName].file);
 }
 
 // Load and classify one family's snapshot: missing, invalid,
@@ -141,15 +137,29 @@ export function gradeRendered(root, meta) {
         detail: `${meta.blurb} - FAIL_CLOSED: required rendered evidence snapshot missing; capture and attach ${rel}`,
       }),
     );
-    return formatResult({ name: familyName, population: { snapshot: 0, mode: "missing-snapshot" }, findings });
+    return formatResult({
+      name: familyName,
+      population: { snapshot: 0, mode: "missing-snapshot" },
+      findings,
+    });
   }
   if (state === "invalid") {
     for (const p of problems) {
       findings.push(
-        makeFinding({ rule: meta.rule, path: rel, severity: "error", category: "invalid-snapshot", detail: p }),
+        makeFinding({
+          rule: meta.rule,
+          path: rel,
+          severity: "error",
+          category: "invalid-snapshot",
+          detail: p,
+        }),
       );
     }
-    return formatResult({ name: familyName, population: { snapshot: 1, mode: "invalid-snapshot" }, findings });
+    return formatResult({
+      name: familyName,
+      population: { snapshot: 1, mode: "invalid-snapshot" },
+      findings,
+    });
   }
   const fp = snapshot.artifact_sha256;
   const artifactFull = path.join(root, snapshot.artifact);
@@ -173,7 +183,8 @@ export function gradeRendered(root, meta) {
         path: rel,
         severity: "notice",
         category: "freshness-unverified",
-        detail: "snapshot carries no fingerprint for an artifact in this tree; freshness is unverified",
+        detail:
+          "snapshot carries no fingerprint for an artifact in this tree; freshness is unverified",
       }),
     );
   }
@@ -208,7 +219,10 @@ export function renderedSelfTest(meta, extraFn = null) {
     const clean = fs.readFileSync(path.join(FIXTURES_DIR, `${meta.name}.clean.json`), "utf8");
     writeFile(dir, rel, clean);
     assert.equal(gradeRendered(dir, meta).verdict, "PASS");
-    const convictedRaw = fs.readFileSync(path.join(FIXTURES_DIR, `${meta.name}.convicted.json`), "utf8");
+    const convictedRaw = fs.readFileSync(
+      path.join(FIXTURES_DIR, `${meta.name}.convicted.json`),
+      "utf8",
+    );
     writeFile(dir, rel, convictedRaw);
     const convicted = gradeRendered(dir, meta);
     assert.equal(convicted.verdict, "FAIL");

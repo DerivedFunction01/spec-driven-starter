@@ -1,10 +1,10 @@
 #!/usr/bin/env node
+import assert from "node:assert/strict";
 // Scanner: import-boundary (rule IMPORT-BOUNDARY).
 // Full mechanism, data contract, and lift notes in
 // tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -20,8 +20,7 @@ import {
 export const META = { name: "import-boundary", rule: "IMPORT-BOUNDARY" };
 
 const DEFAULT_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"];
-const SPECIFIER_RE =
-  /(?:\bfrom\s+|\bimport\s*\(?\s*|\brequire\s*\(\s*)["']([^"']+)["']/g;
+const SPECIFIER_RE = /(?:\bfrom\s+|\bimport\s*\(?\s*|\brequire\s*\(\s*)["']([^"']+)["']/g;
 
 function loadConfig(root) {
   const p = path.join(root, "tools", "gate", "data", `${META.name}.json`);
@@ -54,24 +53,29 @@ export function scan(root) {
   const findings = [];
   const { config, error } = loadConfig(root);
   if (error) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: `tools/gate/data/${META.name}.json`,
-      severity: "error",
-      category: "config-parse",
-      detail: `data file does not parse: ${error}`,
-    }));
+    findings.push(
+      makeFinding({
+        rule: META.rule,
+        path: `tools/gate/data/${META.name}.json`,
+        severity: "error",
+        category: "config-parse",
+        detail: `data file does not parse: ${error}`,
+      }),
+    );
     return formatResult({ name: META.name, population: { zones: 0, files: 0 }, findings });
   }
   const zones = config && Array.isArray(config.zones) ? config.zones : [];
   if (zones.length === 0) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: ".",
-      severity: "notice",
-      category: "no-config",
-      detail: "no zone map provisioned at tools/gate/data/import-boundary.json; leg ran unconfigured",
-    }));
+    findings.push(
+      makeFinding({
+        rule: META.rule,
+        path: ".",
+        severity: "notice",
+        category: "no-config",
+        detail:
+          "no zone map provisioned at tools/gate/data/import-boundary.json; leg ran unconfigured",
+      }),
+    );
     return formatResult({ name: META.name, population: { zones: 0, files: 0 }, findings });
   }
   const exts = Array.isArray(config.extensions) ? config.extensions : DEFAULT_EXTENSIONS;
@@ -81,24 +85,28 @@ export function scan(root) {
   for (const zone of zones) {
     const zoneDir = path.join(root, zone.dir);
     if (!fs.existsSync(zoneDir)) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: zone.dir,
-        severity: "error",
-        category: "fail-closed",
-        detail: `declared zone "${zone.name}" directory does not exist`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: zone.dir,
+          severity: "error",
+          category: "fail-closed",
+          detail: `declared zone "${zone.name}" directory does not exist`,
+        }),
+      );
       continue;
     }
     const files = walkFiles(zoneDir, exts);
     if (files.length === 0) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: zone.dir,
-        severity: "error",
-        category: "fail-closed",
-        detail: `declared zone "${zone.name}" holds no source files`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: zone.dir,
+          severity: "error",
+          category: "fail-closed",
+          detail: `declared zone "${zone.name}" holds no source files`,
+        }),
+      );
       continue;
     }
     const forbidden = new Set(Array.isArray(zone.mayNotImport) ? zone.mayNotImport : []);
@@ -108,13 +116,15 @@ export function scan(root) {
       const fromRel = relPath(root, full);
       const rawText = readTextSafe(full);
       if (rawText === null) {
-        findings.push(makeFinding({
-          rule: META.rule,
-          path: fromRel,
-          severity: "notice",
-          category: "unreadable-skipped",
-          detail: "file could not be read; skipped",
-        }));
+        findings.push(
+          makeFinding({
+            rule: META.rule,
+            path: fromRel,
+            severity: "notice",
+            category: "unreadable-skipped",
+            detail: "file could not be read; skipped",
+          }),
+        );
         continue;
       }
       const lines = rawText.split(/\r?\n/);
@@ -130,14 +140,16 @@ export function scan(root) {
           const target = zoneOf(zones, resolveSpecifier(fromRel, spec));
           if (!target || target.name === zone.name) continue;
           if (forbidden.has("*") || forbidden.has(target.name)) {
-            findings.push(makeFinding({
-              rule: META.rule,
-              path: fromRel,
-              line: i + 1,
-              severity: "error",
-              category: "cross-boundary",
-              detail: `zone "${zone.name}" imports zone "${target.name}" via "${spec}"`,
-            }));
+            findings.push(
+              makeFinding({
+                rule: META.rule,
+                path: fromRel,
+                line: i + 1,
+                severity: "error",
+                category: "cross-boundary",
+                detail: `zone "${zone.name}" imports zone "${target.name}" via "${spec}"`,
+              }),
+            );
           }
         }
       }
@@ -174,16 +186,16 @@ export function selfTest() {
     const clean = path.join(td, "clean");
     writeCfg(clean);
     writeFile(clean, "src/models/a.ts", "export const a = 1;\n");
-    writeFile(clean, "src/core/b.ts", "import { a } from \"../models/a\";\nexport const b = a;\n");
-    writeFile(clean, "src/adapters/c.ts", "import { b } from \"../core/b\";\nexport const c = b;\n");
-    writeFile(clean, "src/shell/d.ts", "import { c } from \"../adapters/c\";\nexport const d = c;\n");
+    writeFile(clean, "src/core/b.ts", 'import { a } from "../models/a";\nexport const b = a;\n');
+    writeFile(clean, "src/adapters/c.ts", 'import { b } from "../core/b";\nexport const c = b;\n');
+    writeFile(clean, "src/shell/d.ts", 'import { c } from "../adapters/c";\nexport const d = c;\n');
     assert.equal(scan(clean).verdict, "PASS");
 
     // Seeded violations: a leaf importing up, and core importing shell.
     const dirty = path.join(td, "dirty");
     writeCfg(dirty);
-    writeFile(dirty, "src/models/a.ts", "import { x } from \"../shell/x\";\nexport const a = x;\n");
-    writeFile(dirty, "src/core/b.ts", "import { x } from \"../shell/x\";\nexport const b = x;\n");
+    writeFile(dirty, "src/models/a.ts", 'import { x } from "../shell/x";\nexport const a = x;\n');
+    writeFile(dirty, "src/core/b.ts", 'import { x } from "../shell/x";\nexport const b = x;\n');
     writeFile(dirty, "src/adapters/c.ts", "export const c = 1;\n");
     writeFile(dirty, "src/shell/x.ts", "export const x = 1;\n");
     const dirtyRes = scan(dirty);

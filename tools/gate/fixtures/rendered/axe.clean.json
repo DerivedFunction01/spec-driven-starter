@@ -6,12 +6,7 @@
   "artifact_sha256": "",
   "instrument": "fixture",
   "facts": {
-    "checks_run": [
-      "html-lang",
-      "img-alt",
-      "duplicate-ids",
-      "button-accessible-name"
-    ],
+    "checks_run": ["html-lang", "img-alt", "duplicate-ids", "button-accessible-name"],
     "counts": {
       "imgs": 3,
       "buttons": 5,

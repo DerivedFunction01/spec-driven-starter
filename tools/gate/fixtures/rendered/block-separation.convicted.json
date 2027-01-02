@@ -9,7 +9,5 @@
     "sections_checked": 6,
     "overlap_pairs": 0
   },
-  "violations": [
-    "Sibling sections overlap (SECTION#kits vs SECTION#summary)"
-  ]
+  "violations": ["Sibling sections overlap (SECTION#kits vs SECTION#summary)"]
 }

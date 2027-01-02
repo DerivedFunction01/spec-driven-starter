@@ -1,10 +1,10 @@
 #!/usr/bin/env node
+import assert from "node:assert/strict";
 // Scanner: chrome-membership (rule CHROME-MEMBERSHIP).
 // Full mechanism, data contract, and lift notes in
 // tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -28,47 +28,55 @@ export function scan(root) {
   const findings = [];
   const { config, error } = loadConfig(root);
   if (error) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: `tools/gate/data/${META.name}.json`,
-      severity: "error",
-      category: "config-parse",
-      detail: `data file does not parse: ${error}`,
-    }));
+    findings.push(
+      makeFinding({
+        rule: META.rule,
+        path: `tools/gate/data/${META.name}.json`,
+        severity: "error",
+        category: "config-parse",
+        detail: `data file does not parse: ${error}`,
+      }),
+    );
     return formatResult({ name: META.name, population: { checks: 0 }, findings });
   }
   const required = config && Array.isArray(config.required) ? config.required : [];
   const retired = config && Array.isArray(config.retired) ? config.retired : [];
   if (required.length === 0 && retired.length === 0) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: ".",
-      severity: "notice",
-      category: "no-config",
-      detail: "no required or retired homes provisioned; leg ran unconfigured",
-    }));
+    findings.push(
+      makeFinding({
+        rule: META.rule,
+        path: ".",
+        severity: "notice",
+        category: "no-config",
+        detail: "no required or retired homes provisioned; leg ran unconfigured",
+      }),
+    );
     return formatResult({ name: META.name, population: { checks: 0 }, findings });
   }
   for (const rel of required) {
     if (!fs.existsSync(path.join(root, rel))) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: rel,
-        severity: "error",
-        category: "missing-home",
-        detail: `required surface home ${rel} does not stand`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: rel,
+          severity: "error",
+          category: "missing-home",
+          detail: `required surface home ${rel} does not stand`,
+        }),
+      );
     }
   }
   for (const rel of retired) {
     if (fs.existsSync(path.join(root, rel))) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: rel,
-        severity: "error",
-        category: "retired-home",
-        detail: `retired surface home ${rel} stands again`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: rel,
+          severity: "error",
+          category: "retired-home",
+          detail: `retired surface home ${rel} stands again`,
+        }),
+      );
     }
   }
   return formatResult({

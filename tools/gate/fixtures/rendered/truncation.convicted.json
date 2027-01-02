@@ -9,7 +9,5 @@
     "elements_checked": 14,
     "clipped_count": 0
   },
-  "violations": [
-    "Clipped label (184px > 96px): Quarterly reconciliation summary"
-  ]
+  "violations": ["Clipped label (184px > 96px): Quarterly reconciliation summary"]
 }

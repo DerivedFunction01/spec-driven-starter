@@ -23,7 +23,9 @@ function findBrowsers() {
   if (fs.existsSync(cache)) {
     const dirs = fs.readdirSync(cache).sort().reverse();
     for (const d of dirs) {
-      candidates.push(path.join(cache, d, "chrome-headless-shell-linux64", "chrome-headless-shell"));
+      candidates.push(
+        path.join(cache, d, "chrome-headless-shell-linux64", "chrome-headless-shell"),
+      );
     }
     for (const d of dirs) {
       candidates.push(path.join(cache, d, "chrome-linux", "chrome"));
@@ -53,7 +55,8 @@ class Cdp {
         else resolve(msg.result);
       } else if (msg.method) {
         for (const l of this.listeners) {
-          if (l.method === msg.method && (!l.sessionId || l.sessionId === msg.sessionId)) l.fn(msg.params);
+          if (l.method === msg.method && (!l.sessionId || l.sessionId === msg.sessionId))
+            l.fn(msg.params);
         }
       }
     });
@@ -92,12 +95,21 @@ class Cdp {
 async function launchOne(bin) {
   const proc = spawn(
     bin,
-    ["--remote-debugging-port=0", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "about:blank"],
+    [
+      "--remote-debugging-port=0",
+      "--disable-gpu",
+      "--no-sandbox",
+      "--disable-dev-shm-usage",
+      "about:blank",
+    ],
     { stdio: ["ignore", "ignore", "pipe"] },
   );
   const wsUrl = await new Promise((resolve, reject) => {
     let buf = "";
-    const timer = setTimeout(() => reject(new Error("browser did not announce a DevTools socket")), 20000);
+    const timer = setTimeout(
+      () => reject(new Error("browser did not announce a DevTools socket")),
+      20000,
+    );
     proc.stderr.on("data", (chunk) => {
       buf += chunk;
       const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
@@ -127,12 +139,17 @@ async function launchBrowser(candidates) {
 // self-contained and returns plain JSON-able data.
 function axeMeasure() {
   const violations = [];
-  if (!document.documentElement.getAttribute("lang")) violations.push("html element missing lang attribute");
+  if (!document.documentElement.getAttribute("lang"))
+    violations.push("html element missing lang attribute");
   const imgs = [...document.querySelectorAll("img")];
-  const missingAlt = imgs.filter((i) => !i.hasAttribute("alt") && i.getAttribute("role") !== "presentation");
-  if (missingAlt.length > 0) violations.push(`${missingAlt.length} <img> element(s) missing alt attribute`);
+  const missingAlt = imgs.filter(
+    (i) => !i.hasAttribute("alt") && i.getAttribute("role") !== "presentation",
+  );
+  if (missingAlt.length > 0)
+    violations.push(`${missingAlt.length} <img> element(s) missing alt attribute`);
   const ids = new Map();
-  for (const el of document.querySelectorAll("[id]")) if (el.id) ids.set(el.id, (ids.get(el.id) || 0) + 1);
+  for (const el of document.querySelectorAll("[id]"))
+    if (el.id) ids.set(el.id, (ids.get(el.id) || 0) + 1);
   const dupIds = [...ids.entries()].filter(([, c]) => c > 1).map(([id]) => id);
   if (dupIds.length > 0) violations.push(`Duplicate DOM ids: ${dupIds.join(", ")}`);
   const buttons = [...document.querySelectorAll("button")].filter((b) => {
@@ -140,10 +157,14 @@ function axeMeasure() {
     return r.width > 0 && r.height > 0;
   });
   const unlabeled = buttons.filter((b) => {
-    const name = (b.textContent || "").trim() || (b.getAttribute("aria-label") || "").trim() || (b.getAttribute("title") || "").trim();
+    const name =
+      (b.textContent || "").trim() ||
+      (b.getAttribute("aria-label") || "").trim() ||
+      (b.getAttribute("title") || "").trim();
     return !name;
   });
-  if (unlabeled.length > 0) violations.push(`${unlabeled.length} visible button(s) missing accessible name`);
+  if (unlabeled.length > 0)
+    violations.push(`${unlabeled.length} visible button(s) missing accessible name`);
   return {
     checks_run: ["html-lang", "img-alt", "duplicate-ids", "button-accessible-name"],
     counts: { imgs: imgs.length, buttons: buttons.length, ids: ids.size, dup_ids: dupIds.length },
@@ -163,9 +184,16 @@ function separationMeasure(selector) {
       if (nodes[i].contains(nodes[j]) || nodes[j].contains(nodes[i])) continue;
       const a = nodes[i].getBoundingClientRect();
       const b = nodes[j].getBoundingClientRect();
-      if (a.left < b.right - 2 && a.right > b.left + 2 && a.top < b.bottom - 2 && a.bottom > b.top + 2) {
+      if (
+        a.left < b.right - 2 &&
+        a.right > b.left + 2 &&
+        a.top < b.bottom - 2 &&
+        a.bottom > b.top + 2
+      ) {
         overlapPairs += 1;
-        violations.push(`Sibling sections overlap (${nodes[i].tagName}#${nodes[i].id} vs ${nodes[j].tagName}#${nodes[j].id})`);
+        violations.push(
+          `Sibling sections overlap (${nodes[i].tagName}#${nodes[i].id} vs ${nodes[j].tagName}#${nodes[j].id})`,
+        );
       }
     }
   }
@@ -208,7 +236,9 @@ function truncationMeasure(selectors) {
     const style = window.getComputedStyle(el);
     if (el.scrollWidth > el.clientWidth + 4 && style.overflowX === "hidden") {
       clipped += 1;
-      violations.push(`Clipped label (${el.scrollWidth}px > ${el.clientWidth}px): ${(el.textContent || "").trim().slice(0, 40)}`);
+      violations.push(
+        `Clipped label (${el.scrollWidth}px > ${el.clientWidth}px): ${(el.textContent || "").trim().slice(0, 40)}`,
+      );
     }
   }
   return { elements_checked: els.length, clipped_count: clipped, violations };
@@ -275,7 +305,9 @@ async function main() {
     }
   }
   if (!config.artifact) {
-    console.error("capture-rendered: no artifact declared in the capture configuration and no default artifact found");
+    console.error(
+      "capture-rendered: no artifact declared in the capture configuration and no default artifact found",
+    );
     process.exit(1);
   }
   const artifactFull = path.join(target, config.artifact);
@@ -285,7 +317,9 @@ async function main() {
 
   const candidates = findBrowsers();
   if (candidates.length === 0) {
-    console.error("capture-rendered: no Chromium executable found (CHROMIUM_PATH, the Playwright cache, /opt/meta-chromium and the system browser paths searched); capture is the consuming programme's act with its own instrument"); // portability-exception: /opt/meta-chromium — a discovery root named in the no-browser message
+    console.error(
+      "capture-rendered: no Chromium executable found (CHROMIUM_PATH, the Playwright cache, /opt/meta-chromium and the system browser paths searched); capture is the consuming programme's act with its own instrument",
+    ); // portability-exception: /opt/meta-chromium — a discovery root named in the no-browser message
     process.exit(1);
   }
   const { proc, cdp } = await launchBrowser(candidates);
@@ -304,8 +338,13 @@ async function main() {
 
     const evaluate = async (fn, ...fnArgs) => {
       const expr = `(${fn.toString()})(${fnArgs.map((a) => JSON.stringify(a)).join(", ")})`;
-      const r = await cdp.send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true }, S);
-      if (r.exceptionDetails) throw new Error(`page evaluation failed: ${r.exceptionDetails.text || "unknown"}`);
+      const r = await cdp.send(
+        "Runtime.evaluate",
+        { expression: expr, returnByValue: true, awaitPromise: true },
+        S,
+      );
+      if (r.exceptionDetails)
+        throw new Error(`page evaluation failed: ${r.exceptionDetails.text || "unknown"}`);
       return r.result.value;
     };
     const navigate = async () => {
@@ -340,16 +379,31 @@ async function main() {
     for (let i = 0; i < clickTargets.length; i += 1) {
       const c = clickTargets[i];
       try {
-        await cdp.send("Input.dispatchMouseEvent", { type: "mousePressed", x: c.x, y: c.y, button: "left", clickCount: 1 }, S);
-        await cdp.send("Input.dispatchMouseEvent", { type: "mouseReleased", x: c.x, y: c.y, button: "left", clickCount: 1 }, S);
+        await cdp.send(
+          "Input.dispatchMouseEvent",
+          { type: "mousePressed", x: c.x, y: c.y, button: "left", clickCount: 1 },
+          S,
+        );
+        await cdp.send(
+          "Input.dispatchMouseEvent",
+          { type: "mouseReleased", x: c.x, y: c.y, button: "left", clickCount: 1 },
+          S,
+        );
         await sleep(150);
       } catch (err) {
-        deadViolations.push(`Control index ${i} failed click: ${String(err.message || err).slice(0, 100)}`);
+        deadViolations.push(
+          `Control index ${i} failed click: ${String(err.message || err).slice(0, 100)}`,
+        );
       }
     }
-    if (pageErrors > errorsBefore) deadViolations.push(`Page errors raised during control clicks: ${pageErrors - errorsBefore}`);
+    if (pageErrors > errorsBefore)
+      deadViolations.push(`Page errors raised during control clicks: ${pageErrors - errorsBefore}`);
     const deadClick = {
-      facts: { controls_seen: controls.length, clicked_count: clickTargets.length, page_errors: pageErrors },
+      facts: {
+        controls_seen: controls.length,
+        clicked_count: clickTargets.length,
+        page_errors: pageErrors,
+      },
       violations: deadViolations,
     };
 
@@ -367,20 +421,30 @@ async function main() {
     }
     const geoViolations = [];
     for (const c of geoCaptures) {
-      if (c.overflow_x > 1) geoViolations.push(`Horizontal overflow at ${c.viewport.width}x${c.viewport.height}: ${c.overflow_x}px`);
+      if (c.overflow_x > 1)
+        geoViolations.push(
+          `Horizontal overflow at ${c.viewport.width}x${c.viewport.height}: ${c.overflow_x}px`,
+        );
       if (c.body_text_length < config.min_body_text) {
-        geoViolations.push(`Rendered body unexpectedly sparse at ${c.viewport.width}x${c.viewport.height} (${c.body_text_length} chars)`);
+        geoViolations.push(
+          `Rendered body unexpectedly sparse at ${c.viewport.width}x${c.viewport.height} (${c.body_text_length} chars)`,
+        );
       }
     }
     const growthViolations = [];
     for (const c of growthCaptures) {
-      if (c.overflow_x > 1) growthViolations.push(`Horizontal overflow at ${c.viewport.width}x${c.viewport.height}: ${c.overflow_x}px`);
+      if (c.overflow_x > 1)
+        growthViolations.push(
+          `Horizontal overflow at ${c.viewport.width}x${c.viewport.height}: ${c.overflow_x}px`,
+        );
     }
     if (config.growth_max_ratio && growthCaptures.length > 1) {
       const heights = growthCaptures.map((c) => c.height);
       const ratio = Math.max(...heights) / Math.min(...heights);
       if (ratio > config.growth_max_ratio) {
-        growthViolations.push(`Height growth ratio ${ratio.toFixed(2)} exceeds the declared bar ${config.growth_max_ratio}`);
+        growthViolations.push(
+          `Height growth ratio ${ratio.toFixed(2)} exceeds the declared bar ${config.growth_max_ratio}`,
+        );
       }
     }
     // Parity grades agreement across the declared states; a
@@ -390,12 +454,19 @@ async function main() {
     const fullest = Math.max(...parityStates.map((s) => s.body_text_length));
     const band = config.parity_text_band ?? 0.5;
     for (const s of parityStates) {
-      if (s.body_text_length < config.min_body_text) parityViolations.push(`Render unexpectedly sparse at ${s.state} (${s.body_text_length} chars)`);
+      if (s.body_text_length < config.min_body_text)
+        parityViolations.push(
+          `Render unexpectedly sparse at ${s.state} (${s.body_text_length} chars)`,
+        );
       if (fullest > 0 && s.body_text_length < fullest * band) {
-        parityViolations.push(`State ${s.state} carries ${s.body_text_length} chars against the fullest state's ${fullest} (band ${band})`);
+        parityViolations.push(
+          `State ${s.state} carries ${s.body_text_length} chars against the fullest state's ${fullest} (band ${band})`,
+        );
       }
       if (config.expected_background && s.background !== config.expected_background) {
-        parityViolations.push(`Computed background at ${s.state} is ${s.background}, expected ${config.expected_background}`);
+        parityViolations.push(
+          `Computed background at ${s.state} is ${s.background}, expected ${config.expected_background}`,
+        );
       }
     }
 
@@ -407,13 +478,54 @@ async function main() {
       instrument,
     };
     const files = {
-      "axe.json": { ...base, scanner: "axe", facts: { checks_run: axe.checks_run, counts: axe.counts }, violations: axe.violations },
-      "block-separation.json": { ...base, scanner: "block-separation", facts: { sections_checked: separation.sections_checked, overlap_pairs: separation.overlap_pairs }, violations: separation.violations },
-      "dead-click.json": { ...base, scanner: "dead-click", facts: deadClick.facts, violations: deadClick.violations },
-      "geometry.json": { ...base, scanner: "geometry", facts: { captures: geoCaptures }, violations: geoViolations },
-      "page-growth.json": { ...base, scanner: "page-growth", facts: { captures: growthCaptures }, violations: growthViolations },
-      "parity.json": { ...base, scanner: "parity", facts: { states: parityStates }, violations: parityViolations },
-      "truncation.json": { ...base, scanner: "truncation", facts: { elements_checked: truncation.elements_checked, clipped_count: truncation.clipped_count }, violations: truncation.violations },
+      "axe.json": {
+        ...base,
+        scanner: "axe",
+        facts: { checks_run: axe.checks_run, counts: axe.counts },
+        violations: axe.violations,
+      },
+      "block-separation.json": {
+        ...base,
+        scanner: "block-separation",
+        facts: {
+          sections_checked: separation.sections_checked,
+          overlap_pairs: separation.overlap_pairs,
+        },
+        violations: separation.violations,
+      },
+      "dead-click.json": {
+        ...base,
+        scanner: "dead-click",
+        facts: deadClick.facts,
+        violations: deadClick.violations,
+      },
+      "geometry.json": {
+        ...base,
+        scanner: "geometry",
+        facts: { captures: geoCaptures },
+        violations: geoViolations,
+      },
+      "page-growth.json": {
+        ...base,
+        scanner: "page-growth",
+        facts: { captures: growthCaptures },
+        violations: growthViolations,
+      },
+      "parity.json": {
+        ...base,
+        scanner: "parity",
+        facts: { states: parityStates },
+        violations: parityViolations,
+      },
+      "truncation.json": {
+        ...base,
+        scanner: "truncation",
+        facts: {
+          elements_checked: truncation.elements_checked,
+          clipped_count: truncation.clipped_count,
+        },
+        violations: truncation.violations,
+      },
     };
     fs.mkdirSync(outDir, { recursive: true });
     for (const [name, data] of Object.entries(files)) {

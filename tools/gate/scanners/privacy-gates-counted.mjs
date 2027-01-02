@@ -1,9 +1,10 @@
 // Scanner: privacy-gates-counted (rule PRIVACY-GATES-COUNTED).
 // Manifests declare privacy exclusions in counted form; full
 // mechanism and adaptation in tools/gate/scanners.md.
+
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -35,14 +36,20 @@ export function scan(root) {
   const { data, badData } = loadData(root);
   const findings = [];
   if (badData) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: "tools/gate/data/privacy-gates-counted.json",
-      severity: "error",
-      category: "invalid-data",
-      detail: `data file does not parse: ${badData}`,
-    }));
-    return formatResult({ name: META.name, population: { manifests: 0, checked: 0, assets: 0 }, findings });
+    findings.push(
+      makeFinding({
+        rule: META.rule,
+        path: "tools/gate/data/privacy-gates-counted.json",
+        severity: "error",
+        category: "invalid-data",
+        detail: `data file does not parse: ${badData}`,
+      }),
+    );
+    return formatResult({
+      name: META.name,
+      population: { manifests: 0, checked: 0, assets: 0 },
+      findings,
+    });
   }
   const manifests = walkFiles(root, [".json"]).filter(
     (f) => path.basename(f) === data.manifestName,
@@ -53,74 +60,88 @@ export function scan(root) {
     const rel = relPath(root, mp);
     const parsed = readJsonSafe(mp);
     if (!parsed.ok || !parsed.data || typeof parsed.data !== "object") {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: rel,
-        severity: "error",
-        category: "invalid-manifest",
-        detail: `manifest does not parse, so its privacy declaration cannot be verified: ${parsed.error || "not an object"}`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: rel,
+          severity: "error",
+          category: "invalid-manifest",
+          detail: `manifest does not parse, so its privacy declaration cannot be verified: ${parsed.error || "not an object"}`,
+        }),
+      );
       continue;
     }
     checked += 1;
     const decl = parsed.data[data.field];
     if (decl === undefined) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: rel,
-        severity: "notice",
-        category: "no-declaration",
-        detail: `manifest declares no ${data.field}; the absence is recorded, not assumed`,
-      }));
-    } else if (Array.isArray(decl)) {
-      if (decl.length === 0) {
-        findings.push(makeFinding({
+      findings.push(
+        makeFinding({
           rule: META.rule,
           path: rel,
           severity: "notice",
-          category: "empty-declaration",
-          detail: `${data.field} is declared as an empty list`,
-        }));
+          category: "no-declaration",
+          detail: `manifest declares no ${data.field}; the absence is recorded, not assumed`,
+        }),
+      );
+    } else if (Array.isArray(decl)) {
+      if (decl.length === 0) {
+        findings.push(
+          makeFinding({
+            rule: META.rule,
+            path: rel,
+            severity: "notice",
+            category: "empty-declaration",
+            detail: `${data.field} is declared as an empty list`,
+          }),
+        );
       }
     } else if (typeof decl === "object" && decl !== null && Array.isArray(decl.items)) {
       if (typeof decl.count !== "number" || decl.count !== decl.items.length) {
-        findings.push(makeFinding({
+        findings.push(
+          makeFinding({
+            rule: META.rule,
+            path: rel,
+            severity: "error",
+            category: "count-mismatch",
+            detail: `declared count ${JSON.stringify(decl.count)} disagrees with enumerated items ${decl.items.length}`,
+          }),
+        );
+      } else if (decl.items.length === 0) {
+        findings.push(
+          makeFinding({
+            rule: META.rule,
+            path: rel,
+            severity: "notice",
+            category: "empty-declaration",
+            detail: `${data.field} is declared with a count of zero`,
+          }),
+        );
+      }
+    } else {
+      findings.push(
+        makeFinding({
           rule: META.rule,
           path: rel,
           severity: "error",
-          category: "count-mismatch",
-          detail: `declared count ${JSON.stringify(decl.count)} disagrees with enumerated items ${decl.items.length}`,
-        }));
-      } else if (decl.items.length === 0) {
-        findings.push(makeFinding({
-          rule: META.rule,
-          path: rel,
-          severity: "notice",
-          category: "empty-declaration",
-          detail: `${data.field} is declared with a count of zero`,
-        }));
-      }
-    } else {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: rel,
-        severity: "error",
-        category: "uncounted-declaration",
-        detail: `${data.field} is declared in a form that cannot be counted (a list, or {count, items})`,
-      }));
+          category: "uncounted-declaration",
+          detail: `${data.field} is declared in a form that cannot be counted (a list, or {count, items})`,
+        }),
+      );
     }
     const dir = path.dirname(mp);
     for (const ad of data.assetDirs) {
       for (const f of walkFiles(path.join(dir, ad))) {
         assets += 1;
         if (fs.statSync(f).size === 0) {
-          findings.push(makeFinding({
-            rule: META.rule,
-            path: relPath(root, f),
-            severity: "error",
-            category: "empty-asset",
-            detail: "zero-byte asset file beside a manifest",
-          }));
+          findings.push(
+            makeFinding({
+              rule: META.rule,
+              path: relPath(root, f),
+              severity: "error",
+              category: "empty-asset",
+              detail: "zero-byte asset file beside a manifest",
+            }),
+          );
         }
       }
     }
@@ -138,10 +159,18 @@ export function selfTest() {
     writeFile(dir, "packs/alpha/manifest.json", JSON.stringify({ privacy_exclusions: ["ex-1"] }));
     assert.equal(scan(dir).verdict, "PASS");
     // Counted object form with a lying count convicts.
-    writeFile(dir, "packs/alpha/manifest.json", JSON.stringify({ privacy_exclusions: { count: 3, items: ["ex-1"] } }));
+    writeFile(
+      dir,
+      "packs/alpha/manifest.json",
+      JSON.stringify({ privacy_exclusions: { count: 3, items: ["ex-1"] } }),
+    );
     assert.equal(scan(dir).verdict, "FAIL");
     // An uncounted shape convicts.
-    writeFile(dir, "packs/alpha/manifest.json", JSON.stringify({ privacy_exclusions: "internal-only" }));
+    writeFile(
+      dir,
+      "packs/alpha/manifest.json",
+      JSON.stringify({ privacy_exclusions: "internal-only" }),
+    );
     assert.equal(scan(dir).verdict, "FAIL");
     // A missing declaration is a notice, not a failure.
     writeFile(dir, "packs/alpha/manifest.json", JSON.stringify({ name: "alpha" }));

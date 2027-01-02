@@ -1,10 +1,10 @@
 #!/usr/bin/env node
+import assert from "node:assert/strict";
 // Scanner: typographic-separators.
 // Full mechanism, data contract, and lift notes in
 // tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -55,14 +55,17 @@ const BANNED_CHARS = [
 // Escape-detection regexes are built dynamically so this
 // scanner's own source never carries the literal forms.
 const GLYPH_HACK_PATTERNS = [
-  { name: "html_named_entity", rx: new RegExp("&(mdash|ndash|middot|bull);", "i") },
-  { name: "html_decimal_entity", rx: new RegExp("&#(8212|8211|183|8226);", "i") },
-  { name: "html_hex_entity", rx: new RegExp("&#x(2014|2013|00?b7|2022);", "i") },
-  { name: "js_unicode_escape", rx: new RegExp("\\\\u(2014|2013|00b7|2022)\\b", "i") },
-  { name: "js_unicode_brace_escape", rx: new RegExp("\\\\u\\{(2014|2013|00?b7|2022)\\}", "i") },
-  { name: "js_hex_escape_middot", rx: new RegExp("\\\\x[bB]7\\b") },
-  { name: "css_escape", rx: new RegExp("content\\s*:\\s*['\"][^'\"]*\\\\(2014|2013|00?b7|2022)", "i") },
-  { name: "from_char_code", rx: new RegExp("fromCharCode\\([^)]*(8212|8211|183|8226|0x2014|0x2013|0x0?0b7|0x2022)", "i") },
+  { name: "html_named_entity", rx: /&(mdash|ndash|middot|bull);/i },
+  { name: "html_decimal_entity", rx: /&#(8212|8211|183|8226);/i },
+  { name: "html_hex_entity", rx: /&#x(2014|2013|00?b7|2022);/i },
+  { name: "js_unicode_escape", rx: /\\u(2014|2013|00b7|2022)\b/i },
+  { name: "js_unicode_brace_escape", rx: /\\u\{(2014|2013|00?b7|2022)\}/i },
+  { name: "js_hex_escape_middot", rx: /\\x[bB]7\b/ },
+  { name: "css_escape", rx: /content\s*:\s*['"][^'"]*\\(2014|2013|00?b7|2022)/i },
+  {
+    name: "from_char_code",
+    rx: /fromCharCode\([^)]*(8212|8211|183|8226|0x2014|0x2013|0x0?0b7|0x2022)/i,
+  },
 ];
 
 // Pipe uses that are syntax, not separation: type unions,
@@ -81,14 +84,13 @@ const IGNORE_PIPE_PATTERNS = [
   /:\s*(?:readonly\s+)?["'\\.\w<>[\]]+\s*\|\s*["'\\.\w<>[\]]+/,
   /\bconst\s+\w+\s*:\s*["'\\.\w<>[\]]+\s*\|\s*["'\\.\w<>[\]]+/,
   /\s\|\s*(?:undefined|null)\s*;?$/,
-  /^\s*(?:readonly\s+)?\w+\??:\s*["'\./\w<>\[\]-]+\s*\|\s*["'\./\w<>\[\]-]+/,
+  /^\s*(?:readonly\s+)?\w+\??:\s*["'./\w<>[\]-]+\s*\|\s*["'./\w<>[\]-]+/,
 ];
 
 // Exact fragment of a framework bundle's attribute-name regex:
 // its middot escape is a character class, not a separator. The
 // exemption is this exact string, in bundled HTML only.
-const BUNDLE_ATTR_REGEX_SNIPPET =
-  "\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
+const BUNDLE_ATTR_REGEX_SNIPPET = "\\-.0-9\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
 
 function loadConfig(root) {
   const p = path.join(root, "tools", "gate", "data", `${META.name}.json`);
@@ -123,9 +125,7 @@ function collectFiles(root, cfg) {
 }
 
 function isBundleHtml(rel, cfg) {
-  const bundleDirs = Array.isArray(cfg.bundleDirs)
-    ? cfg.bundleDirs
-    : DEFAULT_BUNDLE_DIRS;
+  const bundleDirs = Array.isArray(cfg.bundleDirs) ? cfg.bundleDirs : DEFAULT_BUNDLE_DIRS;
   const first = rel.split("/")[0];
   return bundleDirs.includes(first) && rel.endsWith(".html");
 }
@@ -137,7 +137,13 @@ function checkGlyphHacks(line, rel, lineNo, cfg, hits) {
       : line;
   for (const { name, rx } of GLYPH_HACK_PATTERNS) {
     if (rx.test(sanitized)) {
-      hits.push({ file: rel, line: lineNo, type: name, rule: "SEP-002", text: line.trim().slice(0, 140) });
+      hits.push({
+        file: rel,
+        line: lineNo,
+        type: name,
+        rule: "SEP-002",
+        text: line.trim().slice(0, 140),
+      });
     }
   }
 }
@@ -178,7 +184,8 @@ function isPipeViolation(line, s, ext, rel, ignoreFiles) {
   ) {
     return false;
   }
-  if (s.startsWith("export type ") || s.startsWith("type ") || s.startsWith("interface ")) return false;
+  if (s.startsWith("export type ") || s.startsWith("type ") || s.startsWith("interface "))
+    return false;
   if (s.startsWith("declare ")) return false;
   if (/\|\|/.test(s)) {
     const cleaned = s.replace(/\|\|/g, "");
@@ -186,7 +193,8 @@ function isPipeViolation(line, s, ext, rel, ignoreFiles) {
   }
   if (IGNORE_PIPE_PATTERNS.some((rx) => rx.test(s))) return false;
   if (/=\s*[^"'`>]*\s\|\s[^"'`<]*;/.test(s) && !/["'`]/.test(s)) return false;
-  if (/^\s*(?:const|let)\s+\w+\s*:\s*/.test(line) && !/["'`][^"'`]*\|[^"'`]*["'`]/.test(line)) return false;
+  if (/^\s*(?:const|let)\s+\w+\s*:\s*/.test(line) && !/["'`][^"'`]*\|[^"'`]*["'`]/.test(line))
+    return false;
   if (/^\s*export\s+function\s+/.test(line) || /^\s*function\s+/.test(line)) return false;
   if (/^\s*\w+\??:\s*/.test(line) && !/["'`][^"'`]*\s\|\s[^"'`]*["'`]/.test(line)) return false;
   return true;
@@ -197,38 +205,44 @@ export function scan(root) {
   const findings = [];
   const counts = { em_dash: 0, en_dash: 0, middot: 0, bullet: 0, pipe: 0 };
   if (cfgError) {
-    findings.push(makeFinding({
-      rule: "SEP-000",
-      path: `tools/gate/data/${META.name}.json`,
-      severity: "error",
-      category: "config-parse",
-      detail: `data file does not parse: ${cfgError}`,
-    }));
+    findings.push(
+      makeFinding({
+        rule: "SEP-000",
+        path: `tools/gate/data/${META.name}.json`,
+        severity: "error",
+        category: "config-parse",
+        detail: `data file does not parse: ${cfgError}`,
+      }),
+    );
     return formatResult({ name: META.name, population: { files: 0 }, findings });
   }
   const ignoreFiles = new Set(Array.isArray(cfg.ignoreFiles) ? cfg.ignoreFiles : []);
   const hits = [];
 
   if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
-    findings.push(makeFinding({
-      rule: "SEP-000",
-      path: String(root),
-      severity: "error",
-      category: "fail-closed",
-      detail: "target directory does not exist",
-    }));
+    findings.push(
+      makeFinding({
+        rule: "SEP-000",
+        path: String(root),
+        severity: "error",
+        category: "fail-closed",
+        detail: "target directory does not exist",
+      }),
+    );
     return formatResult({ name: META.name, population: { files: 0 }, findings });
   }
 
   const files = collectFiles(root, cfg);
   if (files.length === 0) {
-    findings.push(makeFinding({
-      rule: "SEP-000",
-      path: ".",
-      severity: "error",
-      category: "fail-closed",
-      detail: "0 files scanned under the declared rendered-text roots",
-    }));
+    findings.push(
+      makeFinding({
+        rule: "SEP-000",
+        path: ".",
+        severity: "error",
+        category: "fail-closed",
+        detail: "0 files scanned under the declared rendered-text roots",
+      }),
+    );
     return formatResult({ name: META.name, population: { files: 0 }, findings });
   }
 
@@ -237,13 +251,15 @@ export function scan(root) {
     const ext = path.extname(file).toLowerCase();
     const rawText = readTextSafe(file);
     if (rawText === null) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: rel,
-        severity: "notice",
-        category: "unreadable-skipped",
-        detail: "file could not be read; skipped",
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: rel,
+          severity: "notice",
+          category: "unreadable-skipped",
+          detail: "file could not be read; skipped",
+        }),
+      );
       continue;
     }
     if (ext === ".json") {
@@ -254,11 +270,23 @@ export function scan(root) {
         for (let i = 0; i < rawLines.length; i++) {
           for (const b of BANNED_CHARS) {
             if (rawLines[i].includes(b.ch)) {
-              hits.push({ file: rel, line: i + 1, type: b.name, rule: "SEP-001", text: rawLines[i].trim().slice(0, 140) });
+              hits.push({
+                file: rel,
+                line: i + 1,
+                type: b.name,
+                rule: "SEP-001",
+                text: rawLines[i].trim().slice(0, 140),
+              });
             }
           }
           if (rawLines[i].includes(" | ")) {
-            hits.push({ file: rel, line: i + 1, type: "pipe", rule: "SEP-001", text: rawLines[i].trim().slice(0, 140) });
+            hits.push({
+              file: rel,
+              line: i + 1,
+              type: "pipe",
+              rule: "SEP-001",
+              text: rawLines[i].trim().slice(0, 140),
+            });
           }
           checkGlyphHacks(rawLines[i], rel, i + 1, cfg, hits);
         }
@@ -294,7 +322,13 @@ export function scan(root) {
       }
       for (const b of BANNED_CHARS) {
         if (line.includes(b.ch)) {
-          hits.push({ file: rel, line: i + 1, type: b.name, rule: "SEP-001", text: s.slice(0, 140) });
+          hits.push({
+            file: rel,
+            line: i + 1,
+            type: b.name,
+            rule: "SEP-001",
+            text: s.slice(0, 140),
+          });
         }
       }
       checkGlyphHacks(line, rel, i + 1, cfg, hits);
@@ -306,14 +340,16 @@ export function scan(root) {
 
   for (const h of hits) {
     counts[h.type] = (counts[h.type] || 0) + 1;
-    findings.push(makeFinding({
-      rule: h.rule,
-      path: h.file,
-      line: h.line,
-      severity: "error",
-      category: h.type,
-      detail: h.text,
-    }));
+    findings.push(
+      makeFinding({
+        rule: h.rule,
+        path: h.file,
+        line: h.line,
+        severity: "error",
+        category: h.type,
+        detail: h.text,
+      }),
+    );
   }
   return formatResult({
     name: META.name,
@@ -331,22 +367,26 @@ export function selfTest() {
 
     // Clean fixture passes; type unions are syntax, not separation.
     const cleanDir = path.join(td, "clean");
-    writeFile(cleanDir, "src/App.tsx", "export function App() { return <div>Alpha - Beta: Gamma</div>; }\n");
-    writeFile(cleanDir, "src/types.ts", "export type Mode = \"a\" | \"b\";\n");
+    writeFile(
+      cleanDir,
+      "src/App.tsx",
+      "export function App() { return <div>Alpha - Beta: Gamma</div>; }\n",
+    );
+    writeFile(cleanDir, "src/types.ts", 'export type Mode = "a" | "b";\n');
     const cleanRes = scan(cleanDir);
     assert.equal(cleanRes.verdict, "PASS");
     assert.equal(cleanRes.population.files, 2);
 
     // Seeded violations across file kinds are caught by class.
     const dirtyDir = path.join(td, "dirty");
-    writeFile(dirtyDir, "src/en.tsx", "export const a = \"2020–2025\";\n");
-    writeFile(dirtyDir, "src/em.ts", "export const b = \"A — B\";\n");
-    writeFile(dirtyDir, "src/mid.js", "export const c = \"A · B\";\n");
+    writeFile(dirtyDir, "src/en.tsx", 'export const a = "2020–2025";\n');
+    writeFile(dirtyDir, "src/em.ts", 'export const b = "A — B";\n');
+    writeFile(dirtyDir, "src/mid.js", 'export const c = "A · B";\n');
     writeFile(dirtyDir, "src/pipe.tsx", "export const d = () => <span>One | Two</span>;\n");
     writeFile(dirtyDir, "src/ent.html", "<p>X &ndash; Y &#8211; Z &#x2013; W</p>\n");
-    writeFile(dirtyDir, "src/esc.css", ".x::before { content: \"\\2013\"; }\n");
+    writeFile(dirtyDir, "src/esc.css", '.x::before { content: "\\2013"; }\n');
     writeFile(dirtyDir, "src/icon.svg", "<svg><text>A | B – C</text></svg>\n");
-    writeFile(dirtyDir, "src/jsesc.mjs", "export const e = \"\\u2013\";\n");
+    writeFile(dirtyDir, "src/jsesc.mjs", 'export const e = "\\u2013";\n');
     writeFile(dirtyDir, "dist-hosted/bundle.html", "<title>Hosted – App</title>\n");
     const dirtyRes = scan(dirtyDir);
     assert.equal(dirtyRes.verdict, "FAIL");
@@ -368,10 +408,18 @@ export function selfTest() {
 
     // The bundle exemption covers the exact fragment only.
     const bundleDir = path.join(td, "bundle");
-    writeFile(bundleDir, "dist-hosted/bundle.html", `<script>const xmlAttr = /${BUNDLE_ATTR_REGEX_SNIPPET}/;</script>\n`);
+    writeFile(
+      bundleDir,
+      "dist-hosted/bundle.html",
+      `<script>const xmlAttr = /${BUNDLE_ATTR_REGEX_SNIPPET}/;</script>\n`,
+    );
     assert.equal(scan(bundleDir).verdict, "PASS");
     const colocDir = path.join(td, "coloc");
-    writeFile(colocDir, "dist-hosted/bundle.html", `<script>const xmlAttr = /${BUNDLE_ATTR_REGEX_SNIPPET}/; const label = "A \\u00B7 B";</script>\n`);
+    writeFile(
+      colocDir,
+      "dist-hosted/bundle.html",
+      `<script>const xmlAttr = /${BUNDLE_ATTR_REGEX_SNIPPET}/; const label = "A \\u00B7 B";</script>\n`,
+    );
     const colocRes = scan(colocDir);
     assert.equal(colocRes.verdict, "FAIL");
     assert.ok(colocRes.findings.some((f) => f.rule === "SEP-002"));

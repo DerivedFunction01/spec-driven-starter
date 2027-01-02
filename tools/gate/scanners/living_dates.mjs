@@ -26,7 +26,12 @@ const CONFIG_NAMES = new Set([".gitignore"]);
 const ALL_SUFFIXES = [...SCAN_SUFFIXES, ...CONFIG_SUFFIXES];
 const EXCLUDED_PREFIX = "tests/scanners/";
 const ARCHIVE_DIR_NAMES = new Set([
-  "run-log", "run-logs", "run_log", "run_logs", "dated-logs", "dated_logs",
+  "run-log",
+  "run-logs",
+  "run_log",
+  "run_logs",
+  "dated-logs",
+  "dated_logs",
 ]);
 const DATE_DIR_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -38,8 +43,14 @@ const MONTH =
 const DATE_LEGS = [
   ["living-dates/iso-date", /\b\d{4}-\d{2}-\d{2}\b/],
   ["living-dates/iso-date", /\b\d{4}\/\d{2}\/\d{2}\b/],
-  ["living-dates/month-date", new RegExp("\\b" + MONTH + "\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}\\b")],
-  ["living-dates/month-date", new RegExp("\\b\\d{1,2}(?:st|nd|rd|th)?\\s+" + MONTH + "\\s+\\d{4}\\b")],
+  [
+    "living-dates/month-date",
+    new RegExp("\\b" + MONTH + "\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+\\d{4}\\b"),
+  ],
+  [
+    "living-dates/month-date",
+    new RegExp("\\b\\d{1,2}(?:st|nd|rd|th)?\\s+" + MONTH + "\\s+\\d{4}\\b"),
+  ],
   ["living-dates/month-date", new RegExp("\\b" + MONTH + "\\s+\\d{4}\\b")],
   ["living-dates/date-parenthetical", /\(\s*(?:19|20)\d{2}\s*\)/],
 ];
@@ -244,7 +255,9 @@ function scriptSurfaces(text) {
       let end = text.indexOf("*/", index + 2);
       if (end === -1) end = length - 2;
       const segment = text.slice(index, end + 2);
-      segment.split("\n").forEach((part, off) => surfaces.push([lineno + off, part]));
+      segment.split("\n").forEach((part, off) => {
+        surfaces.push([lineno + off, part]);
+      });
       lineno += (segment.match(/\n/g) || []).length;
       index = end + 2;
     } else if (char === "'" || char === '"' || char === "`") {
@@ -377,13 +390,19 @@ function selfTest() {
       return scan(dir);
     });
   let res = scanTree({ "mod.py": `# cache warmed on ${ISO}\nx = 1\n` });
-  expect(JSON.stringify(rulesOf(res)) === '["living-dates/iso-date"]' && res.findings[0].line === 1, "dated python comment");
+  expect(
+    JSON.stringify(rulesOf(res)) === '["living-dates/iso-date"]' && res.findings[0].line === 1,
+    "dated python comment",
+  );
   res = scanTree({ "mod.py": `"""Behaviour as of ${ISO}."""\n\nx = 1\n` });
   expect(JSON.stringify(rulesOf(res)) === '["living-dates/iso-date"]', "dated docstring");
   res = scanTree({ "note.md": "Shipped in November 2026.\n" });
   expect(JSON.stringify(rulesOf(res)) === '["living-dates/month-date"]', "dated doc line");
   res = scanTree({ "note.md": "the old behaviour (2026) is gone\n" });
-  expect(JSON.stringify(rulesOf(res)) === '["living-dates/date-parenthetical"]', "date parenthetical");
+  expect(
+    JSON.stringify(rulesOf(res)) === '["living-dates/date-parenthetical"]',
+    "date parenthetical",
+  );
   res = scanTree({ "app.ts": `// warmed on ${ISO}\nexport const x = 1\n` });
   expect(JSON.stringify(rulesOf(res)) === '["living-dates/iso-date"]', "dated script comment");
   res = scanTree({ "mod.py": `STAMP = "${ISO}"\n\n\ndef stamp():\n    return STAMP\n` });
@@ -403,7 +422,10 @@ function selfTest() {
   });
   expect(res.findings.length === 0, "clean tree passes");
   res = scanTree({ "note.md": `shipped ${ISO}\n` });
-  expect(res.findings.every((f) => !f.detail.includes(ISO)), "findings withhold content");
+  expect(
+    res.findings.every((f) => !f.detail.includes(ISO)),
+    "findings withhold content",
+  );
   res = scanTree({ "note.md": `Run \`report --day ${ISO}\` to rebuild.\n` });
   expect(res.findings.length === 0, "date in doc code span passes");
   res = scanTree({
@@ -412,7 +434,10 @@ function selfTest() {
   });
   expect(res.findings.length === 0, "date in fenced block passes");
   res = scanTree({ "note.md": `Shipped ${ISO}; run \`report\` to check.\n` });
-  expect(JSON.stringify(rulesOf(res)) === '["living-dates/iso-date"]' && res.findings[0].line === 1, "prose beside code span fails");
+  expect(
+    JSON.stringify(rulesOf(res)) === '["living-dates/iso-date"]' && res.findings[0].line === 1,
+    "prose beside code span fails",
+  );
   res = scanTree({ ".gitignore": `# bundle corpus; retired ${ISO}\n*.log\n` });
   expect(JSON.stringify(rulesOf(res)) === '["living-dates/iso-date"]', "dated gitignore comment");
   res = scanTree({ ".gitignore": `build#${ISO}/\n` });
@@ -426,7 +451,10 @@ function selfTest() {
   res = scanTree({ "config.yaml": `note: "release #${ISO} build"\n` });
   expect(res.findings.length === 0, "hash in quoted yaml value starts no comment");
   res = scanTree({ "config.yaml": `day: today # verified ${ISO}\n` });
-  expect(JSON.stringify(rulesOf(res)) === '["living-dates/iso-date"]' && res.findings[0].line === 1, "yaml trailing comment fails");
+  expect(
+    JSON.stringify(rulesOf(res)) === '["living-dates/iso-date"]' && res.findings[0].line === 1,
+    "yaml trailing comment fails",
+  );
   return ok;
 }
 

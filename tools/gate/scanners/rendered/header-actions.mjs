@@ -1,10 +1,10 @@
 #!/usr/bin/env node
+import assert from "node:assert/strict";
 // Scanner: header-actions (rule HEADER-ACTIONS).
 // Full mechanism, data contract, and lift notes in
 // tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -32,8 +32,7 @@ function loadConfig(root) {
 export function scan(root) {
   const cfg = loadConfig(root);
   const scopes = Array.isArray(cfg.scopes) ? cfg.scopes : DEFAULT_SCOPES;
-  const maxActions =
-    typeof cfg.maxActions === "number" ? cfg.maxActions : DEFAULT_MAX_ACTIONS;
+  const maxActions = typeof cfg.maxActions === "number" ? cfg.maxActions : DEFAULT_MAX_ACTIONS;
   const files = scopes.flatMap((s) => walkFiles(path.join(root, s), [".tsx"]));
   const findings = [];
   let headers = 0;
@@ -45,13 +44,15 @@ export function scan(root) {
       headers += 1;
       const btns = (m[0].match(/<(?:button|IconButton|Button)\b/g) || []).length;
       if (btns > maxActions) {
-        findings.push(makeFinding({
-          rule: META.rule,
-          path: relPath(root, full),
-          severity: "notice",
-          category: "crowded-header",
-          detail: `<header> block contains ${btns} button actions (cap ${maxActions})`,
-        }));
+        findings.push(
+          makeFinding({
+            rule: META.rule,
+            path: relPath(root, full),
+            severity: "notice",
+            category: "crowded-header",
+            detail: `<header> block contains ${btns} button actions (cap ${maxActions})`,
+          }),
+        );
       }
     }
   }
@@ -66,7 +67,11 @@ export function selfTest() {
   return withTempDir("gate_hdract_", (dir) => {
     writeFile(dir, "src/shell/ok.tsx", "<header><button>1</button><button>2</button></header>\n");
     assert.equal(scan(dir).notices, 0);
-    writeFile(dir, "src/shell/crowded.tsx", "<header>" + "<button>x</button>".repeat(7) + "</header>\n");
+    writeFile(
+      dir,
+      "src/shell/crowded.tsx",
+      "<header>" + "<button>x</button>".repeat(7) + "</header>\n",
+    );
     assert.equal(scan(dir).notices, 1);
     return true;
   });

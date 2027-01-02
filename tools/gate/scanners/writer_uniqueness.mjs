@@ -31,14 +31,32 @@ export const WRITER_HOME = "backend/foundation/writer.py";
 // anchors its tail, flat or under one group segment:
 // one declaration covers every layout the skill lands in.
 export const EXCEPTIONS = [
-  { path: "backend/infra/store.py", kind: "the store seam's staged write: the starter's only stage+rename implementation, sanctioned until the designated writer home exists" },
-  { path: "connector/register_caller.py", kind: "standalone connector entry: writes its own caller-registration record; it runs outside the backend's import graph" },
-  { path: "tools/apply_flavor.py", kind: "standalone flavor entry: writes its applied-flavor marker under var/ when it applies a flavor to a project" },
-  { path: "skill:standalone_export/export.py", kind: "standalone skill CLI: writes the exported artifact to the path it is given; it runs outside the backend's import graph, in any carrier repo" },
+  {
+    path: "backend/infra/store.py",
+    kind: "the store seam's staged write: the starter's only stage+rename implementation, sanctioned until the designated writer home exists",
+  },
+  {
+    path: "connector/register_caller.py",
+    kind: "standalone connector entry: writes its own caller-registration record; it runs outside the backend's import graph",
+  },
+  {
+    path: "tools/apply_flavor.py",
+    kind: "standalone flavor entry: writes its applied-flavor marker under var/ when it applies a flavor to a project",
+  },
+  {
+    path: "skill:standalone_export/export.py",
+    kind: "standalone skill CLI: writes the exported artifact to the path it is given; it runs outside the backend's import graph, in any carrier repo",
+  },
 ];
 
 const STATE_SEGMENTS = new Set(["var", "state"]);
-const STATE_IDENTIFIERS = new Set(["STATE", "STATE_DIR", "STATE_FILE", "STORE_FILE", "LEDGER_FILE"]);
+const STATE_IDENTIFIERS = new Set([
+  "STATE",
+  "STATE_DIR",
+  "STATE_FILE",
+  "STORE_FILE",
+  "LEDGER_FILE",
+]);
 const TEMP_MARKERS = [".tmp", "tmp-", ".staging-", "sched-tmp"];
 const WRITE_MODE_CHARS = new Set(["w", "a", "x"]);
 const WRITE_CALLS = ["write_text", "write_bytes"];
@@ -113,9 +131,7 @@ function isTempShaped(tokens, assignments) {
   if (name !== null && assignments.has(name)) {
     const value = assignments.get(name);
     if (
-      collectCalls(value).some((c) =>
-        ["mkstemp", "NamedTemporaryFile", "mktemp"].includes(c.name),
-      )
+      collectCalls(value).some((c) => ["mkstemp", "NamedTemporaryFile", "mktemp"].includes(c.name))
     ) {
       return true;
     }
@@ -218,7 +234,8 @@ function declMatches(decl, relpath) {
       if (segs[i] !== "skills") continue;
       const rest = segs.slice(i + 1);
       if (rest.length === tail.length && rest.every((s, j) => s === tail[j])) return true;
-      if (rest.length === tail.length + 1 && rest.slice(1).every((s, j) => s === tail[j])) return true;
+      if (rest.length === tail.length + 1 && rest.slice(1).every((s, j) => s === tail[j]))
+        return true;
     }
     return false;
   }
@@ -309,41 +326,66 @@ function selfTest() {
   let res = scanTree({
     "backend/services/store.py": "def save(data):\n    open('state/store.json', 'w').write(data)\n",
   });
-  expect(res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/truncate-write", "truncate write to state path");
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/truncate-write",
+    "truncate write to state path",
+  );
   res = scanTree({
     "backend/services/store.py": "def save(data):\n    STATE_FILE.write_text(data)\n",
   });
-  expect(res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/truncate-write", "write_text to state constant");
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/truncate-write",
+    "write_text to state constant",
+  );
   res = scanTree({
     "backend/services/report.py":
       "from pathlib import Path\n\n\ndef save(data):\n    Path('out.txt').write_text(data)\n",
   });
   expect(res.findings.length === 0, "write to plain path is clean");
   res = scanTree({ "backend/services/store.py": STAGED });
-  expect(res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/partial-staged-write", "partial staged write");
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/partial-staged-write",
+    "partial staged write",
+  );
   res = scanTree({
     "backend/services/store.py": STAGED.replace(
       "    os.replace(tmp, path)\n",
       "    os.fsync(1)\n    os.replace(tmp, path)\n",
     ),
   });
-  expect(res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/duplicate-staged-write", "full staged write");
+  expect(
+    res.findings.length === 1 &&
+      res.findings[0].rule === "writer-uniqueness/duplicate-staged-write",
+    "full staged write",
+  );
   res = scanTree({ "backend/infra/store.py": STAGED });
   expect(res.findings.length === 0, "declared store seam is clean");
   res = scanTree({ "backend/infra/store.py": "X = 1\n" });
-  expect(res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/stale-exception", "stale declaration");
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/stale-exception",
+    "stale declaration",
+  );
   res = scanTree({
-    "docs/skills/standalone_export/export.py": "def save(data):\n    open('state/store.json', 'w').write(data)\n",
+    "docs/skills/standalone_export/export.py":
+      "def save(data):\n    open('state/store.json', 'w').write(data)\n",
   });
   expect(res.findings.length === 0, "skill declaration covers the flat carrier layout");
   res = scanTree({
-    "docs/skills/other_skill/export.py": "def save(data):\n    open('state/store.json', 'w').write(data)\n",
+    "docs/skills/other_skill/export.py":
+      "def save(data):\n    open('state/store.json', 'w').write(data)\n",
   });
-  expect(res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/truncate-write", "undeclared skill path still convicts");
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/truncate-write",
+    "undeclared skill path still convicts",
+  );
   res = scanTree({
-    "backend/standalone_export/export.py": "def save(data):\n    open('state/store.json', 'w').write(data)\n",
+    "backend/standalone_export/export.py":
+      "def save(data):\n    open('state/store.json', 'w').write(data)\n",
   });
-  expect(res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/truncate-write", "skill declaration needs the skills anchor");
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "writer-uniqueness/truncate-write",
+    "skill declaration needs the skills anchor",
+  );
   res = scanTree({ "backend/foundation/writer.py": STAGED });
   expect(res.findings.length === 0, "writer home is never scanned");
   return ok;

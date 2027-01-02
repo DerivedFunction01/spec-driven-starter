@@ -1,10 +1,11 @@
 // Shared base for the Node gate's scanner suite (tools/gate/).
 // Pure Node stdlib only; no third-party dependencies.
-import fs from "node:fs";
-import path from "node:path";
-import crypto from "node:crypto";
-import os from "node:os";
+
 import { execFileSync } from "node:child_process";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
 // One skip set for every walk: VCS internals, installed
 // dependencies, tool caches, and runtime state (var/).
@@ -135,8 +136,7 @@ export function printResult(res) {
     `[${res.verdict}] ${res.name} | ${popStr} errors=${res.errors} notices=${res.notices}`,
   );
   for (const f of res.findings) {
-    const loc =
-      f.line !== null && f.line !== undefined ? `${f.path}:${f.line}` : f.path;
+    const loc = f.line !== null && f.line !== undefined ? `${f.path}:${f.line}` : f.path;
     const cat = f.category ? ` category=${f.category}` : "";
     const det = f.detail ? `: ${f.detail}` : "";
     console.log(`  ${f.severity.toUpperCase()} [${f.rule}] ${loc}${cat}${det}`);
@@ -166,9 +166,7 @@ export function runScannerCli(moduleMeta, scanFn, selfTestFn) {
   const args = process.argv.slice(2);
   if (args.includes("--self-check") || args.includes("--self-test")) {
     if (typeof selfTestFn !== "function") {
-      console.log(
-        `[FAIL] ${moduleMeta.name} --self-check: no self-test registered`,
-      );
+      console.log(`[FAIL] ${moduleMeta.name} --self-check: no self-test registered`);
       process.exit(1);
     }
     const r = selfTestFn();

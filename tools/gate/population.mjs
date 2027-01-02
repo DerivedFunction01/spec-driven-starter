@@ -2,9 +2,10 @@
 // (tools/gate/scanners/), mirroring the Python scanners'
 // files.py semantics: the same skip set, the same tracked
 // filter, the same strict UTF-8 read discipline.
+
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 
 // The Python walk's skip set (files.py SKIP_DIRS): a
 // directory part with one of these names is never source.

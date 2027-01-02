@@ -19,7 +19,5 @@
       }
     ]
   },
-  "violations": [
-    "Body missing computed backgroundColor at 390x844"
-  ]
+  "violations": ["Body missing computed backgroundColor at 390x844"]
 }

@@ -1,14 +1,11 @@
 // Rendered snapshot consumer: geometry. Grades the family's
 // recorded evidence under the capture contract; see
 // tools/gate/rendered-contract.md for the family form.
-import fs from "node:fs";
+
 import assert from "node:assert/strict";
-import {
-  gradeRendered,
-  renderedSelfTest,
-  snapshotRel,
-} from "../../rendered-snapshot.mjs";
+import fs from "node:fs";
 import { runScannerCli, sha256Hex, writeFile } from "../../common.mjs";
+import { gradeRendered, renderedSelfTest, snapshotRel } from "../../rendered-snapshot.mjs";
 
 export const META = {
   name: "geometry",

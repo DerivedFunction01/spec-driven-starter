@@ -25,7 +25,5 @@
       }
     ]
   },
-  "violations": [
-    "Horizontal overflow at 1280x720: 96px"
-  ]
+  "violations": ["Horizontal overflow at 1280x720: 96px"]
 }

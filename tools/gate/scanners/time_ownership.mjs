@@ -36,13 +36,26 @@ export const SANCTIONED_COPIES = [];
 const FOREIGN_MODULES = ["dateutil", "calendar"];
 
 const PARSE_OK = new Set([
-  "fromisoformat", "strptime", "replace", "strip", "astimezone",
-  "isinstance", "bool", "len", "str",
+  "fromisoformat",
+  "strptime",
+  "replace",
+  "strip",
+  "astimezone",
+  "isinstance",
+  "bool",
+  "len",
+  "str",
 ]);
 const EPOCH_OK = new Set([...PARSE_OK, "timestamp", "fromtimestamp", "float", "int", "round"]);
 const NOW_OK = new Set([
-  "now", "utcnow", "isoformat", "strftime", "timestamp", "astimezone",
-  "time", "replace",
+  "now",
+  "utcnow",
+  "isoformat",
+  "strftime",
+  "timestamp",
+  "astimezone",
+  "time",
+  "replace",
 ]);
 const FORMAT_OK = new Set(["isoformat", "strftime", "astimezone"]);
 const GMTIME_OK = new Set(["strftime", "gmtime", "localtime", "time"]);
@@ -101,8 +114,7 @@ function scopeFacts(stmts) {
     }
     calls.push(...collectCalls(withoutLambdaBodies(toks)));
   }
-  const containsCall = (span, names) =>
-    collectCalls(span).some((c) => names.includes(c.name));
+  const containsCall = (span, names) => collectCalls(span).some((c) => names.includes(c.name));
   const parseDerived = (span, depth) => {
     if (containsCall(span, ["fromisoformat", "strptime"])) return true;
     if (depth === 0) {
@@ -175,11 +187,7 @@ function classify(facts) {
   if (facts.timestamp && facts.returns_timestamp && subset(EPOCH_OK)) return "epoch";
   if (names.has("strftime") && facts.gmtime && subset(GMTIME_OK)) return "now";
   if (subset(NOW_OK) && (facts.returns_now || facts.time_time)) return "now";
-  if (
-    facts.returns_format &&
-    !(facts.fromisoformat || facts.strptime) &&
-    subset(FORMAT_OK)
-  ) {
+  if (facts.returns_format && !(facts.fromisoformat || facts.strptime) && subset(FORMAT_OK)) {
     return "format";
   }
   return null;
@@ -255,7 +263,9 @@ function scanSource(text) {
   }
   rows.push(...importRows(allStmts));
   rows.push(...sliceRows(allStmts));
-  rows.sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0) || (a[2] < b[2] ? -1 : 1));
+  rows.sort(
+    (a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0) || (a[2] < b[2] ? -1 : 1),
+  );
   return rows;
 }
 
@@ -316,7 +326,7 @@ export function scan(root, opts = {}) {
         );
         continue;
       }
-      if (homeMap[family] && homeMap[family].has(relpath)) continue;
+      if (homeMap[family]?.has(relpath)) continue;
       let sanctioned = false;
       sanctionedCopies.forEach((entry, idx) => {
         if (entry.path === relpath && entry.function === name && entry.family === family) {
@@ -377,16 +387,25 @@ function selfTest() {
       return scan(dir, opts);
     });
   let res = scanTree({ "backend/services/stamps.py": PARSE_COPY });
-  expect(res.findings.length === 1 && res.findings[0].rule === "time-ownership/parse-copy", "parse copy outside home");
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "time-ownership/parse-copy",
+    "parse copy outside home",
+  );
   res = scanTree({ "backend/foundation/dates.py": PARSE_COPY });
   expect(res.findings.length === 0, "parse copy in home is clean");
   res = scanTree({ "backend/services/stamps.py": "def iso(dt):\n    return dt.isoformat()\n" });
-  expect(res.findings.length === 1 && res.findings[0].rule === "time-ownership/format-copy", "format copy");
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "time-ownership/format-copy",
+    "format copy",
+  );
   res = scanTree({
     "backend/services/stamps.py":
       "from datetime import datetime, timezone\n\n\ndef stamp():\n    return datetime.now(timezone.utc).isoformat()\n",
   });
-  expect(res.findings.length === 1 && res.findings[0].rule === "time-ownership/now-copy", "now wrapper");
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "time-ownership/now-copy",
+    "now wrapper",
+  );
   res = scanTree({
     "backend/services/check.py":
       "from datetime import datetime\n\n\ndef is_late(text, deadline):\n    parsed = datetime.fromisoformat(text)\n    label = format(parsed, 'x')\n    print(label)\n    return parsed > deadline and len(label) > 0\n",
@@ -397,10 +416,20 @@ function selfTest() {
       "from datetime import datetime, timezone\n\n\ndef build(deadline):\n    created = datetime.now(timezone.utc)\n    print(created, deadline)\n    return {'ok': created < deadline, 'n': len(str(deadline))}\n",
   });
   expect(res.findings.length === 0, "minting inside a larger function is clean");
-  res = scanTree({ "backend/services/stamps.py": "import dateutil.parser\n\n\nX = dateutil.parser\n" });
-  expect(res.findings.length === 1 && res.findings[0].rule === "time-ownership/foreign-machinery", "foreign machinery import");
-  res = scanTree({ "backend/services/stamps.py": "def day(dt):\n    return dt.isoformat()[:10]\n" });
-  expect(res.findings.some((f) => f.rule === "time-ownership/instant-slice"), "instant slice");
+  res = scanTree({
+    "backend/services/stamps.py": "import dateutil.parser\n\n\nX = dateutil.parser\n",
+  });
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "time-ownership/foreign-machinery",
+    "foreign machinery import",
+  );
+  res = scanTree({
+    "backend/services/stamps.py": "def day(dt):\n    return dt.isoformat()[:10]\n",
+  });
+  expect(
+    res.findings.some((f) => f.rule === "time-ownership/instant-slice"),
+    "instant slice",
+  );
   res = scanTree({ "tests/test_stamps.py": PARSE_COPY });
   expect(res.findings.length === 0, "test-class files out of scope");
   const entry = {
@@ -412,7 +441,10 @@ function selfTest() {
   res = scanTree({ "backend/services/stamps.py": PARSE_COPY }, { sanctionedCopies: [entry] });
   expect(res.findings.length === 0, "sanctioned copy is clean");
   res = scanTree({ "backend/services/stamps.py": "X = 1\n" }, { sanctionedCopies: [entry] });
-  expect(res.findings.length === 1 && res.findings[0].rule === "time-ownership/stale-exception", "stale sanction fails");
+  expect(
+    res.findings.length === 1 && res.findings[0].rule === "time-ownership/stale-exception",
+    "stale sanction fails",
+  );
   return ok;
 }
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
+import assert from "node:assert/strict";
 // Scanner: test-live-seams (rule TEST-LIVE-SEAMS).
 // Convicts live seams in test sources: real sleeps, live
 // servers, socket connects, network calls; see scanners.md.
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -39,9 +39,13 @@ const CLASSES = [
 
 function isTestFile(rel) {
   const base = path.posix.basename(rel);
-  return /^test_/.test(base) || /_test\.[^.]+$/.test(base)
-    || base === "conftest.py" || /\.test\.[^.]+$/.test(base)
-    || /\.spec\.[^.]+$/.test(base);
+  return (
+    /^test_/.test(base) ||
+    /_test\.[^.]+$/.test(base) ||
+    base === "conftest.py" ||
+    /\.test\.[^.]+$/.test(base) ||
+    /\.spec\.[^.]+$/.test(base)
+  );
 }
 
 function skipped(rel) {
@@ -68,13 +72,15 @@ export function scan(root) {
   const { data, badData } = loadData(root);
   const findings = [];
   if (badData) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: `tools/gate/data/${META.name}.json`,
-      severity: "error",
-      category: "invalid-data",
-      detail: `data file does not parse: ${badData}`,
-    }));
+    findings.push(
+      makeFinding({
+        rule: META.rule,
+        path: `tools/gate/data/${META.name}.json`,
+        severity: "error",
+        category: "invalid-data",
+        detail: `data file does not parse: ${badData}`,
+      }),
+    );
     return formatResult({ name: META.name, population: { files: 0, lines: 0 }, findings });
   }
   const extra = new Set(data.extra_files || []);
@@ -86,11 +92,15 @@ export function scan(root) {
   for (const rel of population) {
     const text = readTextSafe(path.join(root, rel));
     if (text === null) {
-      findings.push(makeFinding({
-        rule: META.rule, path: rel, severity: "notice",
-        category: "unreadable-skipped",
-        detail: "file could not be read; skipped",
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: rel,
+          severity: "notice",
+          category: "unreadable-skipped",
+          detail: "file could not be read; skipped",
+        }),
+      );
       continue;
     }
     const fileLines = text.split(/\r?\n/);
@@ -121,11 +131,16 @@ export function scan(root) {
     const rel = key.slice(0, cut);
     const clsName = key.slice(cut + 1);
     lineNos.forEach((lineNo) => {
-      findings.push(makeFinding({
-        rule: META.rule, path: rel, line: lineNo, severity: "error",
-        category: clsName,
-        detail: `live seam (${clsName}) in a test source; tests run offline on fakes, live seams belong to a named tooling layer`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: rel,
+          line: lineNo,
+          severity: "error",
+          category: clsName,
+          detail: `live seam (${clsName}) in a test source; tests run offline on fakes, live seams belong to a named tooling layer`,
+        }),
+      );
     });
   }
   return formatResult({
@@ -142,13 +157,16 @@ export function selfTest() {
     assert.equal(res.verdict, "FAIL");
     assert.equal(res.errors, 1);
     writeFile(dir, "tests/helper.py", "import time\ntime.sleep(1)\n");
-    writeFile(dir, "tests/served/test_live.py",
-      "from http.server import ThreadingHTTPServer\n");
+    writeFile(dir, "tests/served/test_live.py", "from http.server import ThreadingHTTPServer\n");
     assert.equal(scan(dir).verdict, "FAIL");
     assert.equal(scan(dir).errors, 1);
-    writeFile(dir, "tools/gate/data/test-live-seams.json", JSON.stringify({
-      extra_files: ["tests/helper.py"],
-    }));
+    writeFile(
+      dir,
+      "tools/gate/data/test-live-seams.json",
+      JSON.stringify({
+        extra_files: ["tests/helper.py"],
+      }),
+    );
     res = scan(dir);
     assert.equal(res.verdict, "FAIL");
     assert.equal(res.errors, 2);

@@ -1,9 +1,10 @@
 // Scanner: stand-in-carriage (rule STAND-IN-CARRIAGE). A notice-only
 // census of stand-in markers in core source; full mechanism and
 // adaptation in tools/gate/scanners.md.
+
+import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -44,13 +45,15 @@ export function scan(root) {
   const { data, badData } = loadData(root);
   const findings = [];
   if (badData) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: "tools/gate/data/stand-in-carriage.json",
-      severity: "error",
-      category: "invalid-data",
-      detail: `data file does not parse: ${badData}`,
-    }));
+    findings.push(
+      makeFinding({
+        rule: META.rule,
+        path: "tools/gate/data/stand-in-carriage.json",
+        severity: "error",
+        category: "invalid-data",
+        detail: `data file does not parse: ${badData}`,
+      }),
+    );
     return formatResult({ name: META.name, population: { files: 0, lines: 0 }, findings });
   }
   const re = markerRe(data.markers);
@@ -60,27 +63,31 @@ export function scan(root) {
     for (const full of files) {
       const rawText = readTextSafe(full);
       if (rawText === null) {
-        findings.push(makeFinding({
-          rule: META.rule,
-          path: relPath(root, full),
-          severity: "notice",
-          category: "unreadable-skipped",
-          detail: "file could not be read; skipped",
-        }));
+        findings.push(
+          makeFinding({
+            rule: META.rule,
+            path: relPath(root, full),
+            severity: "notice",
+            category: "unreadable-skipped",
+            detail: "file could not be read; skipped",
+          }),
+        );
         continue;
       }
       const text = rawText.split(/\r?\n/);
       for (let i = 0; i < text.length; i += 1) {
         lines += 1;
         if (re.test(text[i])) {
-          findings.push(makeFinding({
-            rule: META.rule,
-            path: relPath(root, full),
-            line: i + 1,
-            severity: "notice",
-            category: "stand-in-marker",
-            detail: "provisional/stand-in marker present in core source",
-          }));
+          findings.push(
+            makeFinding({
+              rule: META.rule,
+              path: relPath(root, full),
+              line: i + 1,
+              severity: "notice",
+              category: "stand-in-marker",
+              detail: "provisional/stand-in marker present in core source",
+            }),
+          );
         }
       }
     }
@@ -103,7 +110,11 @@ export function selfTest() {
     // The census never fails the leg: a marker is a declaration.
     assert.equal(res.verdict, "PASS");
     // A declared marker list replaces the default vocabulary.
-    writeFile(dir, "tools/gate/data/stand-in-carriage.json", JSON.stringify({ markers: ["WIBBLE"] }));
+    writeFile(
+      dir,
+      "tools/gate/data/stand-in-carriage.json",
+      JSON.stringify({ markers: ["WIBBLE"] }),
+    );
     writeFile(dir, "src/core/bad.ts", "export const note = 'WIBBLE value';\n");
     assert.equal(scan(dir).notices, 1);
     writeFile(dir, "src/core/bad.ts", "export const note = 'PLACEHOLDER value';\n");

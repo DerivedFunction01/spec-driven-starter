@@ -1,10 +1,10 @@
 #!/usr/bin/env node
+import assert from "node:assert/strict";
 // Scanner: adapter-sniff (rule AMBIENT-STATE).
 // Full mechanism, data contract, and lift notes in
 // tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -57,13 +57,15 @@ export function scan(root) {
   const findings = [];
   const { config: cfg, error } = loadConfig(root);
   if (error) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: `tools/gate/data/${META.name}.json`,
-      severity: "error",
-      category: "config-parse",
-      detail: `data file does not parse: ${error}`,
-    }));
+    findings.push(
+      makeFinding({
+        rule: META.rule,
+        path: `tools/gate/data/${META.name}.json`,
+        severity: "error",
+        category: "config-parse",
+        detail: `data file does not parse: ${error}`,
+      }),
+    );
     return formatResult({ name: META.name, population: { files: 0 }, findings });
   }
   const scopes = Array.isArray(cfg.scopes) ? cfg.scopes : DEFAULT_SCOPES;
@@ -73,13 +75,15 @@ export function scan(root) {
     try {
       banned.push({ id: b.id, re: new RegExp(b.pattern, "g") });
     } catch (err) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: `tools/gate/data/${META.name}.json`,
-        severity: "error",
-        category: "config-pattern",
-        detail: `banned pattern "${b.id}" does not compile: ${err.message}`,
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: `tools/gate/data/${META.name}.json`,
+          severity: "error",
+          category: "config-pattern",
+          detail: `banned pattern "${b.id}" does not compile: ${err.message}`,
+        }),
+      );
     }
   }
   if (findings.length > 0) {
@@ -94,26 +98,30 @@ export function scan(root) {
     scopesStanding += 1;
     const files = walkFiles(dir, EXTENSIONS);
     if (files.length === 0) {
-      findings.push(makeFinding({
-        rule: META.rule,
-        path: scope,
-        severity: "error",
-        category: "fail-closed",
-        detail: "adapter scope stands but holds no source files",
-      }));
+      findings.push(
+        makeFinding({
+          rule: META.rule,
+          path: scope,
+          severity: "error",
+          category: "fail-closed",
+          detail: "adapter scope stands but holds no source files",
+        }),
+      );
       continue;
     }
     for (const full of files) {
       filesScanned += 1;
       const raw = readTextSafe(full);
       if (raw === null) {
-        findings.push(makeFinding({
-          rule: META.rule,
-          path: relPath(root, full),
-          severity: "notice",
-          category: "unreadable-skipped",
-          detail: "file could not be read; skipped",
-        }));
+        findings.push(
+          makeFinding({
+            rule: META.rule,
+            path: relPath(root, full),
+            severity: "notice",
+            category: "unreadable-skipped",
+            detail: "file could not be read; skipped",
+          }),
+        );
         continue;
       }
       const clean = stripCommentsKeepOffsets(raw);
@@ -121,26 +129,30 @@ export function scan(root) {
         p.re.lastIndex = 0;
         let m;
         while ((m = p.re.exec(clean)) !== null) {
-          findings.push(makeFinding({
-            rule: p.id,
-            path: relPath(root, full),
-            line: lineOfIndex(clean, m.index),
-            severity: "error",
-            category: "ambient-read",
-            detail: `adapter code reads ambient state: ${m[0].replace(/\s+/g, "")}`,
-          }));
+          findings.push(
+            makeFinding({
+              rule: p.id,
+              path: relPath(root, full),
+              line: lineOfIndex(clean, m.index),
+              severity: "error",
+              category: "ambient-read",
+              detail: `adapter code reads ambient state: ${m[0].replace(/\s+/g, "")}`,
+            }),
+          );
         }
       }
     }
   }
   if (scopesStanding === 0) {
-    findings.push(makeFinding({
-      rule: META.rule,
-      path: ".",
-      severity: "notice",
-      category: "no-scope",
-      detail: `no adapter scope stands (looked for: ${scopes.join(", ")}); leg ran unscoped`,
-    }));
+    findings.push(
+      makeFinding({
+        rule: META.rule,
+        path: ".",
+        severity: "notice",
+        category: "no-scope",
+        detail: `no adapter scope stands (looked for: ${scopes.join(", ")}); leg ran unscoped`,
+      }),
+    );
   }
   return formatResult({
     name: META.name,
@@ -163,7 +175,7 @@ export function selfTest() {
     writeFile(
       clean,
       "src/adapters/clean.ts",
-      "// window.location is banned here\n/* URLSearchParams also banned */\nexport const mode = \"offline\";\n",
+      '// window.location is banned here\n/* URLSearchParams also banned */\nexport const mode = "offline";\n',
     );
     const cleanRes = scan(clean);
     assert.equal(cleanRes.verdict, "PASS");

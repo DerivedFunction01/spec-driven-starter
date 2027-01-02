@@ -3,7 +3,6 @@
 // the cap is an error; tracked files are the population,
 // and band growth past HEAD is an error.
 import { execFileSync } from "node:child_process";
-import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { formatResult, makeFinding, runScannerCli, withTempDir, writeFile } from "../common.mjs";
@@ -15,7 +14,6 @@ import {
   readTextStrict,
   relPosix,
   suffixOf,
-  trackedPaths,
   walkFilesPy,
 } from "../population.mjs";
 
@@ -180,10 +178,7 @@ function selfTest() {
   withTempDir("length-", (dir) => {
     writeFile(dir, "ops/trim.sh", "echo x\n".repeat(MAX_LINES + 1));
     const res = scan(dir);
-    expect(
-      res.findings.length === 1 && res.findings[0].path === "ops/trim.sh",
-      "shell over cap",
-    );
+    expect(res.findings.length === 1 && res.findings[0].path === "ops/trim.sh", "shell over cap");
   });
   // Band growth against HEAD, where git answers.
   try {

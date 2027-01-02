@@ -1,10 +1,10 @@
 #!/usr/bin/env node
+import assert from "node:assert/strict";
 // Scanner: nav-form (rule NAV-FORM).
 // Full mechanism, data contract, and lift notes in
 // tools/gate/scanners.md.
 import fs from "node:fs";
 import path from "node:path";
-import assert from "node:assert/strict";
 import {
   formatResult,
   makeFinding,
@@ -41,13 +41,15 @@ export function scan(root) {
     while ((m = NAV_RE.exec(code)) !== null) {
       navs += 1;
       if (!/aria-label|aria-labelledby/.test(m[1] || "")) {
-        findings.push(makeFinding({
-          rule: META.rule,
-          path: relPath(root, full),
-          severity: "notice",
-          category: "unlabeled-nav",
-          detail: "<nav> element lacks aria-label or aria-labelledby",
-        }));
+        findings.push(
+          makeFinding({
+            rule: META.rule,
+            path: relPath(root, full),
+            severity: "notice",
+            category: "unlabeled-nav",
+            detail: "<nav> element lacks aria-label or aria-labelledby",
+          }),
+        );
       }
     }
   }
@@ -60,7 +62,7 @@ export function scan(root) {
 
 export function selfTest() {
   return withTempDir("gate_nav_", (dir) => {
-    writeFile(dir, "src/shell/ok.tsx", "<nav aria-label=\"Main\">a</nav>\n");
+    writeFile(dir, "src/shell/ok.tsx", '<nav aria-label="Main">a</nav>\n');
     assert.equal(scan(dir).notices, 0);
     writeFile(dir, "src/shell/bad.tsx", "<nav>a</nav>\n");
     assert.equal(scan(dir).notices, 1);
