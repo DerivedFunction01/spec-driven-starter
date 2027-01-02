@@ -194,8 +194,8 @@ export function selfTest() {
     // Seeded violations: a leaf importing up, and core importing shell.
     const dirty = path.join(td, "dirty");
     writeCfg(dirty);
-    writeFile(dirty, "src/models/a.ts", 'import { x } from ' + '"../shell/x";\nexport const a = x;\n');
-    writeFile(dirty, "src/core/b.ts", 'import { x } from ' + '"../shell/x";\nexport const b = x;\n');
+    writeFile(dirty, "src/models/a.ts", 'import { x } from "../shell/x";\nexport const a = x;\n');
+    writeFile(dirty, "src/core/b.ts", 'import { x } from "../shell/x";\nexport const b = x;\n');
     writeFile(dirty, "src/adapters/c.ts", "export const c = 1;\n");
     writeFile(dirty, "src/shell/x.ts", "export const x = 1;\n");
     const dirtyRes = scan(dirty);

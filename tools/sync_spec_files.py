@@ -217,14 +217,69 @@ MJS_EXPORT_RE = re.compile(
     r"|export\s*\{([^}]*)\}")
 
 
+def _literal_spans(text: str) -> list[tuple[int, int]]:
+    """Spans of string literals, template literals, and comments.
+
+    Matches starting inside a span are text, not code.
+    """
+    spans: list[tuple[int, int]] = []
+    i, n = 0, len(text)
+    while i < n:
+        ch = text[i]
+        if ch in "'\"`":
+            start, quote = i, ch
+            i += 1
+            depth: list[int] = []
+            while i < n:
+                c = text[i]
+                if c == "\\":
+                    i += 2
+                    continue
+                if quote == "`" and c == "$" and text[i + 1 : i + 2] == "{":
+                    depth.append(1)
+                    i += 2
+                    continue
+                if depth and c == "{":
+                    depth[-1] += 1
+                elif depth and c == "}":
+                    depth[-1] -= 1
+                    if depth[-1] == 0:
+                        depth.pop()
+                elif not depth and c == quote:
+                    i += 1
+                    break
+                i += 1
+            spans.append((start, i))
+        elif ch == "/" and text[i + 1 : i + 2] == "/":
+            end = text.find("\n", i)
+            end = n if end == -1 else end
+            spans.append((i, end))
+            i = end
+        elif ch == "/" and text[i + 1 : i + 2] == "*":
+            end = text.find("*/", i + 2)
+            end = n if end == -1 else end + 2
+            spans.append((i, end))
+            i = end
+        else:
+            i += 1
+    return spans
+
+
 def mjs_imports(source: Path) -> list[tuple[str, list[str]]]:
     """Relative imports of an .mjs source: (specifier, names)."""
     try:
         text = source.read_text(encoding="utf-8")
     except OSError:
         return []
+    spans = _literal_spans(text)
+
+    def in_literal(pos: int) -> bool:
+        return any(start <= pos < end for start, end in spans)
+
     found = []
     for match in MJS_IMPORT_RE.finditer(text):
+        if in_literal(match.start()):
+            continue
         spec = (match.group("spec") or match.group("side")
                 or match.group("reexport"))
         names = []
